@@ -1,6 +1,6 @@
 -- FJU Connect Japan — galeria exclusiva de Eventos Realizados.
 -- Fotografias antigas permanecem intocadas; esta estrutura atende apenas aos novos álbuns.
--- Os objetos ficam no bucket privado do Supabase Storage até a aprovação nacional.
+-- Os objetos originais e derivados ficam no bucket privado do Cloudflare R2 até a aprovação nacional.
 
 BEGIN;
 
