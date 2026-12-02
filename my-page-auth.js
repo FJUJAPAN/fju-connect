@@ -1358,7 +1358,8 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       // Coordenador: aviso claro quando há jovens do polo com ficha incompleta.
       let incomplete=byId('fju-my-page-incomplete-alert');
       if(verifiedAdmin&&profile?.papel==='coordenador'){
-        try{
+        // Em segundo plano: nunca segura nem interrompe a abertura da My Page.
+        void (async()=>{try{
           const {data:comp,error:compError}=await client.rpc('fju_completude_fichas',{p_polo_id:null});
           if(current!==updateSequence||passwordRecovery)return;
           const rows=!compError&&Array.isArray(comp)?comp:[];
@@ -1369,7 +1370,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
             incomplete.replaceChildren(document.createTextNode(words[0]+words[1]),document.createElement('br'),Object.assign(document.createElement('span'),{textContent:words[2]}));
             shortcut.insertAdjacentElement('afterend',incomplete);incomplete.hidden=false;
           }else if(incomplete)incomplete.hidden=true;
-        }catch(_){if(incomplete)incomplete.hidden=true;}
+        }catch(_){if(incomplete)incomplete.hidden=true;}})();
       }else if(incomplete)incomplete.hidden=true;
       shortcut.textContent=lastRole==='national'?'Painel Nacional →':'Painel do Coordenador →';
     }
