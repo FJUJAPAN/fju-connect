@@ -2,8 +2,9 @@
    Compartilha o Supabase Auth com /fju-connect-admin/ na mesma origem GitHub Pages.
    Não autoriza funções administrativas: isso depende de perfis + RLS no Supabase. */
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {installStorageCache} from './storage-cache.js?v=20261202';
 
-const client=(globalThis.fjuSupabaseClient??=createClient(
+const client=installStorageCache(globalThis.fjuSupabaseClient??=createClient(
   'https://hmacroktklgwkofxsygv.supabase.co',
   'sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'
 ));
