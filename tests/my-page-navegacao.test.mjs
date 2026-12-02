@@ -50,7 +50,7 @@ test('alteração de senha na My Page tem confirmação e tradução',()=>{
   assert.match(html,new RegExp('id="'+id+'"'));
  }
  assert.match(js,/client\.auth\.updateUser\(\{password:newPassword\}\)/);
- assert.match(js,/newPassword\.length<8\|\|newPassword!==confirmPassword/);
+ assert.match(js,/!fjuStrongPassword\(newPassword\)\|\|newPassword!==confirmPassword/);
  assert.match(js,/profilePasswordForm\?\.addEventListener\('submit'/);
  for(const translation of ["profileSecurityTitle:'Segurança da conta'","profileSecurityTitle:'アカウントのセキュリティ'","profileSecurityTitle:'Account security'"]){
   assert.ok(js.includes(translation));
