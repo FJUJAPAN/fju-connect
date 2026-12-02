@@ -955,7 +955,7 @@ function renderUnifiedCoordinatorPage(enabled){
   // National admins need the full dashboard, not the clipped embedded preview.
   const fullDashboard=document.createElement('a');
   fullDashboard.id='fju-national-full-dashboard';
-  fullDashboard.href='https://fju-connect-admin.vercel.app/';
+  fullDashboard.href='https://admin.fju.jp/';
   fullDashboard.textContent='Abrir Painel Nacional completo';
   fullDashboard.style.cssText='display:none;margin:4px 8px 14px;padding:15px 18px;border-radius:14px;background:#142d59;color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:15px';
   section.append(fullDashboard);
@@ -1132,7 +1132,7 @@ function renderUnifiedCoordinatorPage(enabled){
   }else{
    frame.style.display='block';
   }
-  if(lastRole!=='national'&&!frame.getAttribute('src'))frame.src='https://fju-connect-admin.vercel.app/?embed=1&ui=20261028-no-journey-252';
+  if(lastRole!=='national'&&!frame.getAttribute('src'))frame.src='https://admin.fju.jp/?embed=1&ui=20261028-no-journey-252';
   const l=lang();
   byId('fju-coordinator-unified-title').textContent=l==='ja'?'管理パネル':l==='en'?'Control Panel':'Painel de Controle';
   const profileLabel=section.querySelector('button');
@@ -1337,7 +1337,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
     const adminTile=byId('fju-youth-admin-tile');
     if(adminTile){
       adminTile.hidden=!verifiedAdmin;
-      if(verifiedAdmin)adminTile.href='https://fju-connect-admin.vercel.app/';
+      if(verifiedAdmin)adminTile.href='https://admin.fju.jp/';
       if(verifiedAdmin){
         const label=adminTile.querySelector('[data-fju-auth-i18n="youthAdmin"]');
         if(label){label.removeAttribute('data-fju-auth-i18n');label.textContent=profile.papel==='coordenador'?(lang()==='ja'?'コーディネーター管理画面':lang()==='en'?'Coordinator Panel':'Painel de Coordenador'):(lang()==='ja'?'全国管理画面':lang()==='en'?'National Panel':'Painel Nacional');}
@@ -1351,7 +1351,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       if(!shortcut){
         shortcut=document.createElement('a');
         shortcut.id='fju-my-page-admin-shortcut';
-        shortcut.href='https://fju-connect-admin.vercel.app/';
+        shortcut.href='https://admin.fju.jp/';
         shortcut.style.cssText='display:block!important;box-sizing:border-box;width:100%;margin:16px 0;padding:17px 18px;border-radius:15px;background:#173b76;color:#fff;text-align:center;font-size:16px;font-weight:800;text-decoration:none';
         shortcut.textContent='Painel do Coordenador →';
         hero.prepend(shortcut);
@@ -1368,7 +1368,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
           const rows=!compError&&Array.isArray(comp)?comp:[];
           const inc=rows.filter(x=>(x.faltando||[]).length),resp=rows.filter(x=>(x.faltando||[]).includes('Responsável'));
           if(inc.length){
-            if(!incomplete){incomplete=document.createElement('a');incomplete.id='fju-my-page-incomplete-alert';incomplete.href='https://fju-connect-admin.vercel.app/?module=jovens';incomplete.style.cssText='display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:15px 16px;border-radius:15px;background:#fff4dc;color:#7a4f00;border:2px solid #f0c060;font:700 15px/1.45 system-ui;text-decoration:none';}
+            if(!incomplete){incomplete=document.createElement('a');incomplete.id='fju-my-page-incomplete-alert';incomplete.href='https://admin.fju.jp/?module=jovens';incomplete.style.cssText='display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:15px 16px;border-radius:15px;background:#fff4dc;color:#7a4f00;border:2px solid #f0c060;font:700 15px/1.45 system-ui;text-decoration:none';}
             const words=lang()==='ja'?[`⚠️ 教会の青年${inc.length}人のプロフィールが未完成です`,resp.length?`（未成年${resp.length}人は保護者の連絡先なし）`:'','管理画面で確認する →']:lang()==='en'?[`⚠️ ${inc.length} youth in your church have incomplete records`,resp.length?` (${resp.length} minor(s) without guardian contact)`:'','Review in the panel →']:[`⚠️ ${inc.length} jovem(ns) do seu polo com ficha incompleta`,resp.length?` (${resp.length} menor(es) sem contato do responsável)`:'','Ver no painel →'];
             incomplete.replaceChildren(document.createTextNode(words[0]+words[1]),document.createElement('br'),Object.assign(document.createElement('span'),{textContent:words[2]}));
             shortcut.insertAdjacentElement('afterend',incomplete);incomplete.hidden=false;
@@ -1419,7 +1419,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       if(!panelLink){
         panelLink=document.createElement('a');
         panelLink.id='fju-profile-admin-panel-link';
-        panelLink.href='https://fju-connect-admin.vercel.app/';
+        panelLink.href='https://admin.fju.jp/';
         panelLink.style.cssText='display:block;padding:15px 18px;margin:16px 0;border-radius:14px;background:#173b76;color:#fff;text-align:center;text-decoration:none;font-weight:700';
         profilePane.append(panelLink);
       }
@@ -1633,7 +1633,7 @@ document.addEventListener('click',async event=>{
  if(!link)return;
  let destination;
  try{destination=new URL(link.href,location.href)}catch(_){return}
- if(destination.origin!=='https://fju-connect-admin.vercel.app')return;
+ if(!['https://admin.fju.jp','https://fju-connect-admin.vercel.app'].includes(destination.origin))return;
  event.preventDefault();
  if(!authenticated||!activeUserId){setFeedback('Sua sessão não está confirmada. Entre novamente.',true);return;}
  try{
@@ -1644,7 +1644,7 @@ document.addEventListener('click',async event=>{
   const {data,error}=await client.functions.invoke('fju-admin-handoff',{body:{action:'create'}});
   if(error)throw error;
   if(!data?.ticket)throw new Error('Não foi possível gerar a autorização segura.');
-  location.assign('https://fju-connect-admin.vercel.app/?fju_handoff='+encodeURIComponent(data.ticket));
+  location.assign('https://admin.fju.jp/?fju_handoff='+encodeURIComponent(data.ticket));
  }catch(error){
   setFeedback('Não foi possível abrir o painel: '+(error?.message||'tente novamente.'),true);
  }
