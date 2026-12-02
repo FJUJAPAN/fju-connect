@@ -11,8 +11,9 @@ test('a ficha detalhada FJU pede foto e dados no fluxo correto',()=>{
  assert.match(auth,/signupDetails\.root\.hidden=youth&&!coordinator;/);
  assert.match(auth,/field\.required=key==='sex'\?false:\(coordinator\|\|\(!youth&&key==='photo'\)\);/);
  assert.match(auth,/if\(key!=='photo'\)field\.closest\('label'\)\.style\.display=youth\?'grid':'none'/);
- assert.match(auth,/signupPolo\.hidden=youth&&!coordinator;signupProjects\.hidden=true;/);
- assert.match(auth,/signupPolo\.required=coordinator;/);
+ assert.match(auth,/signupPolo\.hidden=false;signupProjects\.hidden=true;/);
+ assert.match(auth,/signupPolo\.required=true;/);
+ assert.match(auth,/requested_polo_id:details\.polo\|\|null/);
  assert.match(auth,/const photo=await prepareSignupPhoto\(details\.fields\.photo\.files\[0\]\)/);
  assert.match(auth,/const input=document\.createElement\(key==='nationality'\|\|key==='sex'\?'select':'input'\);input\.required=true;/);
  assert.match(auth,/p_sexo:details\.sex\|\|null/);

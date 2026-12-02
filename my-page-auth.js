@@ -500,8 +500,9 @@ function syncSignupGroup(){
   if(key!=='photo')field.closest('label').style.display=youth?'grid':'none';
  }
  signupDetails.rank.hidden=true;
- signupPolo.hidden=youth&&!coordinator;signupProjects.hidden=true;
- signupPolo.required=coordinator;
+ // O polo é escolhido já na criação da conta: assim o coordenador sabe quem ainda não confirmou o e-mail.
+ signupPolo.hidden=false;signupProjects.hidden=true;
+ signupPolo.required=true;
  if(!youth&&!signupInProgress)signupSubmit.disabled=false;
  signupTitle.textContent=isCoordinatorSignup()?({pt:'Cadastro de Coordenador FJU',ja:'FJUコーディネーター登録',en:'FJU Coordinator Registration'}[lang()]):youth?signupText().title:({pt:'Criar conta da igreja',ja:'教会アカウント登録',en:'Create church account'}[lang()]);
 }
@@ -565,7 +566,7 @@ function localizeSignup(){
  signupSubmit.textContent=t.submit;signupBack.textContent=t.back;
  signupDetails.localize();syncSignupGroup();
 }
-signupOpen.addEventListener('click',()=>{signupFeedback();showView('signup');if(isCoordinatorSignup())void loadSignupPolos();});
+signupOpen.addEventListener('click',()=>{signupFeedback();showView('signup');void loadSignupPolos();});
 signupBack.addEventListener('click',()=>{setFeedback();showView('login');});
 function validateSignupEmail(value){
  const email=String(value||'').trim().toLowerCase();
@@ -598,7 +599,7 @@ signupForm.addEventListener('submit',async event=>{
   const photo=youthSignup?null:await prepareSignupPhoto(signupDetails.fields.photo.files[0]);
   const {data,error}=await client.auth.signUp({
    email:details.email,password:signupPassword.value,
-   options:{data:{full_name:details.name,signup_group:details.group,requested_role:details.requested_role||'membro',requested_polo_id:coordinatorSignup?details.polo:null,signup_details:null},emailRedirectTo:window.location.origin+window.location.pathname}
+   options:{data:{full_name:details.name,signup_group:details.group,requested_role:details.requested_role||'membro',requested_polo_id:details.polo||null,signup_details:null},emailRedirectTo:window.location.origin+window.location.pathname}
   });
   if(error)throw error;
   if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){signupFeedback(signupText().duplicate,true);return;}
@@ -866,7 +867,7 @@ async function renderYouthSignup(user,isAdmin,current){
   const button=document.createElement('button');button.type='submit';button.textContent='Salvar ficha';button.style.cssText='padding:12px;border:0;border-radius:10px;background:#253b75;color:white;font-weight:700';
   const details=createSignupDetails();
   name.value=pending?.name||user.user_metadata?.full_name||'';
-  polo.value=pending?.polo||'';
+  polo.value=pending?.polo||user.user_metadata?.requested_polo_id||'';
   details.fields.birth.value=pending?.birth||'';
   details.fields.phone.value=pending?.phone||'';
   details.fields.nationality.value=pending?.nationality||'';
@@ -1374,6 +1375,25 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
           }else if(incomplete)incomplete.hidden=true;
         }catch(_){if(incomplete)incomplete.hidden=true;}})();
       }else if(incomplete)incomplete.hidden=true;
+      // Coordenador: quem do polo criou a conta e ainda não confirmou o e-mail.
+      let unconfirmed=byId('fju-my-page-unconfirmed-alert');
+      if(verifiedAdmin&&profile?.papel==='coordenador'){
+        void (async()=>{try{
+          const {data:rows,error:rowsError}=await client.rpc('fju_contas_nao_confirmadas');
+          if(current!==updateSequence||passwordRecovery)return;
+          const list=!rowsError&&Array.isArray(rows)?rows:[];
+          if(!list.length){if(unconfirmed)unconfirmed.hidden=true;return;}
+          if(!unconfirmed){unconfirmed=document.createElement('div');unconfirmed.id='fju-my-page-unconfirmed-alert';unconfirmed.style.cssText='box-sizing:border-box;width:100%;margin:12px 0 0;padding:14px 16px;border-radius:15px;background:#fdecec;color:#7a1f1f;border:2px solid #f0a0a0;font:600 14px/1.5 system-ui';}
+          const title=document.createElement('strong');title.style.display='block';
+          title.textContent=lang()==='ja'?`✉️ メール未確認：${list.length}人（教会の青年に確認を伝えてください）`:lang()==='en'?`✉️ ${list.length} account(s) from your church have not confirmed their email`:`✉️ ${list.length} pessoa(s) do seu polo ainda não confirmaram o e-mail`;
+          const ul=document.createElement('ul');ul.style.cssText='margin:8px 0 6px;padding-left:18px';
+          for(const r of list){const li=document.createElement('li');li.textContent=(r.nome||'(sem nome)')+' — '+r.email;ul.append(li);}
+          const tip=document.createElement('span');tip.style.cssText='display:block;font-weight:500;font-size:13px';
+          tip.textContent=lang()==='ja'?'受信箱と迷惑メールを確認し、見つからなければログイン画面の「確認メールを再送」を使うよう伝えてください。':lang()==='en'?'Ask them to check inbox and spam, or tap "Resend confirmation email" on the login screen.':'Peça para olharem a caixa de entrada e o spam. Se não acharem, é só tocar em "Reenviar e-mail de confirmação" na tela de login. E-mail digitado errado: criar a conta de novo.';
+          unconfirmed.replaceChildren(title,ul,tip);
+          (byId('fju-my-page-incomplete-alert')||shortcut).insertAdjacentElement('afterend',unconfirmed);unconfirmed.hidden=false;
+        }catch(_){if(unconfirmed)unconfirmed.hidden=true;}})();
+      }else if(unconfirmed)unconfirmed.hidden=true;
       shortcut.textContent=lastRole==='national'?'Painel Nacional →':'Painel do Coordenador →';
     }
     // Do not advertise unimplemented saved articles.
