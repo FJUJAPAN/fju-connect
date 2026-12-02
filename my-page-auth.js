@@ -1338,6 +1338,22 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       }
       shortcut.hidden=!verifiedAdmin;
       shortcut.style.display=verifiedAdmin?'block':'none';
+      // Coordenador: aviso claro quando há jovens do polo com ficha incompleta.
+      let incomplete=byId('fju-my-page-incomplete-alert');
+      if(verifiedAdmin&&profile?.papel==='coordenador'){
+        try{
+          const {data:comp,error:compError}=await client.rpc('fju_completude_fichas',{p_polo_id:null});
+          if(current!==updateSequence||passwordRecovery)return;
+          const rows=!compError&&Array.isArray(comp)?comp:[];
+          const inc=rows.filter(x=>(x.faltando||[]).length),resp=rows.filter(x=>(x.faltando||[]).includes('Responsável'));
+          if(inc.length){
+            if(!incomplete){incomplete=document.createElement('a');incomplete.id='fju-my-page-incomplete-alert';incomplete.href='https://fju-connect-admin.vercel.app/?module=jovens';incomplete.style.cssText='display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:15px 16px;border-radius:15px;background:#fff4dc;color:#7a4f00;border:2px solid #f0c060;font:700 15px/1.45 system-ui;text-decoration:none';}
+            const words=lang()==='ja'?[`⚠️ 教会の青年${inc.length}人のプロフィールが未完成です`,resp.length?`（未成年${resp.length}人は保護者の連絡先なし）`:'','管理画面で確認する →']:lang()==='en'?[`⚠️ ${inc.length} youth in your church have incomplete records`,resp.length?` (${resp.length} minor(s) without guardian contact)`:'','Review in the panel →']:[`⚠️ ${inc.length} jovem(ns) do seu polo com ficha incompleta`,resp.length?` (${resp.length} menor(es) sem contato do responsável)`:'','Ver no painel →'];
+            incomplete.replaceChildren(document.createTextNode(words[0]+words[1]),document.createElement('br'),Object.assign(document.createElement('span'),{textContent:words[2]}));
+            shortcut.insertAdjacentElement('afterend',incomplete);incomplete.hidden=false;
+          }else if(incomplete)incomplete.hidden=true;
+        }catch(_){if(incomplete)incomplete.hidden=true;}
+      }else if(incomplete)incomplete.hidden=true;
       shortcut.textContent=lastRole==='national'?'Painel Nacional →':'Painel do Coordenador →';
     }
     // Do not advertise unimplemented saved articles.
@@ -1754,6 +1770,7 @@ async function setupYouthProfileEdit(){
      <label>Telefone<input name="telefone" type="tel" maxlength="50" autocomplete="tel"></label>
      <label>Nacionalidade<select name="nacionalidade_iso2"><option value="">Selecione</option><option value="BR">🇧🇷 Brasil</option><option value="JP">🇯🇵 Japão</option><option value="PH">🇵🇭 Filipinas</option><option value="PE">🇵🇪 Peru</option><option value="BO">🇧🇴 Bolívia</option><option value="PY">🇵🇾 Paraguai</option><option value="AR">🇦🇷 Argentina</option><option value="CO">🇨🇴 Colômbia</option><option value="VE">🇻🇪 Venezuela</option><option value="US">🇺🇸 Estados Unidos</option><option value="CN">🇨🇳 China</option><option value="KR">🇰🇷 Coreia do Sul</option><option value="VN">🇻🇳 Vietnã</option><option value="ID">🇮🇩 Indonésia</option><option value="NP">🇳🇵 Nepal</option><option value="IN">🇮🇳 Índia</option><option value="LK">🇱🇰 Sri Lanka</option><option value="MM">🇲🇲 Mianmar</option><option value="TH">🇹🇭 Tailândia</option><option value="PK">🇵🇰 Paquistão</option><option value="BD">🇧🇩 Bangladesh</option><option value="GB">🇬🇧 Reino Unido</option><option value="FR">🇫🇷 França</option><option value="DE">🇩🇪 Alemanha</option><option value="PT">🇵🇹 Portugal</option><option value="ES">🇪🇸 Espanha</option><option value="MX">🇲🇽 México</option><option value="NG">🇳🇬 Nigéria</option><option value="GH">🇬🇭 Gana</option><option value="NL">🇳🇱 Países Baixos</option><option value="CD">🇨🇩 Congo</option></select></label>
      <label>Sexo<select name="sexo"><option value="">Selecione</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select></label>
+     <label data-guardian-field>Contato do responsável (pai, mãe ou responsável)<input name="contato_responsavel" maxlength="200" placeholder="Nome e telefone"><small data-guardian-note style="font-weight:400;opacity:.8">Recomendado para menores de 18 anos. Ajuda a FJU em caso de emergência nos eventos.</small></label>
      <label>Estado civil<select name="estado_civil"><option value="nao_informado">Não informado</option><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option></select></label>
      <label data-marriage-wrap>Data do casamento<input name="data_casamento" type="date"></label>
      <label class="fju-edit-full">Endereço no Japão<textarea name="endereco" rows="2" maxlength="350" autocomplete="street-address" placeholder="Digite seu endereço completo"></textarea></label>
@@ -1815,7 +1832,7 @@ async function setupYouthProfileEdit(){
    if(data.estado_civil!=='casado')data.data_casamento='';
    if(!String(data.nome_completo||'').trim()){status.textContent='Informe seu nome completo.';return;}
    if(projects.length>5){status.textContent='Selecione no máximo 5 projetos.';return;}
-   const payload={nome_completo:String(data.nome_completo).trim(),telefone:data.telefone||'',nacionalidade_iso2:data.nacionalidade_iso2||'',idiomas:languages,deseja_obra_altar:form.elements.deseja_obra_altar.checked,...(data.sexo?{sexo:data.sexo}:{}),nascimento:data.nascimento||'',estado_civil:data.estado_civil||'nao_informado',data_casamento:data.data_casamento||'',endereco:data.endereco||'',batismo_aguas:data.batismo_aguas||'',batizado_espirito_santo:form.elements.batizado_espirito_santo.checked,batismo_espirito_santo:form.elements.batizado_espirito_santo.checked?(data.batismo_espirito_santo||''):'',...(form.querySelector('[data-rank-field="cpo"]').hidden?{}:{inicio_cpo:data.inicio_cpo||''}),...(form.querySelector('[data-rank-field="colaborador"]').hidden?{}:{inicio_colaborador:data.inicio_colaborador||''}),...(form.querySelector('[data-rank-field="obreiro"]').hidden?{}:{inicio_obra:data.inicio_obra||''}),...(form.querySelector('[data-rank-field="coordenador"]').hidden?{}:{inicio_coordenacao_fju:data.inicio_coordenacao_fju||''}),projetos:projects,testemunho:data.testemunho||'',observacoes:data.observacoes||''};
+   const payload={nome_completo:String(data.nome_completo).trim(),telefone:data.telefone||'',nacionalidade_iso2:data.nacionalidade_iso2||'',idiomas:languages,deseja_obra_altar:form.elements.deseja_obra_altar.checked,...(data.sexo?{sexo:data.sexo}:{}),nascimento:data.nascimento||'',estado_civil:data.estado_civil||'nao_informado',data_casamento:data.data_casamento||'',endereco:data.endereco||'',batismo_aguas:data.batismo_aguas||'',contato_responsavel:data.contato_responsavel||'',batizado_espirito_santo:form.elements.batizado_espirito_santo.checked,batismo_espirito_santo:form.elements.batizado_espirito_santo.checked?(data.batismo_espirito_santo||''):'',...(form.querySelector('[data-rank-field="cpo"]').hidden?{}:{inicio_cpo:data.inicio_cpo||''}),...(form.querySelector('[data-rank-field="colaborador"]').hidden?{}:{inicio_colaborador:data.inicio_colaborador||''}),...(form.querySelector('[data-rank-field="obreiro"]').hidden?{}:{inicio_obra:data.inicio_obra||''}),...(form.querySelector('[data-rank-field="coordenador"]').hidden?{}:{inicio_coordenacao_fju:data.inicio_coordenacao_fju||''}),projetos:projects,testemunho:data.testemunho||'',observacoes:data.observacoes||''};
    button.disabled=true;
    status.textContent='Enviando sua ficha…';
    try{
@@ -1874,7 +1891,7 @@ async function setupYouthProfileEdit(){
  status.textContent='Dados recebidos do banco. Preenchendo os campos…';
  try{
  const extra=complements||{};
- const values={nome_completo:records.nome_completo||'',telefone:records.telefone,nacionalidade_iso2:records.nacionalidade_iso2,nascimento:records.nascimento,endereco:records.endereco,batismo_aguas:records.batismo_aguas,batismo_espirito_santo:records.batismo_espirito_santo,testemunho:records.testemunho,sexo:records.sexo||'',estado_civil:records.estado_civil||'nao_informado',data_casamento:records.data_casamento,inicio_cpo:extra.inicio_cpo,inicio_colaborador:extra.inicio_colaborador,inicio_obra:extra.inicio_obra,inicio_coordenacao_fju:extra.inicio_coordenacao_fju,observacoes:extra.observacoes};
+ const values={nome_completo:records.nome_completo||'',telefone:records.telefone,nacionalidade_iso2:records.nacionalidade_iso2,nascimento:records.nascimento,endereco:records.endereco,batismo_aguas:records.batismo_aguas,batismo_espirito_santo:records.batismo_espirito_santo,testemunho:records.testemunho,sexo:records.sexo||'',contato_responsavel:records.contato_responsavel||'',estado_civil:records.estado_civil||'nao_informado',data_casamento:records.data_casamento,inicio_cpo:extra.inicio_cpo,inicio_colaborador:extra.inicio_colaborador,inicio_obra:extra.inicio_obra,inicio_coordenacao_fju:extra.inicio_coordenacao_fju,observacoes:extra.observacoes};
  for(const [key,value] of Object.entries(values)){
   const field=form.querySelector('[name="'+key+'"]');
   if(field&&!editedDuringLoad.has(key))field.value=value??'';
