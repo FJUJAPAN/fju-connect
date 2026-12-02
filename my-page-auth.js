@@ -101,6 +101,8 @@ async function setupYouthProfileCompletion(){
  try{
   const {data,error}=await client.rpc('fju_ler_meu_perfil');if(error)throw error;
   const ficha=data?.ficha;if(!ficha){card.hidden=true;return;}
+  // Pastor fica isento da porcentagem do perfil.
+  if(String(ficha.patente||'').trim().toLowerCase()==='pastor'){card.hidden=true;return;}
   const extra=data?.complementos||{};
   const list=value=>{if(Array.isArray(value))return value.map(x=>String(x).trim()).filter(Boolean);if(typeof value!=='string'||!value.trim())return [];try{const parsed=JSON.parse(value);if(Array.isArray(parsed))return parsed.map(x=>String(x).trim()).filter(Boolean);}catch(_){}return value.split(',').map(x=>x.trim().replace(/^['\"]|['\"]$/g,'')).filter(Boolean);};
   const has=value=>value!==null&&value!==undefined&&String(value).trim()!=='';
