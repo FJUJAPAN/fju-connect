@@ -1317,6 +1317,14 @@ body{padding-top:78px}
    <span class="fju-youth-tile-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5.6-7 11-7 11S5 15.6 5 10a7 7 0 1 1 14 0Z"/><path d="m9.5 10.5 1.8 1.8 3.5-3.7"/></svg></span>
    <span>Check-in</span>
   </a>
+  <button type="button" data-fju-youth-panel="profile" class="fju-youth-tile" id="fju-youth-card-tile">
+   <span class="fju-youth-tile-icon slate" aria-hidden="true" style="font-size:22px">🪪</span>
+   <span data-fju-auth-i18n="youthCard">Carteirinha</span>
+  </button>
+  <a href="./ranking/" class="fju-youth-tile" id="fju-youth-ranking-tile">
+   <span class="fju-youth-tile-icon amber" aria-hidden="true" style="font-size:22px">🏆</span>
+   <span data-fju-auth-i18n="youthRanking">Meus pontos</span>
+  </a>
   <button type="button" data-fju-youth-panel="interactions" class="fju-youth-tile">
    <span class="fju-youth-tile-icon coral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A9 9 0 1 1 21 11.5Z"/><path d="M8 11.5h8M8 15h5"/></svg></span>
    <span data-fju-auth-i18n="youthInteractions">Interações</span>
@@ -1413,7 +1421,7 @@ function render(){const q=input.value.trim().toLocaleLowerCase();results.replace
 toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus()});input.addEventListener('input',render);results.addEventListener('click',e=>{if(e.target.closest('a')){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}})
 })();
 </script>
-<script type="module" src="./my-page-auth.js?v=20261202-fichas-fase1"></script>
+<script type="module" src="./my-page-auth.js?v=20261202-login-fase1"></script>
 <script id="fju-direct-signup-fallback">
 /* Abre o cadastro mesmo quando a inicialização assíncrona do login atrasa. */
 if(new URLSearchParams(location.search).get('cadastro')==='1'){
@@ -1518,7 +1526,7 @@ if(new URLSearchParams(location.search).get('cadastro')==='1'){
 </script>
 <script type="module" id="fju-news-script">
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const el=id=>document.getElementById(id);let articles=[],index=0,timer=null;
 const languages=['pt','ja','en'],names={pt:'Português',ja:'日本語',en:'English'};
 function available(a){return languages.filter(l=>a['titulo_'+l]&&a['texto1_'+l]);}

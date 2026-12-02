@@ -3,10 +3,10 @@
    Não autoriza funções administrativas: isso depende de perfis + RLS no Supabase. */
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const client=createClient(
+const client=(globalThis.fjuSupabaseClient??=createClient(
   'https://hmacroktklgwkofxsygv.supabase.co',
   'sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'
-);
+));
 const byId=id=>document.getElementById(id);
 const dialog=byId('fju-account-dialog');
 // Fail closed: conceal account content until this session's role is verified.
@@ -168,7 +168,7 @@ const translations={
   pt:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sua conta FJU Connect JAPAN, sem sair do site oficial.',
-    youthOverline:'MINHA PÁGINA',youthMenuHeading:'Acesso rápido',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
+    youthOverline:'MINHA PÁGINA',youthCard:'Carteirinha',youthRanking:'Meus pontos',youthMenuHeading:'Acesso rápido',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
     loading:'Verificando sua conta...',
     email:'E-mail',password:'Senha',loginButton:'Entrar',
     forgotLink:'Esqueci minha senha',forgotTitle:'Recuperar acesso',
@@ -189,7 +189,8 @@ const translations={
     signedOut:'Você saiu da conta.',logout:'Sair da conta',
     recovering:'Enviando instruções...',recoverySent:'Se o e-mail estiver cadastrado, você receberá instruções para recuperar sua senha.',
     recoveryError:'Não foi possível solicitar a recuperação. Tente novamente.',
-    passwordMismatch:'As senhas precisam ser iguais e ter pelo menos 8 caracteres.',
+    passwordMismatch:'As senhas precisam ser iguais e ter pelo menos 8 caracteres, com letras e números.',
+    emailNotConfirmed:'Seu e-mail ainda não foi confirmado. Abra o e-mail da FJU (veja também o spam) ou peça um novo abaixo.',resendConfirm:'Reenviar e-mail de confirmação',resendSent:'Enviamos um novo e-mail de confirmação. Veja a caixa de entrada e o spam.',resendError:'Não foi possível reenviar agora. Tente de novo em alguns minutos.',showPassword:'Mostrar senha',hidePassword:'Ocultar senha',
     updatingPassword:'Atualizando senha...',passwordUpdated:'Senha alterada. Entre novamente.',
     passwordUpdateError:'Não foi possível alterar a senha.',
     profileSecurityTitle:'Segurança da conta',profileChangePassword:'Alterar senha',profilePasswordSaved:'Senha atualizada com sucesso.',profilePasswordFailed:'Não foi possível alterar a senha. Entre novamente e tente outra vez.',
@@ -198,7 +199,7 @@ const translations={
   ja:{
     loginHeader:'ログイン',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'FJU公式サイトから離れずにログインできます。',
-    youthOverline:'マイページ',youthMenuHeading:'クイックアクセス',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
+    youthOverline:'マイページ',youthCard:'会員証',youthRanking:'ポイント',youthMenuHeading:'クイックアクセス',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
     loading:'アカウントを確認しています...',
     email:'メールアドレス',password:'パスワード',loginButton:'ログイン',
     forgotLink:'パスワードを忘れた方',forgotTitle:'パスワードの再設定',
@@ -219,7 +220,8 @@ const translations={
     signedOut:'ログアウトしました。',logout:'ログアウト',
     recovering:'送信しています...',recoverySent:'登録されたメールアドレスには再設定の案内が届きます。',
     recoveryError:'再設定メールを送信できませんでした。',
-    passwordMismatch:'8文字以上の同じパスワードを2回入力してください。',
+    passwordMismatch:'英字と数字を含む8文字以上の同じパスワードを2回入力してください。',
+    emailNotConfirmed:'メールアドレスがまだ確認されていません。FJUからのメール（迷惑メールも）を確認するか、下から再送してください。',resendConfirm:'確認メールを再送',resendSent:'確認メールを再送しました。受信箱と迷惑メールをご確認ください。',resendError:'今は再送できません。数分後にもう一度お試しください。',showPassword:'パスワードを表示',hidePassword:'パスワードを隠す',
     updatingPassword:'保存しています...',passwordUpdated:'パスワードを変更しました。再度ログインしてください。',
     passwordUpdateError:'パスワードを変更できませんでした。',
     profileSecurityTitle:'アカウントのセキュリティ',profileChangePassword:'パスワードを変更',profilePasswordSaved:'パスワードを更新しました。',profilePasswordFailed:'パスワードを更新できませんでした。再度ログインしてお試しください。',
@@ -228,7 +230,7 @@ const translations={
   en:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sign in without leaving the official FJU site.',
-    youthOverline:'MY PAGE',youthMenuHeading:'Quick access',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
+    youthOverline:'MY PAGE',youthCard:'Member card',youthRanking:'My points',youthMenuHeading:'Quick access',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
     loading:'Checking your account...',
     email:'Email',password:'Password',loginButton:'Sign in',
     forgotLink:'Forgot password?',forgotTitle:'Recover access',
@@ -249,7 +251,8 @@ const translations={
     signedOut:'You have signed out.',logout:'Sign out',
     recovering:'Sending instructions...',recoverySent:'If your email is registered, you will receive instructions to reset your password.',
     recoveryError:'Could not send recovery instructions.',
-    passwordMismatch:'Enter matching passwords of at least 8 characters.',
+    passwordMismatch:'Enter matching passwords of at least 8 characters, with letters and numbers.',
+    emailNotConfirmed:'Your email is not confirmed yet. Open the FJU email (check spam too) or request a new one below.',resendConfirm:'Resend confirmation email',resendSent:'We sent a new confirmation email. Check your inbox and spam.',resendError:'Could not resend now. Try again in a few minutes.',showPassword:'Show password',hidePassword:'Hide password',
     updatingPassword:'Saving password...',passwordUpdated:'Password updated. Please sign in again.',
     passwordUpdateError:'Could not update the password.',
     profileSecurityTitle:'Account security',profileChangePassword:'Change password',profilePasswordSaved:'Password updated successfully.',profilePasswordFailed:'Could not change your password. Please sign in again and retry.',
@@ -582,7 +585,7 @@ signupForm.addEventListener('submit',async event=>{
   signupFeedback('Confira o endereço de e-mail. O domínio parece incorreto (ex.: .con em vez de .com).',true);
   signupEmail.focus();return;
  }
- if(signupPassword.value!==signupConfirm.value){signupFeedback(t('passwordMismatch'),true);return;}
+ if(signupPassword.value!==signupConfirm.value||!fjuStrongPassword(signupPassword.value)){signupFeedback(t('passwordMismatch'),true);return;}
  const coordinatorSignup=isCoordinatorSignup();
  const youthSignup=signupGroup.value==='FJU'&&!coordinatorSignup;
  const details={email:signupEmail.value.trim().toLowerCase(),name:signupName.value.trim(),group:coordinatorSignup?'FJU':signupGroup.value,requested_role:coordinatorSignup?'coordenador':null,polo:signupPolo.value,projects:[...signupProjects.querySelectorAll('input:checked')].map(x=>x.value),...signupDetails.values()};
@@ -824,6 +827,19 @@ async function renderYouthSignup(user,isAdmin,current){
     status.dataset.signupStatus=currentSignup.status==='aprovado'?'approved':currentSignup.status==='rejeitado'?'rejected':'pending';
     updateSignupPanelLanguage();
     renderYouthWelcomeCard(container);
+    if(currentSignup.status==='pendente'){
+      try{
+        const {data:det}=await client.rpc('fju_minha_inscricao_detalhe');
+        const d=Array.isArray(det)?det[0]:det;
+        if(d&&current===updateSequence){
+          const when=d.criado_em?new Intl.DateTimeFormat(lang()==='ja'?'ja-JP':lang()==='en'?'en-US':'pt-BR',{timeZone:'Asia/Tokyo',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d.criado_em)):'';
+          const box=document.createElement('p');box.id='fju-signup-pending-detail';
+          box.style.cssText='margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f3d9a4;color:#6b4500;font-size:14px;line-height:1.5';
+          box.textContent=lang()==='ja'?`⏳ ${when} に申請しました（${d.polo_nome}）。${d.coordenadores?'承認担当：'+d.coordenadores+'。':''}承認されると、このマイページが使えるようになります。`:lang()==='en'?`⏳ Request sent on ${when} (${d.polo_nome}). ${d.coordenadores?'Approver: '+d.coordenadores+'. ':''}Your My Page opens as soon as it is approved.`:`⏳ Inscrição enviada em ${when} para FJU ${d.polo_nome}. ${d.coordenadores?'Quem aprova: '+d.coordenadores+'. ':''}Assim que for aprovada, sua My Page é liberada.`;
+          byId('fju-signup-pending-detail')?.remove();status.after(box);
+        }
+      }catch(_){}
+    }
     return;
   }
   if(existingError){status.textContent='Não foi possível verificar seu cadastro: '+existingError.message;return;}
@@ -1447,6 +1463,29 @@ byId('fju-account-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{
   if(event.target===dialog)dialog.close();
 });
+const fjuStrongPassword=p=>String(p||'').length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+function fjuAddPasswordEyes(root=document){
+ for(const input of root.querySelectorAll('input[type="password"]')){
+  if(input.dataset.fjuEye)continue;input.dataset.fjuEye='1';
+  const wrap=document.createElement('span');wrap.style.cssText='position:relative;display:block;width:100%';
+  input.parentNode.insertBefore(wrap,input);wrap.append(input);
+  input.style.paddingRight='48px';input.style.boxSizing='border-box';input.style.width='100%';
+  const eye=document.createElement('button');eye.type='button';eye.textContent='👁';eye.setAttribute('aria-label',t('showPassword'));
+  eye.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:9px;background:transparent;font-size:18px;cursor:pointer;padding:0;margin:0';
+  eye.addEventListener('click',()=>{const show=input.type==='password';input.type=show?'text':'password';eye.textContent=show?'🙈':'👁';eye.setAttribute('aria-label',t(show?'hidePassword':'showPassword'));});
+  wrap.append(eye);
+ }
+}
+fjuAddPasswordEyes(dialog);setTimeout(()=>fjuAddPasswordEyes(dialog),1500);
+const resendConfirm=document.createElement('button');resendConfirm.type='button';resendConfirm.className='fju-account-secondary';resendConfirm.hidden=true;
+loginForm.append(resendConfirm);
+resendConfirm.addEventListener('click',async()=>{
+ const email=byId('fju-account-login-email').value.trim();if(!email)return;
+ resendConfirm.disabled=true;
+ try{const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;setFeedback(t('resendSent'));resendConfirm.hidden=true;}
+ catch(e){setFeedback(t('resendError'),true);}
+ finally{resendConfirm.disabled=false;}
+});
 loginForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const submit=byId('fju-account-login-button');
@@ -1458,16 +1497,20 @@ loginForm.addEventListener('submit',async event=>{
       password:byId('fju-account-login-password').value
     });
     if(error)throw error;
-    loginForm.reset();
+    loginForm.reset();resendConfirm.hidden=true;
     // The SIGNED_IN auth listener performs one deferred account load after
     // Supabase releases its internal auth lock. Do not race it with a second load.
   }catch(e){
-    loginForm.reset();
+    // Mantém o e-mail digitado; limpa só a senha.
+    byId('fju-account-login-password').value='';
     showView('login');
     loginForm.hidden=false;
     signupOpen.hidden=true;
     loginOpen.hidden=true;
-    setFeedback(t('loginError'),true);
+    const notConfirmed=e?.code==='email_not_confirmed'||/email not confirmed/i.test(e?.message||'');
+    resendConfirm.textContent=t('resendConfirm');resendConfirm.hidden=!notConfirmed;
+    setFeedback(t(notConfirmed?'emailNotConfirmed':'loginError'),true);
+    byId('fju-account-login-password').focus();
   }finally{submit.disabled=false;}
 });
 byId('fju-account-forgot-open').addEventListener('click',()=>{
@@ -1495,7 +1538,7 @@ resetForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const button=byId('fju-account-reset-button');
   const pwd=byId('fju-account-new-password').value;
-  if(pwd.length<8||pwd!==byId('fju-account-confirm-password').value){
+  if(!fjuStrongPassword(pwd)||pwd!==byId('fju-account-confirm-password').value){
     setFeedback(t('passwordMismatch'),true);return;
   }
   button.disabled=true;
@@ -1533,7 +1576,7 @@ profilePasswordForm?.addEventListener('submit',async event=>{
  const newPassword=byId('fju-profile-password-new').value;
  const confirmPassword=byId('fju-profile-password-confirm').value;
  const saveButton=byId('fju-profile-password-save');
- if(newPassword.length<8||newPassword!==confirmPassword){
+ if(!fjuStrongPassword(newPassword)||newPassword!==confirmPassword){
   profilePasswordStatus.textContent=t('passwordMismatch');
   return;
  }

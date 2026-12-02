@@ -6,7 +6,7 @@
 </head><body><header><div><a class="brand" href="./" aria-label="FJU JAPAN"><img src="assets/img/c30ba2fa404f.webp" alt="FJU JAPAN" width="110" height="55" style="display:block;width:110px;height:55px;object-fit:contain"></a><a href="./#fju-news">← Voltar</a></div></header><main><a class="back" href="./#fju-news">← Últimas matérias</a><article class="article" id="article"><p class="loading">Carregando matéria…</p></article><section id="fju-materia-comments" class="fju-comments" aria-label="Comentários da matéria" hidden></section></main>
 <script type="module">
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const root=document.getElementById('article'),params=new URLSearchParams(location.search),id=params.get('id');
 const returnQuery=params.get('voltar');if(returnQuery!==null&&returnQuery.startsWith('?')&&returnQuery.length<2500){const backUrl='materias.html'+returnQuery;document.querySelector('main .back').href=backUrl;document.querySelector('header a[href="./#fju-news"]').href=backUrl;}
 const langs=['pt','ja','en'],names={pt:'Português',ja:'日本語',en:'English'};

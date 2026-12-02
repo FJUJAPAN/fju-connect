@@ -2,7 +2,7 @@
    Leitura pública. Publicação somente de conta autenticada e cadastrada,
    usando automaticamente NOME + FOTO do perfil existente. */
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const root=document.getElementById('fju-materia-comments');
 const articleId=new URLSearchParams(location.search).get('id');
 const isUuid=/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(articleId||'');
