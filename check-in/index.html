@@ -330,7 +330,7 @@ const bootTimeout=setTimeout(()=>{status('Não foi possível carregar a conexão
 function showRetry(){let b=el('retry-checkin');if(!b){b=document.createElement('button');b.id='retry-checkin';b.textContent='↻ Recarregar Check-in';b.onclick=()=>location.reload();el('status').after(b);}}
 import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({createClient})=>{
  clearTimeout(bootTimeout);
- db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+ db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
  return init();
 }).catch(err=>{clearTimeout(bootTimeout);status('Erro ao iniciar o Check-in: '+(err?.message||'conexão indisponível'));showRetry();});
 </script><script type="module" src="../fju-facebook-pontos.js?v=20261102-1"></script>

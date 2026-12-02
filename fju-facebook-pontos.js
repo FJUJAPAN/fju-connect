@@ -1,5 +1,5 @@
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const language=()=>{const raw=(document.getElementById('language')?.value||localStorage.getItem('fju_lang')||document.documentElement.lang||'pt').toLowerCase();return raw.startsWith('ja')?'ja':raw.startsWith('en')?'en':'pt'};
 const words={
  pt:{note:'⭐ +10 pontos pelo compartilhamento no Facebook. Confirme somente após publicar. A FJU registra sua declaração; o Facebook não informa ao site se a postagem foi concluída.',button:'✓ Já publiquei no Facebook (+10 pontos)',confirm:'Você confirma que realmente publicou no Facebook? Esta ação vale pontos apenas uma vez para cada conteúdo.',loading:'Validando conta…',login:'Faça login na My Page.',notFound:'Nenhum conteúdo válido foi encontrado nesta conta.',added:'✅ +10 pontos registrados!',duplicate:'Esta publicação já recebeu pontos.',confirmed:'✓ Confirmado',failed:'Não foi possível registrar.'},

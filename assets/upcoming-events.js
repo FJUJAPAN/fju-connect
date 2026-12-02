@@ -7,7 +7,7 @@ if(host){
  const wrap=document.createElement('div');wrap.className='fju-upcoming';
  wrap.innerHTML='<p class="fju-upcoming-label">PRÓXIMOS EVENTOS</p><div id="fju-upcoming-content" aria-live="polite"><p>Carregando eventos…</p></div><div class="fju-upcoming-controls" id="fju-upcoming-controls" hidden><button type="button" id="fju-upcoming-prev" aria-label="Evento anterior">←</button><span id="fju-upcoming-count"></span><button type="button" id="fju-upcoming-next" aria-label="Próximo evento">→</button></div>';
  wrap.hidden=true;host.appendChild(wrap);
- const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+ const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
  const content=document.getElementById('fju-upcoming-content'),controls=document.getElementById('fju-upcoming-controls'),count=document.getElementById('fju-upcoming-count');
  let events=[],pos=0;
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());

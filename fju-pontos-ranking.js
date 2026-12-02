@@ -3,7 +3,7 @@ import './fju-ranking-polo.js?v=20261124-cache';
 import {criarAvatarRanking} from './fju-ranking-avatar.js?v=20261124-cache';
 import './fju-solicitacoes-pontos.js?v=20261116-youth-i18n-2';
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const db=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ');
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const style=document.createElement('style');style.textContent=`
 #fju-ranking{background:#151423;color:#fff;padding:72px 18px;scroll-margin-top:80px}
 #fju-ranking .inner{max-width:980px;margin:auto}
