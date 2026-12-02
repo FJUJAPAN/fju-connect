@@ -108,7 +108,7 @@ async function setupYouthProfileCompletion(){
   const photo=Boolean((cardPhoto&&!cardPhoto.hidden&&cardPhoto.getAttribute('src'))||(headerAvatar&&!headerAvatar.hidden&&headerAvatar.getAttribute('src')));
   const rankKey={cpo:'inicio_cpo',colaborador:'inicio_colaborador',obreiro:'inicio_obra',coordenador:'inicio_coordenacao_fju'}[String(ficha.patente||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase()];
   const rankDateRequired=rankKey?hasValidDate(extra[rankKey]):true;
-  const checks=[has(ficha.nome_completo),has(ficha.nascimento),has(ficha.telefone),has(ficha.nacionalidade_iso2),has(ficha.endereco),has(ficha.estado_civil)&&ficha.estado_civil!=='nao_informado',list(ficha.idiomas).length>0,list(ficha.projetos).length>0,has(ficha.batismo_espirito_santo),rankDateRequired,has(ficha.testemunho),photo];
+  const checks=[has(ficha.nome_completo),has(ficha.nascimento),has(ficha.telefone),has(ficha.nacionalidade_iso2),has(ficha.endereco),has(ficha.estado_civil)&&ficha.estado_civil!=='nao_informado',list(ficha.idiomas).length>0,list(ficha.projetos).length>0,has(ficha.sexo),rankDateRequired,has(ficha.testemunho),photo];
   const pct=Math.round(checks.filter(Boolean).length/checks.length*100);
   byId('fju-profile-completion-title').textContent=words.title;byId('fju-profile-completion-percent').textContent=pct+'%';byId('fju-profile-completion-fill').style.width=pct+'%';
   const track=byId('fju-profile-completion-track');track.setAttribute('role','progressbar');track.setAttribute('aria-label',words.title);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(pct));
@@ -1762,7 +1762,8 @@ async function setupYouthProfileEdit(){
     <section class="fju-edit-section">
      <h4 class="fju-edit-section-title">Trajetória espiritual e FJU</h4>
      <label>Data do batismo nas águas<input name="batismo_aguas" type="date"></label>
-     <label>Data do batismo com o Espírito Santo<input name="batismo_espirito_santo" type="date"></label>
+     <label style="display:flex;gap:9px;align-items:center"><input name="batizado_espirito_santo" type="checkbox" style="width:20px;height:20px"> Sou batizado(a) com o Espírito Santo</label>
+     <label data-spirit-date hidden>Data do batismo com o Espírito Santo (opcional)<input name="batismo_espirito_santo" type="date"></label>
      <label data-rank-field="cpo" hidden>Início no CPO<input name="inicio_cpo" type="date"></label>
      <label data-rank-field="colaborador" hidden>Início como Colaborador<input name="inicio_colaborador" type="date"></label>
      <label data-rank-field="obreiro" hidden>Início na Obra de Deus<input name="inicio_obra" type="date"></label>
@@ -1804,6 +1805,8 @@ async function setupYouthProfileEdit(){
    check.addEventListener('change',updateLanguageSummary);
    label.append(check,document.createTextNode(language));languageOptions.append(label);
   }
+  const spiritCheck=form.elements.batizado_espirito_santo,spiritDate=form.querySelector('[data-spirit-date]');
+  spiritCheck.addEventListener('change',()=>{spiritDate.hidden=!spiritCheck.checked;if(!spiritCheck.checked)form.elements.batismo_espirito_santo.value='';});
   form.elements.estado_civil.addEventListener('change',()=>{marriageWrap.hidden=form.elements.estado_civil.value!=='casado';});
   form.addEventListener('submit',async event=>{
    event.preventDefault();const button=form.querySelector('button'),status=byId('fju-youth-edit-status');
@@ -1812,7 +1815,7 @@ async function setupYouthProfileEdit(){
    if(data.estado_civil!=='casado')data.data_casamento='';
    if(!String(data.nome_completo||'').trim()){status.textContent='Informe seu nome completo.';return;}
    if(projects.length>5){status.textContent='Selecione no máximo 5 projetos.';return;}
-   const payload={nome_completo:String(data.nome_completo).trim(),telefone:data.telefone||'',nacionalidade_iso2:data.nacionalidade_iso2||'',idiomas:languages,deseja_obra_altar:form.elements.deseja_obra_altar.checked,...(data.sexo?{sexo:data.sexo}:{}),nascimento:data.nascimento||'',estado_civil:data.estado_civil||'nao_informado',data_casamento:data.data_casamento||'',endereco:data.endereco||'',batismo_aguas:data.batismo_aguas||'',batismo_espirito_santo:data.batismo_espirito_santo||'',...(form.querySelector('[data-rank-field="cpo"]').hidden?{}:{inicio_cpo:data.inicio_cpo||''}),...(form.querySelector('[data-rank-field="colaborador"]').hidden?{}:{inicio_colaborador:data.inicio_colaborador||''}),...(form.querySelector('[data-rank-field="obreiro"]').hidden?{}:{inicio_obra:data.inicio_obra||''}),...(form.querySelector('[data-rank-field="coordenador"]').hidden?{}:{inicio_coordenacao_fju:data.inicio_coordenacao_fju||''}),projetos:projects,testemunho:data.testemunho||'',observacoes:data.observacoes||''};
+   const payload={nome_completo:String(data.nome_completo).trim(),telefone:data.telefone||'',nacionalidade_iso2:data.nacionalidade_iso2||'',idiomas:languages,deseja_obra_altar:form.elements.deseja_obra_altar.checked,...(data.sexo?{sexo:data.sexo}:{}),nascimento:data.nascimento||'',estado_civil:data.estado_civil||'nao_informado',data_casamento:data.data_casamento||'',endereco:data.endereco||'',batismo_aguas:data.batismo_aguas||'',batizado_espirito_santo:form.elements.batizado_espirito_santo.checked,batismo_espirito_santo:form.elements.batizado_espirito_santo.checked?(data.batismo_espirito_santo||''):'',...(form.querySelector('[data-rank-field="cpo"]').hidden?{}:{inicio_cpo:data.inicio_cpo||''}),...(form.querySelector('[data-rank-field="colaborador"]').hidden?{}:{inicio_colaborador:data.inicio_colaborador||''}),...(form.querySelector('[data-rank-field="obreiro"]').hidden?{}:{inicio_obra:data.inicio_obra||''}),...(form.querySelector('[data-rank-field="coordenador"]').hidden?{}:{inicio_coordenacao_fju:data.inicio_coordenacao_fju||''}),projetos:projects,testemunho:data.testemunho||'',observacoes:data.observacoes||''};
    button.disabled=true;
    status.textContent='Enviando sua ficha…';
    try{
@@ -1876,6 +1879,8 @@ async function setupYouthProfileEdit(){
   const field=form.querySelector('[name="'+key+'"]');
   if(field&&!editedDuringLoad.has(key))field.value=value??'';
  }
+ const spiritField=form.querySelector('[name="batizado_espirito_santo"]');
+ if(spiritField&&!editedDuringLoad.has('batizado_espirito_santo')){spiritField.checked=records.batizado_espirito_santo===true;const w=form.querySelector('[data-spirit-date]');if(w)w.hidden=!spiritField.checked;}
  const altarField=form.querySelector('[name="deseja_obra_altar"]');
  if(altarField&&!editedDuringLoad.has('deseja_obra_altar'))altarField.checked=records.deseja_obra_altar===true;
  const normalizeSavedList=value=>{
