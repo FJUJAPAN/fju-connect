@@ -1943,6 +1943,7 @@ async function setupYouthProfileEdit(){
   const field=form.querySelector('[name="'+key+'"]');
   if(field&&!editedDuringLoad.has(key))field.value=value??'';
  }
+ {const pastor=String(records?.patente||'').trim().toLowerCase()==='pastor';const addr=form.elements.endereco?.closest('label');if(addr)addr.hidden=pastor;}
  const spiritField=form.querySelector('[name="batizado_espirito_santo"]');
  if(spiritField&&!editedDuringLoad.has('batizado_espirito_santo')){spiritField.checked=records.batizado_espirito_santo===true;const w=form.querySelector('[data-spirit-date]');if(w)w.hidden=!spiritField.checked;}
  const altarField=form.querySelector('[name="deseja_obra_altar"]');
