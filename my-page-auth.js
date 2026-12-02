@@ -1395,6 +1395,7 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
         }catch(_){if(unconfirmed)unconfirmed.hidden=true;}})();
       }else if(unconfirmed)unconfirmed.hidden=true;
       shortcut.textContent=lastRole==='national'?'Painel Nacional →':'Painel do Coordenador →';
+      if(lastRole!=='national')void client.rpc('fju_sou_pastor').then(({data})=>{if(data===true&&current===updateSequence){shortcut.textContent='Painel do Pastor →';const pl=byId('fju-profile-admin-panel-link');if(pl)pl.textContent='Painel do Pastor';}}).catch(()=>{});
     }
     // Do not advertise unimplemented saved articles.
     const savedTile=dialog.querySelector('[data-fju-youth-panel="saved"]');
