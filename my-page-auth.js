@@ -486,7 +486,7 @@ async function loadSignupPolos(){
 const signupDetails=createSignupDetails();
 const signupGroup=document.createElement('select');signupGroup.id='fju-signup-group';
 signupGroup.style.cssText='padding:12px;border-radius:10px;background:white;color:#172033';
-for(const [value,label] of [['FJU','FJU (jovem)'],['FTU','FTU'],['Calebe','Calebe'],['EVG','EVG'],['Obreiros','Obreiros'],['Membros','Membros da igreja']])signupGroup.add(new Option(label,value));
+for(const [value,label] of [['FJU','FJU (jovem)'],['FTU','FTU'],['Calebe','Calebe'],['EVG','EVG'],['Obreiros','Obreiros'],['Membros','Membros da igreja'],['Pastor','Pastor']])signupGroup.add(new Option(label,value));
 const isCoordinatorSignup=()=>new URLSearchParams(window.location.search).get('cadastro')==='1'&&new URLSearchParams(window.location.search).get('tipo')==='coordenador';
 const isYouthSignup=()=>signupGroup.value==='FJU'||isCoordinatorSignup();
 function syncSignupGroup(){
@@ -759,7 +759,7 @@ async function renderYouthSignup(user,isAdmin,current){
   const {data:groups,error:groupError}=await client.rpc('fju_meu_grupo_igreja');
   if(current!==updateSequence||passwordRecovery)return;
   const group=Array.isArray(groups)?groups[0]:groups;
-  const churchGroups=['FTU','Calebe','EVG','Obreiros','Membros'];
+  const churchGroups=['FTU','Calebe','EVG','Obreiros','Membros','Pastor'];
   const requestedChurchGroup=churchGroups.includes(user.user_metadata?.signup_group)?user.user_metadata.signup_group:null;
   if(group){
     sessionStorage.removeItem('fju-church-pending-signup');
