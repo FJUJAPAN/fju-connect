@@ -1,7 +1,7 @@
 /* FJU CONNECT JAPAN — acesso no site oficial, sem redirecionar após login.
    Compartilha o Supabase Auth com /fju-connect-admin/ na mesma origem GitHub Pages.
    Não autoriza funções administrativas: isso depende de perfis + RLS no Supabase. */
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 import {installStorageCache} from './storage-cache.js?v=20261202';
 
 const client=installStorageCache(globalThis.fjuSupabaseClient??=createClient(

@@ -1,0 +1,8 @@
+# Arquivos internos que não precisam ir para o site
+supabase
+painel-interno
+tests
+docs
+scripts
+.github
+SECURITY_REPORT.md

@@ -2,9 +2,11 @@
 // - No navegador: leva direto para o mesmo caminho no endereço novo.
 // - No atalho da tela de início (app instalado): mostra como trocar o ícone.
 (function(){
- var antigos=['fju-connect.vercel.app'];
+ var antigos=['fju-connect.vercel.app','fjujapan.github.io'];
  if(antigos.indexOf(location.hostname)<0)return;
- var destino='https://www.fju.jp'+location.pathname+location.search+location.hash;
+ // Na cópia antiga do GitHub Pages o site fica em /fju-connect/...
+ var caminho=location.hostname==='fjujapan.github.io'?location.pathname.replace(/^\/fju-connect(?=\/|$)/,'')||'/':location.pathname;
+ var destino='https://www.fju.jp'+caminho+location.search+location.hash;
  var instalado=(window.navigator&&window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
  if(!instalado){location.replace(destino);return;}
  var lang=(navigator.language||'pt').slice(0,2);
