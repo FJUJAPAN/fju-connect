@@ -6,7 +6,7 @@ const root=new URL('../',import.meta.url);
 const auth=readFileSync(new URL('my-page-auth.js',root),'utf8');
 const index=readFileSync(new URL('index.html',root),'utf8');
 const sql=readFileSync(new URL('supabase/20261027_cadastro_grupos_igreja.sql',root),'utf8');
-const pastorSql=readFileSync(new URL('supabase/20261203_add_pastor_church_group.sql',root),'utf8');
+const removePastorSql=readFileSync(new URL('supabase/20261205_remove_pastor_do_cadastro_proprio.sql',root),'utf8');
 
 test('a ficha detalhada FJU pede foto e dados no fluxo correto',()=>{
  assert.match(auth,/signupDetails\.root\.hidden=youth&&!coordinator;/);
@@ -39,10 +39,8 @@ test('HTML atualiza versão do javascript do cadastro',()=>{
 });
 
 
-test('Pastor é uma categoria de conta da igreja, sem privilégios administrativos',()=>{
- assert.match(auth,/\['Pastor','Pastor'\]/);
- assert.match(auth,/const churchGroups=\['FTU','Calebe','EVG','Obreiros','Membros','Pastor'\]/);
- assert.match(pastorSql,/grupo in \('FTU','Calebe','EVG','Obreiros','Membros','Pastor'\)/);
- assert.match(pastorSql,/p_grupo not in \('FTU','Calebe','EVG','Obreiros','Membros','Pastor'\)/);
- assert.doesNotMatch(pastorSql,/INSERT INTO public\.fju_perfis|papel\s*=\s*'nacional'|papel\s*=\s*'coordenador'/i);
+test('Pastor não aparece no cadastro: só o Nacional define, pela patente na ficha',()=>{
+ assert.doesNotMatch(auth,/\['Pastor','Pastor'\]/);
+ assert.match(auth,/const churchGroups=\['FTU','Calebe','EVG','Obreiros','Membros'\]/);
+ assert.match(removePastorSql,/grupo in \('FTU','Calebe','EVG','Obreiros','Membros'\)/);
 });
