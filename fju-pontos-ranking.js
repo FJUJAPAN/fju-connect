@@ -71,13 +71,15 @@ function rank(){
    if(!score.data?.length){const item=document.createElement('li');item.textContent=t('empty');list.append(item);return;}
    // Fotos do ranking: reaproveita os links guardados no aparelho (ver signed-url-cache.js)
    // e só pede links novos quando falta a foto de alguém.
+   // Fotos só para quem está logado (proteção da imagem dos jovens, inclusive menores).
    const rankPhotos={};
-   const ids=[...new Set(score.data.map(x=>x.usuario_id).filter(Boolean))];
+   const sessao=(await db.auth.getSession().catch(()=>({data:{}})))?.data?.session||null;
+   const ids=sessao?[...new Set(score.data.map(x=>x.usuario_id).filter(Boolean))]:[];
    for(const id of ids){const u=window.fjuSignedUrlLer?.('rank:'+id);if(u)rankPhotos[id]=u;}
-   if(ids.some(id=>!rankPhotos[id])){
+   if(sessao&&ids.some(id=>!rankPhotos[id])){
     try{
      const photoResponse=await fetch('https://hmacroktklgwkofxsygv.supabase.co/functions/v1/fju-ranking-fotos',{
-      method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'},
+      method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ','Authorization':'Bearer '+sessao.access_token},
       body:JSON.stringify({periodo:period,inicio:key})
      });
      if(photoResponse.ok){
