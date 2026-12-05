@@ -12,7 +12,7 @@ import urllib.request
 BASE = "https://hmacroktklgwkofxsygv.supabase.co"
 BUCKET = "fju-materias"
 KEY = os.environ["SUPABASE_ANON_KEY"]
-SITE = "https://fjujapan.github.io/fju-connect/"
+SITE = "https://www.fju.jp/"
 HEAD = {"apikey": KEY, "Authorization": "Bearer " + KEY}
 
 

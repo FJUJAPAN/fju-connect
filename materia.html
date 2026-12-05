@@ -33,7 +33,7 @@ async function show(a,lang){const u=ui[lang]||ui.pt;document.documentElement.lan
 nationalAccess().then(allowed=>{
  if(!allowed||!root.contains(content))return;
  const edit=add(content,'a',lang==='ja'?'✎ 記事を編集（全国管理者）':lang==='en'?'✎ Edit article (National)':'✎ Editar matéria (Nacional)','fju-national-edit');
- edit.href='https://fjujapan.github.io/fju-connect-admin/materias.html?editar='+encodeURIComponent(a.id);
+ edit.href='https://admin.fju.jp/materias.html?editar='+encodeURIComponent(a.id);
  edit.setAttribute('aria-label',edit.textContent);const heading=content.querySelector('.title');if(heading)heading.after(edit);
 });
 const explore=add(content,'a',u.explore,'explore');explore.href='materias.html?lang='+encodeURIComponent(lang);document.title=a['titulo_'+lang]+' | FJU Connect JAPAN';const comments=document.getElementById('fju-materia-comments');if(comments){comments.hidden=false;window.dispatchEvent(new CustomEvent('fju:article-ready',{detail:{id:a.id,lang}}));}}
