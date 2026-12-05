@@ -2,7 +2,7 @@
 // A tela só mostra o que o banco libera: o acesso vem de fju_projetos_acesso()
 // (projeto marcado na ficha do jovem; Nacional vê todos). Conteúdos futuros de
 // cada projeto devem ser protegidos no banco com fju_tem_projeto().
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
 const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 

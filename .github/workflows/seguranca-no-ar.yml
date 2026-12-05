@@ -1,0 +1,20 @@
+name: FJU JAPAN - Segurança dos sites no ar
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 21 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seguranca:
+    name: Verificar cabeçalhos, arquivos internos, API e login
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a publicação na Vercel
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: Testar
+        run: python3 tests/seguranca/verificar_no_ar.py
