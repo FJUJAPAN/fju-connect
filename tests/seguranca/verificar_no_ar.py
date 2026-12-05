@@ -86,6 +86,15 @@ checar("foto privada não abre sem login", st != 200, str(st))
 st, _, corpo = pedir(f"{SUPABASE}/storage/v1/object/list/fju-fotos", "POST", json.dumps({"prefix": "", "limit": 5}).encode(), api)
 checar("visitante não lista fotos das fichas", not (st == 200 and corpo.strip() not in (b"[]",)), str(st))
 
+# 4b. Fotos do ranking só com login; endereço antigo do GitHub Pages fora das origens; funções internas fechadas
+st, _, _ = pedir(f"{SUPABASE}/functions/v1/fju-ranking-fotos", "POST", json.dumps({"periodo": "semanal", "inicio": "2026-11-30"}).encode(), {"apikey": CHAVE_PUBLICA, "Content-Type": "application/json", "Origin": "https://www.fju.jp"})
+checar("fotos do ranking exigem login", st == 401, str(st))
+st, _, _ = pedir(f"{SUPABASE}/functions/v1/fju-admin-handoff", "OPTIONS", None, {"Origin": "https://fjujapan.github.io", "Access-Control-Request-Method": "POST"})
+checar("entrada no painel recusa a origem antiga fjujapan.github.io", st == 403, str(st))
+for rpc in ["fju_eh_nacional", "fju_sou_pastor", "fju_acessa_polo", "fju_ler_meus_complementos"]:
+    st, _, _ = pedir(f"{SUPABASE}/rest/v1/rpc/{rpc}", "POST", b"{}", api)
+    checar(f"visitante não executa função interna {rpc}", st in (401, 403, 404), str(st))
+
 # 5. Limite de tentativas de login (e-mail inexistente, senha errada)
 if "--sem-limite-login" not in sys.argv:
     email = f"teste-limite-{uuid.uuid4().hex[:10]}@example.invalid"
