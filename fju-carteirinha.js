@@ -4,11 +4,11 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const $=id=>document.getElementById(id);
-const lang=()=>{const v=(document.documentElement.lang||localStorage.getItem('fju_lang')||'pt').toLowerCase();return v.startsWith('ja')?'ja':v.startsWith('en')?'en':'pt'};
+const lang=()=>{const v=(localStorage.getItem('fju_lang')||localStorage.getItem('fju_language')||document.documentElement.lang||'pt').toLowerCase();return v.startsWith('ja')?'ja':v.startsWith('en')?'en':'pt'};
 const T={
- pt:{btn:'Minha carteirinha · QR de check-in',titulo:'Carteirinha FJU',mostre:'Mostre este QR ao coordenador na entrada da igreja.',id:'ID FJU',polo:'Polo',patente:'Patente',renovar:'Gerar novo código',renovarQ:'Gerar um novo código? O QR antigo deixa de funcionar.',fechar:'Fechar',erro:'Não foi possível abrir a carteirinha agora.',dica:'Dica: aumente o brilho da tela.',sem:'Ficha ainda não vinculada'},
- ja:{btn:'会員証・チェックインQR',titulo:'FJU 会員証',mostre:'教会の入口でコーディネーターにこのQRを見せてください。',id:'FJU ID',polo:'教会',patente:'階級',renovar:'新しいコードを作成',renovarQ:'新しいコードを作成しますか？古いQRは使えなくなります。',fechar:'閉じる',erro:'会員証を開けませんでした。',dica:'画面を明るくすると読み取りやすくなります。',sem:'名簿と未連携'},
- en:{btn:'My card · check-in QR',titulo:'FJU Card',mostre:'Show this QR to the coordinator at the church entrance.',id:'FJU ID',polo:'Church',patente:'Rank',renovar:'Generate new code',renovarQ:'Generate a new code? The old QR will stop working.',fechar:'Close',erro:'Could not open your card right now.',dica:'Tip: turn up your screen brightness.',sem:'Record not linked yet'}
+ pt:{btn:'Minha carteirinha · QR de check-in',retro:'Minha retrospectiva',titulo:'Carteirinha FJU',mostre:'Mostre este QR ao coordenador na entrada da igreja.',id:'ID FJU',polo:'Polo',patente:'Patente',renovar:'Gerar novo código',renovarQ:'Gerar um novo código? O QR antigo deixa de funcionar.',fechar:'Fechar',erro:'Não foi possível abrir a carteirinha agora.',dica:'Dica: aumente o brilho da tela.',sem:'Ficha ainda não vinculada'},
+ ja:{btn:'会員証・チェックインQR',retro:'年間まとめ',titulo:'FJU 会員証',mostre:'教会の入口でコーディネーターにこのQRを見せてください。',id:'FJU ID',polo:'教会',patente:'階級',renovar:'新しいコードを作成',renovarQ:'新しいコードを作成しますか？古いQRは使えなくなります。',fechar:'閉じる',erro:'会員証を開けませんでした。',dica:'画面を明るくすると読み取りやすくなります。',sem:'名簿と未連携'},
+ en:{btn:'My card · check-in QR',retro:'My year in review',titulo:'FJU Card',mostre:'Show this QR to the coordinator at the church entrance.',id:'FJU ID',polo:'Church',patente:'Rank',renovar:'Generate new code',renovarQ:'Generate a new code? The old QR will stop working.',fechar:'Close',erro:'Could not open your card right now.',dica:'Tip: turn up your screen brightness.',sem:'Record not linked yet'}
 };
 const t=()=>T[lang()];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,6 +21,7 @@ function estilo(){
  if($('fju-cart-style'))return;
  const st=document.createElement('style');st.id='fju-cart-style';
  st.textContent=`#fju-cart-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 4px;padding:13px 16px;border:0;border-radius:16px;font:800 15px system-ui;color:#fff;cursor:pointer;background:linear-gradient(100deg,#8b5cf6,#3b82f6 55%,#22d3ee);box-shadow:0 0 0 1px #8b5cf640,0 10px 30px -10px #8b5cf6aa}
+#fju-retro-btn{display:block;text-align:center;margin:8px 0 4px;padding:12px 16px;border-radius:16px;font:800 14px system-ui;color:#f4f2ff!important;text-decoration:none;background:#171329;border:1px solid #8b5cf677;box-shadow:inset 3px 0 0 #ff2e55}
 #fju-cart{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:#06050bf2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #fju-cart .c{width:min(380px,100%);border-radius:26px;padding:20px 20px 18px;color:#f4f2ff;background:radial-gradient(circle at 90% 0,#8b5cf655,transparent 55%),radial-gradient(circle at 0 100%,#22d3ee26,transparent 55%),linear-gradient(160deg,#1b1533,#0b0915);border:1px solid #8b5cf677;box-shadow:inset 3px 0 0 #ff2e55,0 30px 80px -20px #8b5cf6aa;font-family:system-ui,-apple-system,sans-serif}
 #fju-cart .top{display:flex;justify-content:space-between;align-items:center;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#a7a2c4}
@@ -49,7 +50,7 @@ async function abrir(renovar=false){
   const num=data.numero!=null?String(data.numero).padStart(4,'0'):'—';
   ov.innerHTML=`<div class="c"><div class="top"><b>FJU<i>.</i> JAPAN</b><span>${esc(L.titulo)}</span></div>
    <h2>${esc(data.nome||L.sem)}</h2>
-   <div class="meta"><div><small>${esc(L.id)}</small><span>#${esc(num)}</span></div><div><small>${esc(L.polo)}</small><span>${esc(data.polo||'—')}</span></div><div><small>${esc(L.patente)}</small><span>${esc(data.patente?data.patente[0].toUpperCase()+data.patente.slice(1):'—')}</span></div></div>
+   <div class="meta"><div><small>${esc(L.id)}</small><span>#${esc(num)}</span></div><div><small>${esc(L.polo)}</small><span>${esc(data.polo||'—')}</span></div><div><small>${esc(L.patente)}</small><span>${esc(data.patente?(data.patente.toLowerCase()==='cpo'?'CPO':data.patente[0].toUpperCase()+data.patente.slice(1)):'—')}</span></div></div>
    <div class="qr"><img alt="QR" src="${img}"></div>
    <p>${esc(L.mostre)}</p><p class="d">${esc(L.dica)}</p>
    <div class="ac"><button type="button" data-a="r">${esc(L.renovar)}</button><button type="button" class="x" data-a="f">${esc(L.fechar)}</button></div></div>`;
@@ -59,10 +60,11 @@ async function abrir(renovar=false){
 }
 function colocar(){
  const card=$('fju-member-collectible');
- if(!card||card.hidden){$('fju-cart-btn')?.remove();return;}
+ if(!card||card.hidden){$('fju-cart-btn')?.remove();$('fju-retro-btn')?.remove();return;}
  if($('fju-cart-btn'))return;
  estilo();const b=document.createElement('button');b.type='button';b.id='fju-cart-btn';b.setAttribute('data-n-keep','');b.textContent='🎫 '+t().btn;b.addEventListener('click',()=>abrir());
- card.after(b);
+ const r=document.createElement('a');r.id='fju-retro-btn';r.setAttribute('data-n-keep','');r.href='./retrospectiva/';r.textContent='✨ '+t().retro+' '+new Date().getFullYear();
+ card.after(b,r);
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')$('fju-cart')?.remove();});
 new MutationObserver(colocar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
