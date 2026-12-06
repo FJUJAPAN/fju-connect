@@ -1,0 +1,129 @@
+/* FJU CONNECT — Tema Neon (preto · roxo · azul neon · traços vermelhos)
+   Carregado por último na página para sobrepor os estilos antigos. */
+:root{
+  --n-bg:#06050b;--n-bg2:#0b0915;--n-card:#110e1d;--n-card2:#171329;
+  --n-line:#2a2342;--n-line2:#3b3160;
+  --n-purple:#8b5cf6;--n-purple2:#b49bff;--n-blue:#22d3ee;--n-blue2:#3b82f6;--n-red:#ff2e55;
+  --n-text:#f4f2ff;--n-muted:#a7a2c4;
+  --n-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --n-grad:linear-gradient(100deg,#8b5cf6 0%,#3b82f6 55%,#22d3ee 100%);
+  --n-glow:0 0 0 1px #8b5cf640,0 10px 40px -8px #8b5cf699,0 0 60px -20px #22d3ee88;
+  color-scheme:dark;
+}
+html,html body{background:var(--n-bg)!important;color:var(--n-text)}
+html body ::selection{background:var(--n-purple);color:#fff}
+html body :focus-visible{outline:2px solid var(--n-blue)!important;outline-offset:3px}
+
+/* Fundo com brilho, como o do perfil de referência */
+html body main{background:
+  radial-gradient(900px 520px at 50% -120px,#7c3aed55,transparent 70%),
+  radial-gradient(700px 500px at 100% 18%,#22d3ee1f,transparent 70%),
+  radial-gradient(700px 600px at 0% 45%,#8b5cf61f,transparent 70%),
+  var(--n-bg)}
+
+/* Cabeçalho */
+html body .site-header{background:#06050bd9!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--n-line)!important;box-shadow:0 1px 0 #ff2e5533,0 10px 30px #0008!important}
+html body .brand-dot,html body .footer-logo span{color:var(--n-red)!important}
+html body .brand-sub i{color:var(--n-blue)!important}
+html body .desktop-nav a:hover{color:var(--n-blue)!important}
+html body .header-contact{background:var(--n-grad)!important;border:0!important;border-radius:999px!important}
+html body .brand-stripe{background:linear-gradient(90deg,var(--n-purple),var(--n-blue) 70%,var(--n-red))!important;height:2px!important}
+
+/* Títulos em fonte de código */
+html body .hero h1,html body .section h2,html body .closing-inner h2,html body .action-section-head h2,html body .live-panel h3{font-family:var(--n-mono)!important;letter-spacing:-.04em!important;font-weight:700!important}
+html body .section h2,html body .action-section-head h2,html body .moments-section h2{color:var(--n-text)!important}
+html body .section h2 span,html body .action-section-head h2 span,html body .moments-section h2 span,html body .hero h1>span{
+  background:var(--n-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:italic}
+html body .eyebrow,html body .kicker,html body .fju-find-eyebrow,html body .live-label,html body .action-photo-number{font-family:var(--n-mono)!important;color:var(--n-blue)!important;letter-spacing:.12em!important}
+html body .section-intro p,html body .action-section-head p,html body .moments-section .section-intro p,html body .closing-inner p,html body .hero-copy>p,html body .live-panel-copy>p,html body .countdown-wrap{color:var(--n-muted)!important}
+
+/* Hero */
+html body .hero{background:transparent!important}
+html body .hero:before{background:radial-gradient(closest-side,#8b5cf655,transparent)!important;clip-path:none!important;border-radius:50%;filter:blur(30px)}
+html body .hero:after{height:2px!important;background:linear-gradient(90deg,transparent,var(--n-purple) 30%,var(--n-blue) 70%,transparent)!important}
+html body .hero-glow-a{background:#8b5cf655!important}
+html body .hero-glow-b{background:#22d3ee33!important}
+html body .hero h1 em{color:#fff!important;background:linear-gradient(transparent 72%,#ff2e55cc 72% 88%,transparent 88%)!important}
+html body .live-dot,html body .fju-find-dot{background:#22e08a!important;box-shadow:0 0 0 4px #22e08a26,0 0 12px #22e08a!important}
+html body .hero-meta{color:var(--n-muted)!important}
+html body .hero-main-photo{outline:1px solid var(--n-line2)!important;box-shadow:0 0 0 1px #8b5cf655,0 30px 80px -20px #8b5cf6aa,0 0 80px -30px #22d3ee!important;border-radius:28px!important}
+html body .hero-main-photo:after{background:linear-gradient(0deg,#06050bd0,transparent 45%)!important}
+html body .hero-side-photo{border-color:var(--n-card)!important;border-radius:18px!important;box-shadow:0 0 0 1px var(--n-line2),0 14px 38px #000c!important}
+html body .hero-photo-corner{text-shadow:2px 3px var(--n-purple)!important}
+html body .hero-photo-corner span{color:var(--n-red)!important}
+html body .ticker{background:var(--n-grad)!important;color:#fff!important;font-family:var(--n-mono)!important}
+html body .ticker span{color:#06050b!important}
+
+/* Botões */
+html body .btn{border-radius:16px!important;font-weight:800}
+html body .btn-primary,html body .fju-find-cta,html body .project-culture-link,html body .pv2-all{background:var(--n-grad)!important;border:0!important;color:#fff!important;box-shadow:var(--n-glow)!important}
+html body .btn-primary:hover,html body .fju-find-cta:hover{filter:brightness(1.12)}
+html body .btn-ghost,html body .btn-outline{background:var(--n-card)!important;border:1px solid var(--n-line2)!important;color:var(--n-text)!important}
+html body .btn-light{background:var(--n-text)!important;color:#0b0915!important}
+
+/* Seções: tudo escuro */
+html body .section,html body .projects-section,html body .live-section,html body .stories-section,html body .action-section,html body .poles-section,html body .music-section,html body .moments-section,html body .fju-find-banner,html body .fju-news{background:transparent!important;color:var(--n-text)!important}
+
+/* Cartões no estilo do perfil de referência */
+html body .fju-find-link,html body .live-panel,html body .story-card,html body .pv2-card,html body .project-card,html body .fju-news-card,html body .locator,html body .polo-item,html body .spotify-frame{
+  background:linear-gradient(160deg,var(--n-card2),var(--n-card))!important;border:1px solid var(--n-line)!important;border-radius:22px!important;box-shadow:0 20px 50px -25px #000,inset 0 1px 0 #ffffff0d!important;color:var(--n-text)!important}
+html body .fju-find-link{box-shadow:var(--n-glow)!important;border-color:#8b5cf677!important;border-left:3px solid var(--n-red)!important}
+html body .fju-find-pin{background:var(--n-card)!important;border-color:var(--n-blue)!important;box-shadow:0 0 0 12px #22d3ee14,0 0 30px #22d3ee66!important}
+html body .fju-find-orbit{border-color:#8b5cf640!important}
+
+/* Projetos */
+html body .pv2-card *{border-color:var(--n-line)}
+html body .pv2-body{background:transparent!important}
+html body .pv2-body h3,html body .pv2-card h3{color:var(--n-text)!important;font-family:var(--n-mono)!important}
+html body .pv2-body p,html body .pv2-card p{color:var(--n-muted)!important}
+html body .pv2-link{color:var(--n-blue)!important}
+html body .pv2-media{background:linear-gradient(135deg,#1b1533,#0d1a2e)!important}
+html body .pv2-mark{border-radius:8px!important;font-family:var(--n-mono)!important;background:#8b5cf62a!important;color:var(--n-purple2)!important;border:1px solid #8b5cf655!important}
+html body .pv2-mark.mark-help{background:#ff2e5522!important;color:#ff7a93!important;border-color:#ff2e5566!important}
+html body .pv2-mark.mark-sport,html body .pv2-mark.mark-bjj{background:#22d3ee1f!important;color:var(--n-blue)!important;border-color:#22d3ee55!important}
+
+/* Live */
+html body .live-panel-copy{background:transparent!important}
+html body .live-panel h3 em{background:var(--n-red)!important;border-radius:8px}
+html body .live-panel-art{background:radial-gradient(circle at 50% 42%,#3b2a7a 0,#140f2b 55%,#06050b 100%)!important}
+html body .live-panel-art:before{background:linear-gradient(135deg,#8b5cf633,#06050bcc)!important}
+html body .live-panel-art:after{background:var(--n-grad)!important;height:3px!important}
+html body .live-ring{border-color:#22d3eeaa!important;box-shadow:0 0 0 26px #8b5cf60f,0 0 0 53px #22d3ee08,0 0 40px #22d3ee55!important}
+html body .live-bottom span{color:var(--n-red)!important}
+
+/* Momentos e histórias */
+html body .moment-photo,html body .action-photo{border-radius:18px!important;background:var(--n-card)!important;border:1px solid var(--n-line)}
+html body .action-photo:after{background:linear-gradient(0deg,#06050be8,transparent 62%)!important}
+html body .story-card-main:after{background:linear-gradient(0deg,#0b0915f0,#2a1a5a40 90%)!important}
+html body .story-card-side:after{background:linear-gradient(0deg,#3b0b1cf0,#ff2e5540 90%)!important}
+html body .story-card-side{border-color:#ff2e5566!important}
+html body .action-social-link{color:var(--n-blue)!important;border-bottom-color:var(--n-red)!important}
+
+/* Encerramento e rodapé */
+html body .closing-section{border-top:1px solid var(--n-line)!important;background:var(--n-bg)!important}
+html body .closing-section:before{background:radial-gradient(600px 300px at 50% 0,#8b5cf655,transparent),#06050bcc!important}
+html body .closing-inner h2 span{color:#fff!important;background:linear-gradient(transparent 70%,#ff2e55cc 70% 88%,transparent 88%)!important}
+html body .social-row a{color:var(--n-muted)!important}
+html body .social-row a:hover{color:var(--n-blue)!important}
+html body .footer{background:#04030a!important;border-top:1px solid var(--n-line)!important;color:var(--n-text)!important}
+html body .footer-logo small,html body .footer p,html body .editor-link{color:var(--n-muted)!important}
+
+/* Localizador de polos */
+html body .search-wrap input,html body .reference-row select{background:var(--n-bg2)!important;color:var(--n-text)!important;border:1px solid var(--n-line2)!important;border-radius:14px!important}
+html body .polo-item h3{color:var(--n-text)!important}
+html body .polo-item p,html body .polo-address{color:var(--n-muted)!important}
+html body .polo-rank,html body .polo-count{background:#8b5cf622!important;color:var(--n-purple2)!important;border-color:#8b5cf655!important}
+html body .polo-distance{color:var(--n-blue)!important}
+html body .polo-actions a{border-color:var(--n-line2)!important;color:var(--n-text)!important;border-radius:12px!important}
+html body .polo-actions a.primary-action{background:var(--n-grad)!important;border:0!important}
+html body .polo-nearest{border-color:var(--n-red)!important;box-shadow:0 0 0 1px #ff2e5544,0 8px 30px #ff2e5522!important}
+html body .polo-nearest>.polo-rank,html body .polo-nearest-tag{background:var(--n-red)!important;color:#fff!important}
+
+/* Barra inferior (app) */
+html body .fju-app-bottom{background:#06050be6!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--n-line)!important}
+html body .fju-app-bottom a[aria-current],html body .fju-app-bottom .active,html body .fju-app-bottom .is-active{color:var(--n-blue)!important}
+
+/* Blocos de marca (HELP, UNI) */
+html body .pv2-brand{background:radial-gradient(circle at 50% 120%,#8b5cf655,transparent 65%),linear-gradient(135deg,#1b1533,#0d1a2e)!important;font-family:var(--n-mono)!important;letter-spacing:.08em}
+html body .pv2-brand.mark-help{color:#ff5c7c!important;text-shadow:0 0 24px #ff2e5599}
+html body .pv2-brand.mark-uniforca{color:var(--n-blue)!important;text-shadow:0 0 24px #22d3ee99}
