@@ -1,0 +1,53 @@
+/* FJU CONNECT — Identidade neon para todas as páginas
+   (preto · roxo · azul neon · traços vermelhos). Funciona junto com fju-neon-auto.js,
+   que marca fundos claros e azul-marinho antigos para escurecer. */
+:root{
+  --n-bg:#06050b;--n-bg2:#0b0915;--n-card:#110e1d;--n-card2:#171329;
+  --n-line:#2a2342;--n-line2:#3b3160;
+  --n-purple:#8b5cf6;--n-purple2:#b49bff;--n-blue:#22d3ee;--n-blue2:#3b82f6;--n-red:#ff2e55;
+  --n-text:#f4f2ff;--n-muted:#a7a2c4;
+  --n-mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --n-grad:linear-gradient(100deg,#8b5cf6 0%,#3b82f6 55%,#22d3ee 100%);
+  --n-glow:0 0 0 1px #8b5cf640,0 10px 30px -10px #8b5cf6aa,0 0 40px -18px #22d3ee99;
+  color-scheme:dark;
+}
+html.fju-neon,html.fju-neon body{background-color:var(--n-bg)!important;color:var(--n-text)!important}
+html.fju-neon body{background-image:
+  radial-gradient(900px 520px at 50% -140px,#7c3aed4d,transparent 70%),
+  radial-gradient(700px 500px at 100% 25%,#22d3ee17,transparent 70%),
+  radial-gradient(700px 600px at 0% 65%,#8b5cf617,transparent 70%)!important;background-attachment:fixed!important}
+html.fju-neon ::selection{background:var(--n-purple);color:#fff}
+html.fju-neon :focus-visible{outline:2px solid var(--n-blue)!important;outline-offset:3px}
+html.fju-neon :is(h1,h2){font-family:var(--n-mono)!important;letter-spacing:-.03em!important}
+html.fju-neon a:not([class]){color:var(--n-blue)}
+
+/* Marcas aplicadas pelo fju-neon-auto.js */
+html.fju-neon .n-dk{background-color:var(--n-card)!important;background-image:linear-gradient(160deg,var(--n-card2),var(--n-card))!important;border-color:var(--n-line)!important;box-shadow:0 18px 40px -28px #000!important;color:var(--n-text)!important}
+html.fju-neon .n-sec{background-color:transparent!important;background-image:none!important;border-color:var(--n-line)!important;color:var(--n-text)!important}
+html.fju-neon .n-nv{background-color:var(--n-card)!important;background-image:radial-gradient(circle at 85% 0,#8b5cf633,transparent 60%),linear-gradient(160deg,var(--n-card2),var(--n-card))!important;border-color:var(--n-line)!important;color:var(--n-text)!important}
+html.fju-neon .n-bar{background-color:#06050bd9!important;background-image:none!important;border-color:var(--n-line)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.fju-neon .n-btn{background:var(--n-grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:var(--n-glow)!important}
+html.fju-neon .n-dkb{background:var(--n-card2)!important;border:1px solid var(--n-line2)!important;color:var(--n-text)!important;box-shadow:none!important}
+html.fju-neon .n-fg{color:var(--n-text)!important}
+html.fju-neon .n-mut{color:var(--n-muted)!important}
+html.fju-neon .n-acc{color:var(--n-blue)!important}
+html.fju-neon .n-ln{border-color:var(--n-line)!important}
+
+/* Campos */
+html.fju-neon :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=submit]):not([type=button]),select,textarea){background:var(--n-bg2)!important;color:var(--n-text)!important;border:1px solid var(--n-line2)!important}
+html.fju-neon :is(input,select,textarea):focus{border-color:var(--n-purple)!important;box-shadow:0 0 0 3px #8b5cf633!important;outline:none!important}
+html.fju-neon ::placeholder{color:#6b6590!important}
+html.fju-neon option{background:var(--n-bg2);color:var(--n-text)}
+html.fju-neon :is(input[type=checkbox],input[type=radio],progress){accent-color:var(--n-purple)}
+
+/* Tabelas */
+html.fju-neon table{border-color:var(--n-line)!important}
+html.fju-neon th{background:var(--n-bg2)!important;color:var(--n-muted)!important;border-color:var(--n-line2)!important}
+html.fju-neon td{border-color:var(--n-line)!important}
+
+/* Cabeçalho compartilhado e barra inferior do app */
+html.fju-neon :is(.site-header,.fju-shared-header,.fju-header,header.fju-top){background:#06050bd9!important;border-bottom:1px solid var(--n-line)!important;box-shadow:0 1px 0 #ff2e5533!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html.fju-neon .fju-app-bottom{background:#06050be6!important;border-top:1px solid var(--n-line)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html.fju-neon .fju-app-bottom :is(a[aria-current],.active,.is-active){color:var(--n-blue)!important}
+html{scrollbar-color:#3b3160 transparent}
+@media print{html.fju-neon,html.fju-neon body{background:#fff!important;color:#000!important}}
