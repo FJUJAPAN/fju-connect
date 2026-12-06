@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" class="fju-neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06050b">
+<title>Inscrição | FJU Connect Japan</title>
+<link rel="stylesheet" href="../fju-neon-base.css?v=20261206-1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Noto Sans JP",sans-serif;color:var(--n-text);min-height:100vh}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#06050bd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--n-line);box-shadow:0 1px 0 #ff2e5533}
+.top b{font-family:var(--n-mono);letter-spacing:.14em;font-size:13px}.top b i{color:var(--n-red);font-style:normal}.top span{color:var(--n-muted);font-family:var(--n-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.top a{margin-left:auto;color:var(--n-text);text-decoration:none;border:1px solid var(--n-line2);border-radius:12px;padding:8px 12px;font-size:13px;background:var(--n-card)}
+main{max-width:520px;margin:0 auto;padding:22px 16px 50px}
+.k{font-family:var(--n-mono);color:var(--n-blue);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:var(--n-mono);font-size:32px;line-height:1.05;margin:8px 0 10px;letter-spacing:-.04em}
+.info{display:grid;gap:8px;margin:14px 0}.info div{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--n-card);border:1px solid var(--n-line)}
+.desc{color:var(--n-muted);white-space:pre-line}
+form,.box{margin-top:18px;padding:18px;border-radius:20px;background:linear-gradient(160deg,var(--n-card2),var(--n-card));border:1px solid var(--n-line);box-shadow:inset 3px 0 0 var(--n-red)}
+label{display:block;font-size:13px;color:var(--n-muted);margin:10px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;font:inherit}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;font:800 16px system-ui;color:#fff;cursor:pointer;background:var(--n-grad);box-shadow:var(--n-glow);text-align:center;text-decoration:none}
+.btn.sec{background:var(--n-card2);border:1px solid var(--n-line2);box-shadow:none}
+.msg{margin-top:10px;color:#ff7a93;font-size:14px;min-height:20px}
+.ticket{margin-top:18px;border-radius:24px;padding:20px;background:radial-gradient(circle at 90% 0,#8b5cf655,transparent 55%),radial-gradient(circle at 0 100%,#22d3ee26,transparent 55%),linear-gradient(160deg,#1b1533,#0b0915);border:1px solid #8b5cf677;box-shadow:inset 3px 0 0 #ff2e55,0 30px 80px -20px #8b5cf6aa}
+.ticket h2{font-family:var(--n-mono);margin:6px 0 2px;font-size:22px;letter-spacing:-.03em}.ticket .n{font-size:18px;font-weight:800;margin-top:12px}.ticket small{color:var(--n-muted)}
+.qr{margin:16px 0 8px;background:#fff;border-radius:18px;padding:14px;display:grid;place-items:center;box-shadow:0 0 0 4px #22d3ee33,0 0 40px #22d3ee44}
+.qr img{width:100%;max-width:260px;image-rendering:pixelated}
+.ok{color:#22e08a;font-weight:800}
+.lista a{display:block;padding:12px 14px;margin-top:8px;border-radius:14px;background:var(--n-card);border:1px solid var(--n-line);color:var(--n-text);text-decoration:none}
+#carregando{padding:40px 0;text-align:center;color:var(--n-muted)}
+</style>
+</head>
+<body>
+<div class="top"><b>FJU<i>.</i></b><span id="topo">Inscrição</span><a href="../">← fju.jp</a></div>
+<main><div id="carregando">…</div><div id="app" hidden></div></main>
+<script src="../vendor/qrcode-generator.js?v=1"></script>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L0=(localStorage.getItem('fju_lang')||localStorage.getItem('fju_language')||'pt').toLowerCase();
+const LG=L0.startsWith('ja')?'ja':L0.startsWith('en')?'en':'pt';
+const T={
+ pt:{topo:'Inscrição',evento:'Evento FJU',quando:'Quando',onde:'Onde',nome:'Nome completo',email:'E-mail',polo:'Igreja (opcional)',nenhum:'Ainda não frequento / visitante',inscrever:'Fazer inscrição',enviando:'Enviando…',fechado:'As inscrições deste evento estão encerradas.',lotado:'Vagas esgotadas.',naoachou:'Evento não encontrado.',ingresso:'Seu ingresso',mostrar:'Mostre este QR na entrada do evento.',salvo:'O ingresso fica salvo neste aparelho. Tire um print para garantir.',entrou:'Entrada registrada',compart:'Compartilhar ingresso',meus:'Meus ingressos',ver:'Ver ingresso'},
+ ja:{topo:'参加登録',evento:'FJUイベント',quando:'日時',onde:'場所',nome:'氏名',email:'メールアドレス',polo:'教会（任意）',nenhum:'まだ通っていない／ゲスト',inscrever:'登録する',enviando:'送信中…',fechado:'このイベントの受付は終了しました。',lotado:'満員になりました。',naoachou:'イベントが見つかりません。',ingresso:'あなたのチケット',mostrar:'入口でこのQRを見せてください。',salvo:'チケットはこの端末に保存されます。スクリーンショットもおすすめです。',entrou:'入場済み',compart:'チケットを共有',meus:'マイチケット',ver:'チケットを見る'},
+ en:{topo:'Registration',evento:'FJU Event',quando:'When',onde:'Where',nome:'Full name',email:'Email',polo:'Church (optional)',nenhum:'Not attending yet / visitor',inscrever:'Register',enviando:'Sending…',fechado:'Registration for this event is closed.',lotado:'Sold out.',naoachou:'Event not found.',ingresso:'Your ticket',mostrar:'Show this QR at the event entrance.',salvo:'Your ticket is saved on this device. Take a screenshot to be safe.',entrou:'Checked in',compart:'Share ticket',meus:'My tickets',ver:'View ticket'}
+}[LG];
+const dataFmt=d=>new Date(d).toLocaleString(LG==='pt'?'pt-BR':LG,{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'});
+const salvos=()=>{try{return JSON.parse(localStorage.getItem('fju_ingressos')||'[]')}catch{return[]}};
+const guardar=(c,t)=>{const l=salvos().filter(x=>x.c!==c);l.unshift({c,t});try{localStorage.setItem('fju_ingressos',JSON.stringify(l.slice(0,20)))}catch{}};
+$('#topo').textContent=T.topo;
+const ps=new URLSearchParams(location.search);
+async function mostrarIngresso(cod){
+ const {data:i,error}=await db.rpc('fju_ev_ingresso',{p_codigo:cod});
+ if(error||!i){$('#app').innerHTML=`<p>${esc(T.naoachou)}</p>`;return;}
+ guardar(cod,i.evento.titulo);
+ const q=window.qrcode(0,'M');q.addData('FJUEV-'+i.codigo);q.make();
+ $('#app').innerHTML=`<div class="k">${esc(T.ingresso)}</div><div class="ticket" data-n-keep>
+  <div class="k">FJU · ${esc(dataFmt(i.evento.inicio))}</div><h2>${esc(i.evento.titulo)}</h2><small>${esc(i.evento.local||'')}</small>
+  <div class="n">${esc(i.nome)}</div><small>${esc(i.polo||'')}</small>
+  <div class="qr"><img alt="QR" src="${q.createDataURL(8,2)}"></div>
+  ${i.entrada_em?`<p class="ok">✓ ${esc(T.entrou)}</p>`:`<p style="text-align:center;margin:8px 0 0">${esc(T.mostrar)}</p>`}
+  <p style="text-align:center;color:var(--n-muted);font-size:12.5px;margin:6px 0 0">${esc(T.salvo)}</p></div>
+  <button class="btn sec" id="sh" type="button">${esc(T.compart)}</button>`;
+ $('#sh').onclick=()=>{const u=location.href;navigator.share?navigator.share({title:i.evento.titulo,url:u}).catch(()=>{}):navigator.clipboard?.writeText(u);};
+}
+async function mostrarEvento(slug){
+ const {data:e,error}=await db.rpc('fju_ev_publico',{p_slug:slug});
+ if(error||!e){$('#app').innerHTML=`<p>${esc(T.naoachou)}</p>`;return;}
+ document.title=e.titulo+' | FJU Connect Japan';
+ const meus=salvos().filter(x=>x.t===e.titulo);
+ $('#app').innerHTML=`<div class="k">${esc(T.evento)}</div><h1>${esc(e.titulo)}</h1>
+  <div class="info"><div>📅 <span><small style="color:var(--n-muted)">${esc(T.quando)}</small><br><b>${esc(dataFmt(e.inicio))}</b></span></div>${e.local?`<div>📍 <span><small style="color:var(--n-muted)">${esc(T.onde)}</small><br><b>${esc(e.local)}</b></span></div>`:''}</div>
+  ${e.descricao?`<p class="desc">${esc(e.descricao)}</p>`:''}
+  ${meus.length?`<div class="lista">${meus.map(m=>`<a href="?i=${esc(m.c)}">🎫 ${esc(T.ver)}</a>`).join('')}</div>`:''}
+  ${e.abertas?`<form id="f"><label for="nm">${esc(T.nome)}</label><input id="nm" required minlength="2" maxlength="100" autocomplete="name">
+   <label for="em">${esc(T.email)}</label><input id="em" type="email" required maxlength="200" autocomplete="email">
+   <label for="pl">${esc(T.polo)}</label><select id="pl"><option value="">${esc(T.nenhum)}</option>${(e.polos||[]).map(p=>`<option value="${esc(p.id)}">FJU ${esc(p.nome)}</option>`).join('')}</select>
+   <button class="btn" type="submit">${esc(T.inscrever)}</button><div class="msg" id="m" role="status"></div></form>`
+  :`<div class="box">${esc(e.lotado?T.lotado:T.fechado)}</div>`}`;
+ $('#f')?.addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;b.textContent=T.enviando;$('#m').textContent='';
+  const {data,error}=await db.rpc('fju_ev_inscrever',{p_slug:slug,p_nome:$('#nm').value,p_email:$('#em').value,p_polo:$('#pl').value||null});
+  if(error||!data){$('#m').textContent=error?.message||'Erro';b.disabled=false;b.textContent=T.inscrever;return;}
+  history.replaceState(null,'','?i='+data.codigo);mostrarIngresso(data.codigo);});
+}
+async function iniciar(){
+ $('#carregando').hidden=true;$('#app').hidden=false;
+ if(ps.get('i'))return mostrarIngresso(ps.get('i'));
+ if(ps.get('e'))return mostrarEvento(ps.get('e'));
+ const l=salvos();
+ $('#app').innerHTML=`<h1>${esc(T.meus)}</h1>`+(l.length?`<div class="lista">${l.map(m=>`<a href="?i=${esc(m.c)}">🎫 ${esc(m.t)}</a>`).join('')}</div>`:`<p style="color:var(--n-muted)">—</p>`);
+}
+iniciar();
+</script>
+</body>
+</html>
