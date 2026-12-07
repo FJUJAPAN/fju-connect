@@ -42,9 +42,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const L0=(localStorage.getItem('fju_lang')||localStorage.getItem('fju_language')||'pt').toLowerCase();
 const LG=L0.startsWith('ja')?'ja':L0.startsWith('en')?'en':'pt';
 const T={
- pt:{topo:'Inscrição',evento:'Evento FJU',quando:'Quando',onde:'Onde',nome:'Nome completo',email:'E-mail',polo:'Igreja (opcional)',nenhum:'Ainda não frequento / visitante',inscrever:'Fazer inscrição',enviando:'Enviando…',fechado:'As inscrições deste evento estão encerradas.',lotado:'Vagas esgotadas.',naoachou:'Evento não encontrado.',ingresso:'Inscrição confirmada',mostrar:'Sua inscrição está confirmada. Te esperamos!',salvo:'A confirmação fica salva neste aparelho.',entrou:'Entrada registrada',compart:'Compartilhar',meus:'Minhas inscrições',ver:'Ver inscrição'},
- ja:{topo:'参加登録',evento:'FJUイベント',quando:'日時',onde:'場所',nome:'氏名',email:'メールアドレス',polo:'教会（任意）',nenhum:'まだ通っていない／ゲスト',inscrever:'登録する',enviando:'送信中…',fechado:'このイベントの受付は終了しました。',lotado:'満員になりました。',naoachou:'イベントが見つかりません。',ingresso:'登録完了',mostrar:'登録が完了しました。お待ちしています！',salvo:'確認はこの端末に保存されます。',entrou:'入場済み',compart:'共有',meus:'登録済みイベント',ver:'登録を見る'},
- en:{topo:'Registration',evento:'FJU Event',quando:'When',onde:'Where',nome:'Full name',email:'Email',polo:'Church (optional)',nenhum:'Not attending yet / visitor',inscrever:'Register',enviando:'Sending…',fechado:'Registration for this event is closed.',lotado:'Sold out.',naoachou:'Event not found.',ingresso:'Registration confirmed',mostrar:'You are registered. See you there!',salvo:'This confirmation is saved on this device.',entrou:'Checked in',compart:'Share',meus:'My registrations',ver:'View registration'}
+ pt:{topo:'Inscrição',evento:'Evento FJU',quando:'Quando',onde:'Onde',nome:'Nome completo',email:'E-mail',polo:'Igreja (opcional)',nenhum:'Ainda não frequento / visitante',inscrever:'Fazer inscrição',enviando:'Enviando…',fechado:'As inscrições deste evento estão encerradas.',lotado:'Vagas esgotadas.',naoachou:'Evento não encontrado.',ingresso:'Inscrição confirmada',mostrar:'Sua inscrição está confirmada. Te esperamos!',salvo:'A confirmação fica salva neste aparelho.',entrou:'Entrada registrada',compart:'Compartilhar',meus:'Minhas inscrições',ver:'Ver inscrição',entrar:'Este evento é só para quem tem conta na FJU. Entre e volte para se inscrever.',entrarBtn:'Entrar na minha conta'},
+ ja:{topo:'参加登録',evento:'FJUイベント',quando:'日時',onde:'場所',nome:'氏名',email:'メールアドレス',polo:'教会（任意）',nenhum:'まだ通っていない／ゲスト',inscrever:'登録する',enviando:'送信中…',fechado:'このイベントの受付は終了しました。',lotado:'満員になりました。',naoachou:'イベントが見つかりません。',ingresso:'登録完了',mostrar:'登録が完了しました。お待ちしています！',salvo:'確認はこの端末に保存されます。',entrou:'入場済み',compart:'共有',meus:'登録済みイベント',ver:'登録を見る',entrar:'このイベントはFJUアカウントが必要です。ログインしてから登録してください。',entrarBtn:'ログイン'},
+ en:{topo:'Registration',evento:'FJU Event',quando:'When',onde:'Where',nome:'Full name',email:'Email',polo:'Church (optional)',nenhum:'Not attending yet / visitor',inscrever:'Register',enviando:'Sending…',fechado:'Registration for this event is closed.',lotado:'Sold out.',naoachou:'Event not found.',ingresso:'Registration confirmed',mostrar:'You are registered. See you there!',salvo:'This confirmation is saved on this device.',entrou:'Checked in',compart:'Share',meus:'My registrations',ver:'View registration',entrar:'This event is for FJU account holders. Sign in and come back to register.',entrarBtn:'Sign in'}
 }[LG];
 const dataFmt=d=>new Date(d).toLocaleString(LG==='pt'?'pt-BR':LG,{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'});
 const salvos=()=>{try{return JSON.parse(localStorage.getItem('fju_ingressos')||'[]')}catch{return[]}};
@@ -68,19 +68,29 @@ async function mostrarEvento(slug){
  if(error||!e){$('#app').innerHTML=`<p>${esc(T.naoachou)}</p>`;return;}
  document.title=e.titulo+' | FJU Connect Japan';
  const meus=salvos().filter(x=>x.t===e.titulo);
+ const logado=!!(await db.auth.getSession().catch(()=>({data:{}})))?.data?.session;
+ let acao;
+ if(e.exige_login&&!logado){
+  acao=`<div class="box">${esc(T.entrar)}<a class="btn" href="../#my-page" style="margin-top:12px">${esc(T.entrarBtn)}</a></div>`;
+ }else if(e.abertas){
+  acao=`<form id="f"><label for="nm">${esc(T.nome)}</label><input id="nm" required minlength="2" maxlength="100" autocomplete="name">
+   <label for="em">${esc(T.email)}</label><input id="em" type="email" required maxlength="200" autocomplete="email">
+   <label for="pl">${esc(T.polo)}</label><select id="pl"><option value="">${esc(T.nenhum)}</option>${(e.polos||[]).map(p=>`<option value="${esc(p.id)}">FJU ${esc(p.nome)}</option>`).join('')}</select>
+   <button class="btn" type="submit">${esc(T.inscrever)}</button><div class="msg" id="m" role="status"></div></form>`;
+ }else{
+  acao=`<div class="box">${esc(e.lotado?T.lotado:T.fechado)}</div>`;
+ }
  $('#app').innerHTML=`<div class="k">${esc(T.evento)}</div><h1>${esc(e.titulo)}</h1>
   <div class="info"><div>📅 <span><small style="color:var(--n-muted)">${esc(T.quando)}</small><br><b>${esc(dataFmt(e.inicio))}</b></span></div>${e.local?`<div>📍 <span><small style="color:var(--n-muted)">${esc(T.onde)}</small><br><b>${esc(e.local)}</b></span></div>`:''}</div>
   ${e.descricao?`<p class="desc">${esc(e.descricao)}</p>`:''}
   ${meus.length?`<div class="lista">${meus.map(m=>`<a href="?i=${esc(m.c)}">✅ ${esc(T.ver)}</a>`).join('')}</div>`:''}
-  ${e.abertas?`<form id="f"><label for="nm">${esc(T.nome)}</label><input id="nm" required minlength="2" maxlength="100" autocomplete="name">
-   <label for="em">${esc(T.email)}</label><input id="em" type="email" required maxlength="200" autocomplete="email">
-   <label for="pl">${esc(T.polo)}</label><select id="pl"><option value="">${esc(T.nenhum)}</option>${(e.polos||[]).map(p=>`<option value="${esc(p.id)}">FJU ${esc(p.nome)}</option>`).join('')}</select>
-   <button class="btn" type="submit">${esc(T.inscrever)}</button><div class="msg" id="m" role="status"></div></form>`
-  :`<div class="box">${esc(e.lotado?T.lotado:T.fechado)}</div>`}`;
+  ${acao}`;
  $('#f')?.addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;b.textContent=T.enviando;$('#m').textContent='';
   const {data,error}=await db.rpc('fju_ev_inscrever',{p_slug:slug,p_nome:$('#nm').value,p_email:$('#em').value,p_polo:$('#pl').value||null});
   if(error||!data){$('#m').textContent=error?.message||'Erro';b.disabled=false;b.textContent=T.inscrever;return;}
-  history.replaceState(null,'','?i='+data.codigo);mostrarIngresso(data.codigo);});
+  if(data.codigo){history.replaceState(null,'','?i='+data.codigo);mostrarIngresso(data.codigo);}
+  else{$('#app').innerHTML=`<div class="k">${esc(T.ingresso)}</div><div class="ticket" data-n-keep><h2>${esc(e.titulo)}</h2><small>${esc(e.local||'')}</small><p class="ok" style="margin:16px 0 0">✓ ${esc(T.mostrar)}</p></div>`;}
+ });
 }
 async function iniciar(){
  $('#carregando').hidden=true;$('#app').hidden=false;

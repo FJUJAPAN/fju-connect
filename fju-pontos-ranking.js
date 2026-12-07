@@ -61,8 +61,11 @@ function rank(){
   try{
    if(period==='mensal'&&!select.options.length)await months();
    const key=period==='semanal'?weekStart():(select.value||monthStart());
+   // usuario_id só é lido por quem está logado (as fotos são login-only); visitante anônimo não recebe o id da conta.
+   const sessao=(await db.auth.getSession().catch(()=>({data:{}})))?.data?.session||null;
+   const cols=sessao?'posicao,apelido,polo,pontos,usuario_id':'posicao,apelido,polo,pontos';
    const [score,cycle]=await Promise.all([
-    db.from('fju_ranking_snapshots').select('posicao,apelido,polo,pontos,usuario_id').eq('periodo',period).eq('periodo_inicio',key).order('posicao').order('apelido').limit(1000),
+    db.from('fju_ranking_snapshots').select(cols).eq('periodo',period).eq('periodo_inicio',key).order('posicao').order('apelido').limit(1000),
     db.from('fju_ranking_ciclos').select('atualizado_em,fechado').eq('periodo',period).eq('periodo_inicio',key).maybeSingle()
    ]);
    if(stamp!==request)return;if(score.error)throw score.error;if(cycle.error)throw cycle.error;
@@ -73,7 +76,6 @@ function rank(){
    // e só pede links novos quando falta a foto de alguém.
    // Fotos só para quem está logado (proteção da imagem dos jovens, inclusive menores).
    const rankPhotos={};
-   const sessao=(await db.auth.getSession().catch(()=>({data:{}})))?.data?.session||null;
    const ids=sessao?[...new Set(score.data.map(x=>x.usuario_id).filter(Boolean))]:[];
    for(const id of ids){const u=window.fjuSignedUrlLer?.('rank:'+id);if(u)rankPhotos[id]=u;}
    if(sessao&&ids.some(id=>!rankPhotos[id])){
