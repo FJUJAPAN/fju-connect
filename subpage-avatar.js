@@ -1,5 +1,5 @@
 /* FJU JAPAN: shared authenticated avatar in public subpage headers. */
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
 const client=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const link=document.querySelector('.fju-subpage-my-page');
 if(link){

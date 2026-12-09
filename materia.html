@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./fju-neon-base.css?v=20261206-1"><script src="./fju-neon-auto.js?v=20261206-1" defer></script>
 </head><body><header><div><a class="brand" href="./" aria-label="FJU JAPAN"><img src="assets/img/c30ba2fa404f.webp" alt="FJU JAPAN" width="110" height="55" style="display:block;width:110px;height:55px;object-fit:contain"></a><a href="./#fju-news">← Voltar</a></div></header><main><a class="back" href="./#fju-news">← Últimas matérias</a><article class="article" id="article"><p class="loading">Carregando matéria…</p></article><section id="fju-materia-comments" class="fju-comments" aria-label="Comentários da matéria" hidden></section></main>
 <script type="module">
-import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import{createClient}from'/vendor/supabase-js-2.120.0.esm.js';
 const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const root=document.getElementById('article'),params=new URLSearchParams(location.search),id=params.get('id');
 const returnQuery=params.get('voltar');if(returnQuery!==null&&returnQuery.startsWith('?')&&returnQuery.length<2500){const backUrl='materias.html'+returnQuery;document.querySelector('main .back').href=backUrl;document.querySelector('header a[href="./#fju-news"]').href=backUrl;}

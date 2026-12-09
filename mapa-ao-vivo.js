@@ -1,7 +1,7 @@
 // Mapa ao vivo público da FJU — check-ins dos últimos 7 dias por polo.
 // Mostra só números agregados (sem nomes de jovens).
 // O mapa pode ser arrastado e ampliado com os dedos (pinça), roda do mouse ou botões.
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
 import {MAPA} from './mapa-japao.js?v=20261209-2';
 
 const sec = document.getElementById('fju-mapa-vivo');
