@@ -58,29 +58,23 @@ function desenhar(){
   const max = Math.max(4,...polos.map(p=>p.semana));
   svg.setAttribute('viewBox',`-120 0 ${MAPA.w+120} ${MAPA.h}`);
   svg.innerHTML = `<defs>
-    <filter id="mvGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="mvSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-    <linearGradient id="mvLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a36a0"/><stop offset="1" stop-color="#25408a"/></linearGradient>
-    <radialGradient id="mvCore"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#7ff3ff"/><stop offset="1" stop-color="#22d3ee"/></radialGradient>
-    <radialGradient id="mvDim"><stop offset="0" stop-color="#e9ddff"/><stop offset="1" stop-color="#a78bfa"/></radialGradient>
+    <filter id="mvGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="mvLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1a3a"/><stop offset="1" stop-color="#171d36"/></linearGradient>
   </defs>
-  <path d="${MAPA.d}" fill="none" stroke="#a78bfa" stroke-width="12" opacity=".8" filter="url(#mvSoft)"/>
-  <path d="${MAPA.d}" fill="url(#mvLand)" stroke="#a5b4fc" stroke-width="1.8"/>`;
+  <path d="${MAPA.d}" fill="url(#mvLand)" stroke="#4b4880" stroke-width="1.2"/>`;
   for (const p of polos){
     const x=(p.lng-MAPA.lon0)*MAPA.k*MAPA.s, y=(MAPA.lat1-p.lat)*MAPA.s;
     const ativo = p.semana>0, f = Math.sqrt(p.semana/max);
-    const r = ativo ? 10+f*18 : 6;
-    const cor = ativo ? '#22d3ee' : '#a78bfa';
-    const dur = (1.6+Math.random()*1.2).toFixed(2);
+    const r = ativo ? 5+f*9 : 3.5;
     const g = document.createElementNS(NS,'g');
     g.setAttribute('class','mv-pt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
     g.setAttribute('aria-label',`${p.nome}: ${p.semana} check-ins`);
     g.innerHTML = (ativo ? `
-      <circle cx="${x}" cy="${y}" r="${r*3.4}" fill="${cor}" filter="url(#mvGlow)" opacity=".9"><animate attributeName="opacity" values=".6;1;.6" dur="${dur}s" repeatCount="indefinite"/></circle>
-      <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#7ff3ff" stroke-width="2.5"><animate attributeName="r" values="${r};${r*3.2}" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>` :
-      `<circle cx="${x}" cy="${y}" r="${r*2.4}" fill="${cor}" filter="url(#mvGlow)" opacity=".45"/>`) +
-      `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${ativo?'mvCore':'mvDim'})" stroke="#fff" stroke-width="1.5"/>
-       <circle cx="${x}" cy="${y}" r="${Math.max(r,22)}" fill="transparent"/>`;
+      <circle cx="${x}" cy="${y}" r="${r*1.8}" fill="#7dd3fc" filter="url(#mvGlow)" opacity=".35"/>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0"><animate attributeName="r" values="${r};${r*2.2}" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="#e0f2fe" fill-opacity=".92" stroke="#0b0a1c" stroke-width="1.5"/>` :
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="#6b6a99" stroke="#0b0a1c" stroke-width="1.2"/>`) +
+      `<circle cx="${x}" cy="${y}" r="${Math.max(r,22)}" fill="transparent"/>`;
     const sel = ()=>{ selecionado=p; mostrarDetalhe(); };
     g.addEventListener('click',sel);
     g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();} });
