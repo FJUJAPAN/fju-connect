@@ -2,7 +2,7 @@
 // Mostra só números agregados (sem nomes de jovens).
 // O mapa pode ser arrastado e ampliado com os dedos (pinça), roda do mouse ou botões.
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
-import {MAPA} from './mapa-japao.js?v=20261209-1';
+import {MAPA} from './mapa-japao.js?v=20261209-2';
 
 const sec = document.getElementById('fju-mapa-vivo');
 const NS = 'http://www.w3.org/2000/svg';
@@ -81,7 +81,9 @@ function desenhar(){
   svg.innerHTML = `<defs>
     <filter id="mvGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
   </defs>
-  <path d="${MAPA.d}" fill="#141026" stroke="#3b3160" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+  <path d="${MAPA.okiBox}" fill="none" stroke="#3b3160" stroke-width="1.2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+  <text x="30" y="34" class="mv-oki">OKINAWA</text>
+  <path d="${MAPA.d}" fill="#1a1433" stroke="#4a3f7a" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   const camada = document.createElementNS(NS,'g');
   svg.appendChild(camada);
   const rotCamada = document.createElementNS(NS,'g');
@@ -92,7 +94,7 @@ function desenhar(){
   for (const p of [...polos].sort((a,b)=>a.semana-b.semana)){
     const [x,y] = xy(p);
     const ativo = p.semana>0, f = Math.sqrt(p.semana/max);
-    const r = 5+f*13;   // em pixels de tela (como no painel)
+    const r = 4+f*11;   // em pixels de tela (como no painel)
     const g = document.createElementNS(NS,'g');
     g.setAttribute('class','mv-pt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
     g.setAttribute('aria-label',`${p.nome}: ${p.semana} check-ins`);
@@ -116,14 +118,10 @@ function desenhar(){
   aplicar();
 }
 
-// Enquadramento inicial: todos os polos, bem ampliado.
+// Enquadramento inicial: o Japão inteiro.
 function ajustarBase(reset){
-  const pts = dados.polos.filter(p=>p.lat!=null).map(xy);
-  let x0=Math.min(...pts.map(p=>p[0])), x1=Math.max(...pts.map(p=>p[0]));
-  let y0=Math.min(...pts.map(p=>p[1])), y1=Math.max(...pts.map(p=>p[1]));
-  const pad = 45; x0-=pad; x1+=pad*2.2; y0-=pad; y1+=pad;
-  const asp = (svg.clientWidth||800)/(svg.clientHeight||600);
-  let w=x1-x0, h=y1-y0;
+  let x0=-10, y0=-10, w=MAPA.w+20, h=MAPA.h+20;
+  const asp = (svg.clientWidth||800)/(svg.clientHeight||800);
   if (w/h < asp){ const nw=h*asp; x0-=(nw-w)/2; w=nw; } else { const nh=w/asp; y0-=(nh-h)/2; h=nh; }
   const nova = {x:x0,y:y0,w,h};
   if (reset || !vb || !base) vb = {...nova};
@@ -141,7 +139,7 @@ function aplicar(){
   const k = vb.w/(svg.clientWidth||800);       // unidades do mapa por pixel
   for (const pt of pontos) pt.g.setAttribute('transform',`translate(${pt.x},${pt.y}) scale(${k})`);
   // rótulos: todos os polos; só some o que ficaria por cima de outro (aparece ao ampliar)
-  const fs = 13*k, ocup = [];
+  const fs = 12*k, ocup = [];
   const bate = (a,b)=>a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;
   for (const pt of pontos) ocup.push({x:pt.x-5*k,y:pt.y-5*k,w:10*k,h:10*k});
   const ord = [...rotulos].sort((a,b)=>(b.p===selecionado)-(a.p===selecionado) || b.prio-a.prio);
@@ -163,7 +161,7 @@ function aplicar(){
 }
 
 function limitar(){
-  const minW = base.w/7, maxW = base.w*1.8;
+  const minW = base.w/16, maxW = base.w*1.3;
   if (vb.w < minW) escalar(vb.x+vb.w/2, vb.y+vb.h/2, minW/vb.w);
   if (vb.w > maxW) escalar(vb.x+vb.w/2, vb.y+vb.h/2, maxW/vb.w);
   // não deixa o mapa sair totalmente da tela
@@ -228,7 +226,14 @@ function gestos(){
   svg.addEventListener('dblclick',e=>{ const [mx,my]=paraMapa(e.clientX,e.clientY); zoomEm(mx,my,.5); });
 
   sec.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.zoom, cx=vb.x+vb.w/2, cy=vb.y+vb.h/2;
+    const a=b.dataset.zoom;
+    // amplia em direção ao polo escolhido ou ao centro dos polos, se estiver na tela
+    let [cx,cy] = [vb.x+vb.w/2, vb.y+vb.h/2];
+    const alvo = selecionado ? [xy(selecionado)] : pontos.filter(pt=>pt.p.semana>0).map(pt=>[pt.x,pt.y]);
+    if (alvo.length){
+      const mx = alvo.reduce((t,p)=>t+p[0],0)/alvo.length, my = alvo.reduce((t,p)=>t+p[1],0)/alvo.length;
+      if (mx>vb.x && mx<vb.x+vb.w && my>vb.y && my<vb.y+vb.h){ cx=mx; cy=my; }
+    }
     if (a==='in') zoomEm(cx,cy,.6); else if (a==='out') zoomEm(cx,cy,1/.6);
     else { vb={...base}; aplicar(); }
   }));
