@@ -35,7 +35,7 @@ input,select{width:100%;padding:13px 14px;border-radius:12px;font:inherit}
 <div class="top"><b>FJU<i>.</i></b><span id="topo">Inscrição</span><a href="../">← fju.jp</a></div>
 <main><div id="carregando">…</div><div id="app" hidden></div></main>
 <script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
 const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

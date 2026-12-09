@@ -1,7 +1,7 @@
 /* FJU JAPAN · Comentários das matérias.
    Leitura pública. Publicação somente de conta autenticada e cadastrada,
    usando automaticamente NOME + FOTO do perfil existente. */
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
 const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const root=document.getElementById('fju-materia-comments');
 const articleId=new URLSearchParams(location.search).get('id');

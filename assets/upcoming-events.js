@@ -1,6 +1,6 @@
 import '../signed-url-cache.js';
 /* FJU JAPAN — exibe apenas eventos futuros já aprovados. */
-import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import{createClient}from'/vendor/supabase-js-2.120.0.esm.js';
 const host=document.getElementById('inicio');
 if(host){
  

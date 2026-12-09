@@ -1,0 +1,9 @@
+Contact: mailto:fjujapao@gmail.com
+Expires: 2027-12-09T15:00:00.000Z
+Preferred-Languages: pt, ja, en
+Canonical: https://www.fju.jp/.well-known/security.txt
+
+# FJU Connect JAPAN — relato de vulnerabilidades
+# Encontrou uma falha de segurança? Envie os detalhes para o e-mail acima.
+# Não acesse, altere nem apague dados de outras pessoas durante os testes.
+# セキュリティ上の問題を見つけた場合は、上記のメールアドレスまでご連絡ください。
