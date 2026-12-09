@@ -56,34 +56,63 @@ function desenhar(){
   const svg = sec.querySelector('svg'), NS='http://www.w3.org/2000/svg';
   const polos = dados.polos.filter(p=>p.lat!=null);
   const max = Math.max(4,...polos.map(p=>p.semana));
-  svg.setAttribute('viewBox',`-120 0 ${MAPA.w+120} ${MAPA.h}`);
+  const xy = p => [(p.lng-MAPA.lon0)*MAPA.k*MAPA.s, (MAPA.lat1-p.lat)*MAPA.s];
+  const W = MAPA.w, H = MAPA.h;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  // centro da rede: Hamamatsu (se existir) ou o polo com mais check-ins
+  const ativos = polos.filter(p=>p.semana>0);
+  const hub = polos.find(p=>/hamamatsu/i.test(p.nome)) || [...polos].sort((a,b)=>b.semana-a.semana)[0];
+  const [hx,hy] = xy(hub);
+  let arcos = '';
+  for (const p of ativos){
+    if (p===hub) continue;
+    const [x,y] = xy(p), d = Math.hypot(x-hx,y-hy);
+    const cx = (x+hx)/2, cy = (y+hy)/2 - d*0.32;
+    const dur = (2.5+Math.random()*2).toFixed(2);
+    arcos += `<path d="M${hx},${hy} Q${cx},${cy} ${x},${y}" class="mv-arc"/>
+      <path d="M${hx},${hy} Q${cx},${cy} ${x},${y}" class="mv-arc-run" style="animation-duration:${dur}s"/>`;
+  }
   svg.innerHTML = `<defs>
-    <filter id="mvGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
-    <linearGradient id="mvLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1a3a"/><stop offset="1" stop-color="#171d36"/></linearGradient>
+    <pattern id="mvDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#7cc4ff" opacity=".28"/></pattern>
+    <pattern id="mvGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#7cc4ff" stroke-opacity=".06"/></pattern>
+    <filter id="mvBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="mvGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="9"/></filter>
+    <radialGradient id="mvLight"><stop offset="0" stop-color="#fffbea"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5b942"/></radialGradient>
+    <clipPath id="mvClip"><path d="${MAPA.d}"/></clipPath>
   </defs>
-  <path d="${MAPA.d}" fill="url(#mvLand)" stroke="#4b4880" stroke-width="1.2"/>`;
+  <rect width="${W}" height="${H}" fill="url(#mvGrid)"/>
+  <path d="${MAPA.d}" fill="none" stroke="#5fb4ff" stroke-width="5" opacity=".45" filter="url(#mvBlur)"/>
+  <path d="${MAPA.d}" fill="#0e2034"/>
+  <rect width="${W}" height="${H}" fill="url(#mvDots)" clip-path="url(#mvClip)"/>
+  <path d="${MAPA.d}" fill="none" stroke="#9fd3ff" stroke-width="1.1" stroke-opacity=".85"/>
+  <g>${arcos}</g>
+  <g fill="none" stroke="#9fd3ff" stroke-opacity=".55" stroke-width="2">
+    <path d="M18 48V18H48"/><path d="M${W-48} 18H${W-18}V48"/><path d="M18 ${H-48}V${H-18}H48"/><path d="M${W-48} ${H-18}H${W-18}V${H-48}"/>
+  </g>
+  <text x="34" y="44" class="mv-hud">FJU NETWORK · JAPAN</text>
+  <text x="${W-34}" y="${H-30}" class="mv-hud" text-anchor="end">${ativos.length}/${polos.length} ONLINE · 7D</text>`;
   for (const p of polos){
-    const x=(p.lng-MAPA.lon0)*MAPA.k*MAPA.s, y=(MAPA.lat1-p.lat)*MAPA.s;
+    const [x,y] = xy(p);
     const ativo = p.semana>0, f = Math.sqrt(p.semana/max);
-    const r = ativo ? 5+f*9 : 3.5;
+    const r = ativo ? 4+f*7 : 2.6;
     const g = document.createElementNS(NS,'g');
     g.setAttribute('class','mv-pt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
     g.setAttribute('aria-label',`${p.nome}: ${p.semana} check-ins`);
     g.innerHTML = (ativo ? `
-      <circle cx="${x}" cy="${y}" r="${r*1.8}" fill="#7dd3fc" filter="url(#mvGlow)" opacity=".35"/>
-      <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0"><animate attributeName="r" values="${r};${r*2.2}" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="3s" repeatCount="indefinite"/></circle>
-      <circle cx="${x}" cy="${y}" r="${r}" fill="#e0f2fe" fill-opacity=".92" stroke="#0b0a1c" stroke-width="1.5"/>` :
-      `<circle cx="${x}" cy="${y}" r="${r}" fill="#6b6a99" stroke="#0b0a1c" stroke-width="1.2"/>`) +
-      `<circle cx="${x}" cy="${y}" r="${Math.max(r,22)}" fill="transparent"/>`;
+      <circle cx="${x}" cy="${y}" r="${r*3}" fill="#ffc857" filter="url(#mvGlow)" opacity=".55"><animate attributeName="opacity" values=".35;.65;.35" dur="${(2.4+Math.random()).toFixed(2)}s" repeatCount="indefinite"/></circle>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="url(#mvLight)"/>
+      <circle cx="${x}" cy="${y}" r="${r*.4}" fill="#fff"/>` :
+      `<circle cx="${x}" cy="${y}" r="${r}" fill="#9fd3ff" opacity=".6"/>`) +
+      `<circle cx="${x}" cy="${y}" r="22" fill="transparent"/>`;
     const sel = ()=>{ selecionado=p; mostrarDetalhe(); };
     g.addEventListener('click',sel);
     g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();} });
     svg.appendChild(g);
   }
-  for (const p of [...polos].filter(p=>p.semana>0).sort((a,b)=>b.semana-a.semana).slice(0,7)){
-    const x=(p.lng-MAPA.lon0)*MAPA.k*MAPA.s, y=(MAPA.lat1-p.lat)*MAPA.s;
+  for (const p of [...ativos].sort((a,b)=>b.semana-a.semana).slice(0,7)){
+    const [x,y] = xy(p);
     const t=document.createElementNS(NS,'text');
-    t.setAttribute('x',x+16); t.setAttribute('y',y-14); t.textContent=p.nome;
+    t.setAttribute('x',x+12); t.setAttribute('y',y-10); t.setAttribute('class','mv-lbl'); t.textContent=p.nome.toUpperCase();
     svg.appendChild(t);
   }
 }
