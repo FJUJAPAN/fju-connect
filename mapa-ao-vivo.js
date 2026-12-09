@@ -11,15 +11,15 @@ const TXT = {
   pt: {kick:'FJU CONNECT · AO VIVO', t1:'O JAPÃO', t2:'ACENDENDO.', desc:'Cada luz é um polo da FJU. Quanto mais check-ins na semana, mais forte ela brilha.',
        ck:'Check-ins · 7 dias', jv:'Jovens presentes', pl:'Polos acesos', hint:'Arraste o mapa e use dois dedos para ampliar. Toque em um polo para ver.',
        det:(p)=>`${p.semana} check-ins · ${p.pessoas} jovens nesta semana`, upd:'Atualizado às', cta:'FAZER MEU CHECK-IN',
-       zin:'Ampliar', zout:'Reduzir', zreset:'Ver tudo'},
+       zin:'Ampliar', zout:'Reduzir', zreset:'Ver tudo', rota:'Como chegar', ver:'Endereço e horários'},
   ja: {kick:'FJU CONNECT · ライブ', t1:'日本が', t2:'光っている。', desc:'光の一つひとつがFJUの拠点です。今週のチェックインが多いほど、強く光ります。',
        ck:'チェックイン・7日間', jv:'参加した若者', pl:'光っている拠点', hint:'ドラッグで移動、2本指で拡大できます。拠点をタップすると詳細を表示します。',
        det:(p)=>`今週 ${p.semana} 回チェックイン · ${p.pessoas} 人`, upd:'更新', cta:'チェックインする',
-       zin:'拡大', zout:'縮小', zreset:'全体を表示'},
+       zin:'拡大', zout:'縮小', zreset:'全体を表示', rota:'ルートを見る', ver:'住所・時間'},
   en: {kick:'FJU CONNECT · LIVE', t1:'JAPAN IS', t2:'LIGHTING UP.', desc:'Every light is an FJU polo. The more check-ins this week, the brighter it shines.',
        ck:'Check-ins · 7 days', jv:'Youth present', pl:'Polos lit', hint:'Drag the map and pinch with two fingers to zoom. Tap a polo for details.',
        det:(p)=>`${p.semana} check-ins · ${p.pessoas} youth this week`, upd:'Updated at', cta:'CHECK IN NOW',
-       zin:'Zoom in', zout:'Zoom out', zreset:'Show all'}
+       zin:'Zoom in', zout:'Zoom out', zreset:'Show all', rota:'Directions', ver:'Address & times'}
 };
 const lang = () => { const l=(document.documentElement.lang||'pt').slice(0,2).toLowerCase(); return TXT[l]?l:'pt'; };
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,7 +39,6 @@ async function iniciar(){
     svg = sec.querySelector('svg');
     desenhar();
     gestos();
-    chuva();
     render();
     new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     new ResizeObserver(()=>{ ajustarBase(false); aplicar(); }).observe(svg);
@@ -65,7 +64,11 @@ function render(){
 
 function mostrarDetalhe(){
   const T = TXT[lang()], el = sec.querySelector('[data-m="det"]');
-  el.innerHTML = selecionado ? `<b>${esc(selecionado.nome)}</b> · ${esc(T.det(selecionado))}` : esc(T.hint);
+  if (selecionado){
+    const q = `${selecionado.lat},${selecionado.lng}`;
+    el.innerHTML = `<b>${esc(selecionado.nome)}</b> · ${esc(T.det(selecionado))}
+      <span class="mv-acoes"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${esc(T.rota)} ↗</a><a href="encontre-a-fju/">${esc(T.ver)}</a></span>`;
+  } else el.textContent = T.hint;
   for (const pt of pontos) pt.g.classList.toggle('on', pt.p===selecionado);
   if (base) aplicar();
 }
@@ -75,32 +78,10 @@ function desenhar(){
   const polos = dados.polos.filter(p=>p.lat!=null);
   const max = Math.max(4,...polos.map(p=>p.semana));
   const W = MAPA.w, H = MAPA.h;
-  const ativos = polos.filter(p=>p.semana>0);
-  const hub = polos.find(p=>/hamamatsu/i.test(p.nome)) || [...polos].sort((a,b)=>b.semana-a.semana)[0];
-  const [hx,hy] = xy(hub);
-  let arcos = '';
-  for (const p of ativos){
-    if (p===hub) continue;
-    const [x,y] = xy(p), d = Math.hypot(x-hx,y-hy);
-    const cx = (x+hx)/2, cy = (y+hy)/2 - d*0.32;
-    const dur = (2.5+Math.random()*2).toFixed(2);
-    arcos += `<path d="M${hx},${hy} Q${cx},${cy} ${x},${y}" class="mv-arc" vector-effect="non-scaling-stroke"/>
-      <path d="M${hx},${hy} Q${cx},${cy} ${x},${y}" class="mv-arc-run" pathLength="100" vector-effect="non-scaling-stroke" style="animation-duration:${dur}s"/>`;
-  }
   svg.innerHTML = `<defs>
-    <pattern id="mvDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#22ff88" opacity=".22"/></pattern>
-    <pattern id="mvGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#22ff88" stroke-opacity=".05"/></pattern>
-    <filter id="mvBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-    <filter id="mvGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter>
-    <radialGradient id="mvLight"><stop offset="0" stop-color="#f2fff6"/><stop offset=".45" stop-color="#7dffb5"/><stop offset="1" stop-color="#00d76a"/></radialGradient>
-    <clipPath id="mvClip"><path d="${MAPA.d}"/></clipPath>
+    <filter id="mvGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
   </defs>
-  
-  <path d="${MAPA.d}" fill="none" stroke="#00ff7f" stroke-width="5" opacity=".35" filter="url(#mvBlur)"/>
-  <path d="${MAPA.d}" fill="#021a0e" fill-opacity=".88"/>
-  <rect x="-200" y="-200" width="${W+400}" height="${H+400}" fill="url(#mvDots)" clip-path="url(#mvClip)"/>
-  <path d="${MAPA.d}" fill="none" stroke="#3dff9a" stroke-width="1.1" stroke-opacity=".9" vector-effect="non-scaling-stroke"/>
-  <g>${arcos}</g>`;
+  <path d="${MAPA.d}" fill="#141026" stroke="#3b3160" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
   const camada = document.createElementNS(NS,'g');
   svg.appendChild(camada);
   const rotCamada = document.createElementNS(NS,'g');
@@ -111,15 +92,14 @@ function desenhar(){
   for (const p of [...polos].sort((a,b)=>a.semana-b.semana)){
     const [x,y] = xy(p);
     const ativo = p.semana>0, f = Math.sqrt(p.semana/max);
-    const r = ativo ? 4+f*6 : 3;   // em pixels de tela
+    const r = 5+f*13;   // em pixels de tela (como no painel)
     const g = document.createElementNS(NS,'g');
     g.setAttribute('class','mv-pt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
     g.setAttribute('aria-label',`${p.nome}: ${p.semana} check-ins`);
-    g.innerHTML = (ativo ? `
-      <circle r="${r*2.6}" fill="#00ff7f" filter="url(#mvGlow)" opacity=".55"><animate attributeName="opacity" values=".35;.7;.35" dur="${(2.4+Math.random()).toFixed(2)}s" repeatCount="indefinite"/></circle>
-      <circle r="${r}" fill="url(#mvLight)"/><circle r="${r*.4}" fill="#fff"/>` :
-      `<circle r="${r}" fill="none" stroke="#3dff9a" stroke-width="1.5" opacity=".8"/>`) +
-      `<circle class="mv-ring" r="${r+5}" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="16" fill="transparent"/>`;
+    const cor = !ativo ? '#8b5cf6' : (p.semana >= Math.max(3,max*0.15) ? '#22d3ee' : '#8b5cf6');
+    g.innerHTML = `<circle r="${r+8}" fill="${cor}" opacity=".45" filter="url(#mvGlow)"><animate attributeName="opacity" values=".25;.6;.25" dur="${(2+Math.random()).toFixed(2)}s" repeatCount="indefinite"/></circle>
+      <circle r="${r}" fill="${cor}" fill-opacity=".9" stroke="#06050b" stroke-width="2"/>
+      <circle class="mv-ring" r="${r+5}" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="16" fill="transparent"/>`;
     const sel = ()=>{ selecionado = selecionado===p ? null : p; mostrarDetalhe(); };
     g.addEventListener('click',()=>{ if (!arrastou) sel(); });
     g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();} });
@@ -161,7 +141,7 @@ function aplicar(){
   const k = vb.w/(svg.clientWidth||800);       // unidades do mapa por pixel
   for (const pt of pontos) pt.g.setAttribute('transform',`translate(${pt.x},${pt.y}) scale(${k})`);
   // rótulos: todos os polos; só some o que ficaria por cima de outro (aparece ao ampliar)
-  const fs = 12*k, ocup = [];
+  const fs = 13*k, ocup = [];
   const bate = (a,b)=>a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;
   for (const pt of pontos) ocup.push({x:pt.x-5*k,y:pt.y-5*k,w:10*k,h:10*k});
   const ord = [...rotulos].sort((a,b)=>(b.p===selecionado)-(a.p===selecionado) || b.prio-a.prio);
@@ -252,35 +232,6 @@ function gestos(){
     if (a==='in') zoomEm(cx,cy,.6); else if (a==='out') zoomEm(cx,cy,1/.6);
     else { vb={...base}; aplicar(); }
   }));
-}
-
-// ---------- chuva digital (fundo estilo Matrix) ----------
-function chuva(){
-  const cv = sec.querySelector('.mv-rain'); if (!cv) return;
-  const ctx = cv.getContext('2d'), chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789FJU';
-  const fs = 14; let cols = [], w = 0, h = 0, vivo = true, ult = 0;
-  const dpr = Math.min(2, window.devicePixelRatio||1);
-  const medir = ()=>{ w = cv.clientWidth; h = cv.clientHeight; cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    cols = Array.from({length:Math.ceil(w/fs)},()=>Math.random()*-h/fs); };
-  medir(); new ResizeObserver(medir).observe(cv);
-  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  new IntersectionObserver(([e])=>{ vivo = e.isIntersecting; if (vivo) requestAnimationFrame(passo); }).observe(cv);
-  function passo(t){
-    if (!vivo) return;
-    if (t-ult > 55){
-      ult = t;
-      ctx.fillStyle = 'rgba(0,6,3,.16)'; ctx.fillRect(0,0,w,h);
-      ctx.font = `${fs}px ui-monospace,Menlo,monospace`;
-      cols.forEach((y,i)=>{
-        const c = chars[Math.random()*chars.length|0];
-        ctx.fillStyle = Math.random()<.04 ? '#d9ffe8' : '#00c060';
-        ctx.fillText(c, i*fs, y*fs);
-        cols[i] = (y*fs > h && Math.random() > .975) ? 0 : y+1;
-      });
-    }
-    if (!parado) requestAnimationFrame(passo);
-  }
-  requestAnimationFrame(passo);
 }
 
 if (sec) iniciar();
