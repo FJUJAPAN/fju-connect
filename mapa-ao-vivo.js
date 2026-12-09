@@ -39,6 +39,7 @@ async function iniciar(){
     svg = sec.querySelector('svg');
     desenhar();
     gestos();
+    chuva();
     render();
     new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     new ResizeObserver(()=>{ ajustarBase(false); aplicar(); }).observe(svg);
@@ -87,18 +88,18 @@ function desenhar(){
       <path d="M${hx},${hy} Q${cx},${cy} ${x},${y}" class="mv-arc-run" pathLength="100" vector-effect="non-scaling-stroke" style="animation-duration:${dur}s"/>`;
   }
   svg.innerHTML = `<defs>
-    <pattern id="mvDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#7cc4ff" opacity=".28"/></pattern>
-    <pattern id="mvGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#7cc4ff" stroke-opacity=".06"/></pattern>
+    <pattern id="mvDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#22ff88" opacity=".22"/></pattern>
+    <pattern id="mvGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#22ff88" stroke-opacity=".05"/></pattern>
     <filter id="mvBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
     <filter id="mvGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter>
-    <radialGradient id="mvLight"><stop offset="0" stop-color="#fffbea"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5b942"/></radialGradient>
+    <radialGradient id="mvLight"><stop offset="0" stop-color="#f2fff6"/><stop offset=".45" stop-color="#7dffb5"/><stop offset="1" stop-color="#00d76a"/></radialGradient>
     <clipPath id="mvClip"><path d="${MAPA.d}"/></clipPath>
   </defs>
-  <rect x="-2000" y="-2000" width="${W+4000}" height="${H+4000}" fill="url(#mvGrid)"/>
-  <path d="${MAPA.d}" fill="none" stroke="#5fb4ff" stroke-width="5" opacity=".45" filter="url(#mvBlur)"/>
-  <path d="${MAPA.d}" fill="#0e2034"/>
+  
+  <path d="${MAPA.d}" fill="none" stroke="#00ff7f" stroke-width="5" opacity=".35" filter="url(#mvBlur)"/>
+  <path d="${MAPA.d}" fill="#021a0e" fill-opacity=".88"/>
   <rect x="-200" y="-200" width="${W+400}" height="${H+400}" fill="url(#mvDots)" clip-path="url(#mvClip)"/>
-  <path d="${MAPA.d}" fill="none" stroke="#9fd3ff" stroke-width="1.1" stroke-opacity=".85" vector-effect="non-scaling-stroke"/>
+  <path d="${MAPA.d}" fill="none" stroke="#3dff9a" stroke-width="1.1" stroke-opacity=".9" vector-effect="non-scaling-stroke"/>
   <g>${arcos}</g>`;
   const camada = document.createElementNS(NS,'g');
   svg.appendChild(camada);
@@ -115,9 +116,9 @@ function desenhar(){
     g.setAttribute('class','mv-pt'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
     g.setAttribute('aria-label',`${p.nome}: ${p.semana} check-ins`);
     g.innerHTML = (ativo ? `
-      <circle r="${r*2.6}" fill="#ffc857" filter="url(#mvGlow)" opacity=".55"><animate attributeName="opacity" values=".35;.7;.35" dur="${(2.4+Math.random()).toFixed(2)}s" repeatCount="indefinite"/></circle>
+      <circle r="${r*2.6}" fill="#00ff7f" filter="url(#mvGlow)" opacity=".55"><animate attributeName="opacity" values=".35;.7;.35" dur="${(2.4+Math.random()).toFixed(2)}s" repeatCount="indefinite"/></circle>
       <circle r="${r}" fill="url(#mvLight)"/><circle r="${r*.4}" fill="#fff"/>` :
-      `<circle r="${r}" fill="#9fd3ff" opacity=".7"/>`) +
+      `<circle r="${r}" fill="none" stroke="#3dff9a" stroke-width="1.5" opacity=".8"/>`) +
       `<circle class="mv-ring" r="${r+5}" fill="none" stroke="#fff" stroke-width="1.5"/><circle r="16" fill="transparent"/>`;
     const sel = ()=>{ selecionado = selecionado===p ? null : p; mostrarDetalhe(); };
     g.addEventListener('click',()=>{ if (!arrastou) sel(); });
@@ -251,6 +252,35 @@ function gestos(){
     if (a==='in') zoomEm(cx,cy,.6); else if (a==='out') zoomEm(cx,cy,1/.6);
     else { vb={...base}; aplicar(); }
   }));
+}
+
+// ---------- chuva digital (fundo estilo Matrix) ----------
+function chuva(){
+  const cv = sec.querySelector('.mv-rain'); if (!cv) return;
+  const ctx = cv.getContext('2d'), chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789FJU';
+  const fs = 14; let cols = [], w = 0, h = 0, vivo = true, ult = 0;
+  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const medir = ()=>{ w = cv.clientWidth; h = cv.clientHeight; cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols = Array.from({length:Math.ceil(w/fs)},()=>Math.random()*-h/fs); };
+  medir(); new ResizeObserver(medir).observe(cv);
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(([e])=>{ vivo = e.isIntersecting; if (vivo) requestAnimationFrame(passo); }).observe(cv);
+  function passo(t){
+    if (!vivo) return;
+    if (t-ult > 55){
+      ult = t;
+      ctx.fillStyle = 'rgba(0,6,3,.16)'; ctx.fillRect(0,0,w,h);
+      ctx.font = `${fs}px ui-monospace,Menlo,monospace`;
+      cols.forEach((y,i)=>{
+        const c = chars[Math.random()*chars.length|0];
+        ctx.fillStyle = Math.random()<.04 ? '#d9ffe8' : '#00c060';
+        ctx.fillText(c, i*fs, y*fs);
+        cols[i] = (y*fs > h && Math.random() > .975) ? 0 : y+1;
+      });
+    }
+    if (!parado) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
 }
 
 if (sec) iniciar();
