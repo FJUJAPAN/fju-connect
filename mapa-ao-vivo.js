@@ -124,12 +124,25 @@ function ajustarBase(reset){
   const asp = (svg.clientWidth||800)/(svg.clientHeight||800);
   if (w/h < asp){ const nw=h*asp; x0-=(nw-w)/2; w=nw; } else { const nh=w/asp; y0-=(nh-h)/2; h=nh; }
   const nova = {x:x0,y:y0,w,h};
-  if (reset || !vb || !base) vb = {...nova};
+  if (reset || !vb || !base){ base = nova; vb = areaCentral(); return; }
   else { // mantém o centro e o zoom ao girar/redimensionar a tela
     const z = vb.w/base.w, cx=vb.x+vb.w/2, cy=vb.y+vb.h/2;
     vb = {w:nova.w*z, h:nova.h*z}; vb.x=cx-vb.w/2; vb.y=cy-vb.h/2;
   }
   base = nova;
+}
+
+// Abre ampliado na região central, onde ficam os polos.
+function areaCentral(){
+  const pts = dados.polos.filter(p=>p.lat!=null).map(xy);
+  if (!pts.length) return {...base};
+  let x0=Math.min(...pts.map(p=>p[0])), x1=Math.max(...pts.map(p=>p[0]));
+  let y0=Math.min(...pts.map(p=>p[1])), y1=Math.max(...pts.map(p=>p[1]));
+  const pad = 28; x0-=pad*2.4; x1+=pad*2.4; y0-=pad; y1+=pad;
+  const asp = base.w/base.h;
+  let w=x1-x0, h=y1-y0;
+  if (w/h < asp){ const nw=h*asp; x0-=(nw-w)/2; w=nw; } else { const nh=w/asp; y0-=(nh-h)/2; h=nh; }
+  return {x:x0,y:y0,w,h};
 }
 
 // Aplica o zoom atual: pontos e textos mantêm o mesmo tamanho na tela.
