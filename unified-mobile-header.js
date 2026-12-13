@@ -28,13 +28,15 @@ body>header:not(#fju-unified-top){display:none!important}
 #fju-unified-top{position:fixed;top:0;left:0;right:0;z-index:9999;height:60px;align-items:center;justify-content:space-between;gap:4px;padding:0 14px;background:#111B30!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important;color:#fff;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:none}
 #fju-unified-top::before,#fju-unified-top::after{content:none!important;display:none!important}
 #fju-unified-top *{box-sizing:border-box}
+#fju-unified-top{flex-wrap:nowrap!important;min-height:60px!important;padding:0 14px!important}
+#fju-unified-top .fju-tools>*{margin:0!important;align-self:center}
 #fju-unified-top .fju-logo{width:82px;height:43px;max-height:43px;object-fit:contain;object-position:left center;display:block}
 #fju-unified-top .fju-tools{display:flex;align-items:center;gap:3px;margin-left:auto}
-#fju-unified-top button{background:transparent;color:white;border:0;padding:3px;display:grid;place-items:center;cursor:pointer}
+#fju-unified-top button{background:transparent;color:white;border:0;padding:3px;margin:0;width:auto;min-width:0;height:34px;min-height:0;border-radius:0;font-size:inherit;line-height:1;box-shadow:none;display:grid;place-items:center;cursor:pointer}
 #fju-unified-top svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #fju-unified-top .fju-avatar{width:30px;height:30px;object-fit:cover;border-radius:50%;border:1.5px solid #fff}
 #fju-unified-top .fju-lang{font-size:18px;min-width:30px;border:0;background:transparent;box-shadow:none}
-#fju-unified-top .fju-tools>a{width:30px;min-width:30px;height:34px;display:grid;place-items:center;color:white;text-decoration:none}
+#fju-unified-top .fju-tools>a{width:30px;min-width:30px;height:34px;font-size:inherit;line-height:1;display:grid;place-items:center;color:white;text-decoration:none}
 #fju-unified-top .fju-panel{position:absolute;top:60px;right:10px;background:#0b2342;border:1px solid #ffffff40;border-radius:12px;padding:10px;box-shadow:0 12px 24px #0005;display:flex;flex-direction:column;gap:5px;min-width:190px}
 #fju-unified-top .fju-panel[hidden]{display:none}
 #fju-unified-top .fju-panel a,#fju-unified-top .fju-panel button{color:white;text-align:left;text-decoration:none;font:700 14px system-ui;padding:10px;display:block}
