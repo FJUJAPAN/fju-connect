@@ -55,7 +55,7 @@ function init(){
   if(busy)return;
   busy=true;const serial=++request;
   try{
-   const {data:{user},error:authErr}=await db.auth.getUser();
+   const {data:{session},error:authErr}=await db.auth.getSession();const user=session?.user||null;
    if(authErr||!user){authorized=false;box.hidden=true;notify('login');return;}
    const params={p_periodo:period,p_periodo_inicio:period==='mensal'&&months.value?months.value:null};
    const {data,error}=await db.rpc('fju_ranking_meu_polo_com_foto',params);
@@ -82,11 +82,11 @@ function init(){
  months.addEventListener('change',()=>void load());
  document.getElementById('language')?.addEventListener('change',()=>{setLabels();if(period==='mensal')void loadHistory().then(load);else void load()});
  db.auth.onAuthStateChange(()=>{authorized=false;box.hidden=true;setTimeout(()=>void load(),250)});
- let timer;
- db.channel('fju-polo-rank-live').on('postgres_changes',{event:'*',schema:'public',table:'fju_ranking_ciclos'},()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)void load()},500)}).subscribe();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});
- window.addEventListener('focus',()=>{if(!document.hidden)void load()});
- setInterval(()=>{if(!document.hidden)void load()},15000);
+ // Economia de tráfego: sem realtime e sem recarga a cada 15 s.
+ let lastAuto=Date.now();
+ const autoLoad=()=>{if(document.hidden||Date.now()-lastAuto<300000)return;lastAuto=Date.now();void load();};
+ document.addEventListener('visibilitychange',autoLoad);
+ window.addEventListener('focus',autoLoad);
  void load();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
