@@ -98,7 +98,7 @@ function start(){
  }
  let loading=false;
  async function load(){if(loading)return;loading=true;
-  try{const {data:{user}}=await db.auth.getUser();if(!user)return;
+  try{const {data:{session}}=await db.auth.getSession();const user=session?.user||null;if(!user)return;
    const {data,error}=await db.rpc('fju_pontos_minhas_solicitacoes');if(error)throw error;
    list.replaceChildren();if(!data?.length){const li=document.createElement('li');li.textContent=tr('none');list.append(li)}else data.forEach(s=>list.append(row(s)));
   }catch(e){list.replaceChildren();const li=document.createElement('li');li.textContent=tr('failed');list.append(li)}finally{loading=false}
@@ -139,9 +139,11 @@ function start(){
  if(dialog)new MutationObserver(syncLanguage).observe(dialog,{attributes:true,attributeFilter:['open']});
  window.addEventListener('pageshow',syncLanguage);
  db.auth.onAuthStateChange(()=>setTimeout(()=>void load(),250));
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncLanguage();void load()}});
- window.addEventListener('focus',()=>{syncLanguage();void load()});
- setInterval(()=>{if(!document.hidden)void load()},20000);
+ // Economia de tráfego: sem recarga a cada 20 s; ao voltar para a aba, no máximo 1x por minuto.
+ let lastAuto=Date.now();
+ const autoLoad=()=>{syncLanguage();if(document.hidden||Date.now()-lastAuto<60000)return;lastAuto=Date.now();void load();};
+ document.addEventListener('visibilitychange',autoLoad);
+ window.addEventListener('focus',autoLoad);
  void load();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

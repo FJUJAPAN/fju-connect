@@ -104,13 +104,12 @@ function rank(){
  select.addEventListener('change',()=>void load());
  document.getElementById('language')?.addEventListener('change',()=>{applyLabels();if(period==='mensal')select.replaceChildren();void load();});
  void load();
- let liveTimer;
- db.channel('fju-ranking-live').on('postgres_changes',{event:'*',schema:'public',table:'fju_ranking_ciclos'},()=>{
-  clearTimeout(liveTimer);liveTimer=setTimeout(()=>{if(!document.hidden)void load()},450);
- }).subscribe();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});
- window.addEventListener('focus',()=>{if(!document.hidden)void load()});
- setInterval(()=>{if(!document.hidden)void load()},15000);
+ // Economia de tráfego (egress do Supabase): o ranking muda poucas vezes por dia.
+ // Sem realtime e sem recarga a cada 15 s — só ao voltar para a aba, no máximo a cada 5 min.
+ let lastAuto=Date.now();
+ const autoLoad=()=>{if(document.hidden||Date.now()-lastAuto<300000)return;lastAuto=Date.now();void load();};
+ document.addEventListener('visibilitychange',autoLoad);
+ window.addEventListener('focus',autoLoad);
 }
 function myPoints(){
  const home=document.getElementById('fju-youth-dashboard'),page=document.getElementById('fju-account-my-page'),dialog=document.getElementById('fju-account-dialog');
@@ -127,8 +126,8 @@ function myPoints(){
  };
  labels();document.getElementById('language')?.addEventListener('change',labels);
  let busy=false,last=0;
- async function refresh(){labels();if(!dialog.open||page.hidden||busy||Date.now()-last<950)return;busy=true;last=Date.now();
-  try{const {data:{user}}=await db.auth.getUser();if(!user){box.hidden=true;return;}
+ async function refresh(){labels();if(!dialog.open||page.hidden||busy||Date.now()-last<60000)return;busy=true;last=Date.now();
+  try{const {data:{session}}=await db.auth.getSession();const user=session?.user||null;if(!user){box.hidden=true;return;}
    const {data,error}=await db.rpc('fju_meus_pontos');if(error)throw error;const s=Array.isArray(data)?data[0]:data;
    if(s){document.getElementById('myp-total').textContent=fmt(s.total);document.getElementById('myp-week').textContent=fmt(s.semanal);document.getElementById('myp-month').textContent=fmt(s.mensal);box.hidden=false;}
   }catch(e){box.hidden=true;}finally{busy=false;}
@@ -137,10 +136,10 @@ function myPoints(){
  new MutationObserver(()=>{labels();if(dialog.open&&!page.hidden)void refresh()}).observe(dialog,{attributes:true,attributeFilter:['open']});
  dialog.addEventListener('click',()=>{if(!page.hidden)void refresh()});
  db.auth.onAuthStateChange(()=>{labels();last=0;setTimeout(refresh,200)});
- db.channel('fju-pontos-my-page-live').on('postgres_changes',{event:'*',schema:'public',table:'fju_ranking_ciclos'},()=>{last=0;void refresh()}).subscribe();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){labels();last=0;void refresh()}});
- window.addEventListener('pageshow',()=>{labels();last=0;void refresh()});
- window.addEventListener('focus',()=>{labels();last=0;void refresh()});
- setInterval(()=>{if(!document.hidden)void refresh()},12000);
+ // Sem realtime e sem recarga a cada 12 s (egress). Atualiza ao abrir a My Page
+ // ou ao voltar para a aba, no máximo uma vez por minuto.
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){labels();void refresh()}});
+ window.addEventListener('pageshow',()=>{labels();void refresh()});
+ window.addEventListener('focus',()=>{labels();void refresh()});
 }
 const boot=()=>{rank();myPoints()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
