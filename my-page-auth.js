@@ -1279,14 +1279,10 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       let registeredPhoto=null;
       const {data:linkedYouthId,error:linkedYouthError}=await client.rpc('fju_meu_jovem_foto_id');
       if(!linkedYouthError&&linkedYouthId){
-        const {data:registeredFiles,error:filesError}=await client.storage.from('fju-fotos').list(linkedYouthId,{limit:30});
-        if(!filesError){
-          const registeredFile=(registeredFiles||[]).find(file=>/^perfil\.(jpg|jpeg|png|webp)$/i.test(file.name));
-          if(registeredFile){
-            const {data:existingPhoto}=await client.storage.from('fju-fotos').download(linkedYouthId+'/'+registeredFile.name);
-            registeredPhoto=existingPhoto||null;
-          }
-        }
+        // A foto oficial sempre se chama perfil.jpg: baixa direto, sem list()
+        // a cada abertura da My Page (economiza egress e uma requisição).
+        const {data:existingPhoto}=await client.storage.from('fju-fotos').download(linkedYouthId+'/perfil.jpg');
+        registeredPhoto=existingPhoto||null;
       }
       const {data:signupPhoto}=registeredPhoto?{data:null}:await client.storage.from('fju-inscricoes-fotos').download(user.id+'/perfil.jpg');
       const photo=registeredPhoto||signupPhoto;

@@ -138,7 +138,8 @@ function start(){
  if(myPage)new MutationObserver(syncLanguage).observe(myPage,{attributes:true,attributeFilter:['hidden']});
  if(dialog)new MutationObserver(syncLanguage).observe(dialog,{attributes:true,attributeFilter:['open']});
  window.addEventListener('pageshow',syncLanguage);
- db.auth.onAuthStateChange(()=>setTimeout(()=>void load(),250));
+ // Renovação automática do login não muda o usuário: não recarrega.
+ db.auth.onAuthStateChange(event=>{if(event!=='TOKEN_REFRESHED')setTimeout(()=>void load(),250)});
  // Economia de tráfego: sem recarga a cada 20 s; ao voltar para a aba, no máximo 1x por minuto.
  let lastAuto=Date.now();
  const autoLoad=()=>{syncLanguage();if(document.hidden||Date.now()-lastAuto<60000)return;lastAuto=Date.now();void load();};

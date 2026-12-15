@@ -1,6 +1,7 @@
 /* FJU JAPAN: shared authenticated avatar in public subpage headers. */
 import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
-const client=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
+import {installStorageCache} from '/storage-cache.js?v=20261202';
+const client=installStorageCache(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const link=document.querySelector('.fju-subpage-my-page');
 if(link){
  const css=document.createElement('style');
@@ -36,5 +37,6 @@ if(link){
   }
  }
  client.auth.getUser().then(({data})=>render(data?.user||null)).catch(()=>{});
- client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{void render(session?.user||null);},0);});
+ // INITIAL_SESSION já é tratado no carregamento; renovação automática do login não muda o usuário: não recarrega.
+ client.auth.onAuthStateChange((event,session)=>{if(event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED')return;setTimeout(()=>{void render(session?.user||null);},0);});
 }

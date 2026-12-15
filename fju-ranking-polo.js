@@ -81,7 +81,8 @@ function init(){
  monthly.addEventListener('click',()=>{period='mensal';weekly.setAttribute('aria-pressed','false');monthly.setAttribute('aria-pressed','true');history.hidden=false;void loadHistory().then(load)});
  months.addEventListener('change',()=>void load());
  document.getElementById('language')?.addEventListener('change',()=>{setLabels();if(period==='mensal')void loadHistory().then(load);else void load()});
- db.auth.onAuthStateChange(()=>{authorized=false;box.hidden=true;setTimeout(()=>void load(),250)});
+ // Renovação automática do login não muda o usuário: não recarrega.
+ db.auth.onAuthStateChange(event=>{if(event==='TOKEN_REFRESHED')return;authorized=false;box.hidden=true;setTimeout(()=>void load(),250)});
  // Economia de tráfego: sem realtime e sem recarga a cada 15 s.
  let lastAuto=Date.now();
  const autoLoad=()=>{if(document.hidden||Date.now()-lastAuto<300000)return;lastAuto=Date.now();void load();};

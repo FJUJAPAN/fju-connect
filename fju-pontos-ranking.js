@@ -126,7 +126,7 @@ function myPoints(){
  };
  labels();document.getElementById('language')?.addEventListener('change',labels);
  let busy=false,last=0;
- async function refresh(){labels();if(!dialog.open||page.hidden||busy||Date.now()-last<60000)return;busy=true;last=Date.now();
+ async function refresh(){labels();if(!dialog.open||page.hidden||busy||Date.now()-last<300000)return;busy=true;last=Date.now();
   try{const {data:{session}}=await db.auth.getSession();const user=session?.user||null;if(!user){box.hidden=true;return;}
    const {data,error}=await db.rpc('fju_meus_pontos');if(error)throw error;const s=Array.isArray(data)?data[0]:data;
    if(s){document.getElementById('myp-total').textContent=fmt(s.total);document.getElementById('myp-week').textContent=fmt(s.semanal);document.getElementById('myp-month').textContent=fmt(s.mensal);box.hidden=false;}
@@ -135,9 +135,10 @@ function myPoints(){
  new MutationObserver(()=>{labels();if(!page.hidden)void refresh()}).observe(page,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(()=>{labels();if(dialog.open&&!page.hidden)void refresh()}).observe(dialog,{attributes:true,attributeFilter:['open']});
  dialog.addEventListener('click',()=>{if(!page.hidden)void refresh()});
- db.auth.onAuthStateChange(()=>{labels();last=0;setTimeout(refresh,200)});
+ // Renovação automática do login não muda o usuário: não recarrega.
+ db.auth.onAuthStateChange(event=>{labels();if(event==='TOKEN_REFRESHED')return;last=0;setTimeout(refresh,200)});
  // Sem realtime e sem recarga a cada 12 s (egress). Atualiza ao abrir a My Page
- // ou ao voltar para a aba, no máximo uma vez por minuto.
+ // ou ao voltar para a aba, no máximo uma vez a cada 5 minutos.
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){labels();void refresh()}});
  window.addEventListener('pageshow',()=>{labels();void refresh()});
  window.addEventListener('focus',()=>{labels();void refresh()});
