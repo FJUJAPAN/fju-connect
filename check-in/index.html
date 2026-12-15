@@ -331,9 +331,10 @@ el('share').addEventListener('click',async()=>{
 })
 const bootTimeout=setTimeout(()=>{status('Não foi possível carregar a conexão do Check-in. Verifique a internet e toque em Recarregar.');showRetry();},12000);
 function showRetry(){let b=el('retry-checkin');if(!b){b=document.createElement('button');b.id='retry-checkin';b.textContent='↻ Recarregar Check-in';b.onclick=()=>location.reload();el('status').after(b);}}
-import('/vendor/supabase-js-2.120.0.esm.js').then(({createClient})=>{
+Promise.all([import('/vendor/supabase-js-2.120.0.esm.js'),import('/storage-cache.js?v=20261202')]).then(([{createClient},{installStorageCache}])=>{
  clearTimeout(bootTimeout);
- db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
+ // Guarda as fotos do perfil no aparelho (evita baixar de novo a cada check-in).
+ db=installStorageCache(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
  return init();
 }).catch(err=>{clearTimeout(bootTimeout);status('Erro ao iniciar o Check-in: '+(err?.message||'conexão indisponível'));showRetry();});
 </script><script type="module" src="../fju-facebook-pontos.js?v=20261102-1"></script>

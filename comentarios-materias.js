@@ -2,7 +2,8 @@
    Leitura pública. Publicação somente de conta autenticada e cadastrada,
    usando automaticamente NOME + FOTO do perfil existente. */
 import {createClient} from '/vendor/supabase-js-2.120.0.esm.js';
-const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
+import {installStorageCache} from '/storage-cache.js?v=20261202';
+const db=installStorageCache(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxsygv.supabase.co','sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ'));
 const root=document.getElementById('fju-materia-comments');
 const articleId=new URLSearchParams(location.search).get('id');
 const isUuid=/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(articleId||'');
@@ -284,5 +285,6 @@ window.addEventListener('fju:article-ready',()=>{
  void refreshComments();
 });
 void start();
-db.auth.onAuthStateChange(()=>{if(initialized)queueMicrotask(()=>{void loadCommenter();void refreshComments()})});
+// Renovação automática do login não muda o usuário: não recarrega.
+db.auth.onAuthStateChange(event=>{if(event==='TOKEN_REFRESHED')return;if(initialized)queueMicrotask(()=>{void loadCommenter();void refreshComments()})});
 window.addEventListener('pageshow',()=>{if(initialized)void loadCommenter()});
