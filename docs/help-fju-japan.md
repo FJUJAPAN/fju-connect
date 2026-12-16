@@ -64,3 +64,12 @@ Migração: `supabase/20261217_help_fju_japan.sql`. Nenhuma tabela, função ou 
 - Tema "carta amarela" em `help/assets/help.css`; zoom liberado; imagens OG por idioma em `help/assets/`.
 - `vercel.json`: CSP libera `https://challenges.cloudflare.com` (script e frame); redirecionamentos `/HELP` e `/help/pt`.
 - `robots.txt` novo na raiz (com o sitemap); `acompanhar/` e `/atendimento/` fora da indexação.
+
+## Etapa 4 — painel da equipe (fju-connect-admin)
+- `admin.fju.jp/help-painel.html`: lista com filtros, conversa, resposta (a pessoa vê "HELP – FJU JAPAN"),
+  notas internas, status, prioridade, responsável, histórico de acessos (supervisor), apagar caso (supervisor)
+  e aba Equipe (adicionar/desativar pelo e-mail da conta). Tem login próprio para atendentes que não são coordenadores.
+- Botão "HELP" no menu do painel (`help-nav.js`), só para a equipe HELP e a Nacional, com selo de não lidos.
+- RPC nova `help_equipe_apagar` (`supabase/20261217_help_apagar_caso.sql`), só supervisor; a auditoria guarda o protocolo e o motivo.
+- Notificação no celular: cada pessoa da equipe ativa em Ajustes → "Ativar notificações neste aparelho"
+  (no iPhone, pelo ícone do painel na tela de início).
