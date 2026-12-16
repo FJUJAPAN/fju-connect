@@ -1,0 +1,316 @@
+// Gera as páginas estáticas do HELP – FJU JAPAN a partir de textos.ja.json e textos.pt.json.
+// Uso: node scripts/help/gerar-help.mjs   (rodar na raiz do repositório e commitar o resultado)
+// Cada idioma tem a sua própria URL com HTML pronto (bom para o Google); as versões se ligam só por hreflang.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const DOMINIO = "https://www.fju.jp";
+const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
+const VERSAO = "20261217-1";
+const TEL = "090-9947-1661";
+const TEL_LINK = "tel:+819099471661";
+
+const T = {
+  ja: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.ja.json"), "utf8")),
+  pt: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.pt.json"), "utf8")),
+};
+
+// Rótulos do formulário e da página de acompanhamento (texto fixo do HTML).
+const F = {
+  ja: {
+    tema: "相談の種類", escolha: "選んでください", mensagem: "メッセージ", mensagemAjuda: "4000文字まで",
+    opcionalTitulo: "任意の項目（書かなくても大丈夫です）", apelido: "ニックネーム", faixa: "年代", provincia: "お住まいの都道府県",
+    naoInformar: "答えない", email: "メールアドレス",
+    emailAjuda: "入力すると、受付番号と相談の画面を開くリンクをお送りします。返信が届いたときもお知らせします。",
+    consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します", enviar: "送信する",
+    membroTitulo: "FJU Connectにログイン中です", membroSim: "名前を出して相談する", membroNao: "名前を出さずに相談する",
+    membroAjuda: "名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。",
+    protocolo: "受付番号", chave: "キー", abrir: "返信を見る", meusCasos: "あなたの相談",
+    salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
+    semJs: "このページを使うにはJavaScriptを有効にしてください。",
+  },
+  pt: {
+    tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
+    opcionalTitulo: "Opcional (não precisa preencher)", apelido: "Apelido", faixa: "Idade", provincia: "Província onde mora",
+    naoInformar: "Prefiro não dizer", email: "E-mail",
+    emailAjuda: "Se informar, enviamos o seu protocolo e o link para abrir a conversa. Também avisamos quando houver resposta.",
+    consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>", enviar: "Enviar",
+    membroTitulo: "Você está logado no FJU Connect", membroSim: "Enviar com meu nome", membroNao: "Enviar sem me identificar",
+    membroAjuda: "Se você enviar sem se identificar, a equipe não vê o seu nome.",
+    protocolo: "Protocolo", chave: "Chave", abrir: "Ver resposta", meusCasos: "Suas conversas",
+    salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
+    semJs: "Para usar esta página, ative o JavaScript.",
+  },
+};
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const url = (lang, pagina = "") => `${DOMINIO}${T[lang].base}${pagina ? pagina + "/" : ""}`;
+
+function cabeca(lang, pagina, { title, description, indexar = true, jsonld = [] }) {
+  const t = T[lang];
+  const alternos = indexar
+    ? ["ja", "pt"].map((l) => `<link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, pagina)}">`).join("\n  ") +
+      `\n  <link rel="alternate" hreflang="x-default" href="${url("ja", pagina)}">`
+    : "";
+  return `<!doctype html>
+<html lang="${t.htmlLang}" class="help">
+<head>
+  <meta charset="utf-8">
+  <script src="/novo-endereco.js?v=20261205-github"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFC400">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  ${indexar ? "" : '<meta name="robots" content="noindex, nofollow">'}
+  <link rel="canonical" href="${url(lang, pagina)}">
+  ${alternos}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HELP – FJU JAPAN">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${url(lang, pagina)}">
+  <meta property="og:image" content="${DOMINIO}/help/assets/og-help-${lang}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="${t.ogLocale}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/help/assets/carta.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/help/assets/icone-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="/help/assets/help.css?v=${VERSAO}">
+${jsonld.map((j) => `  <script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
+</head>`;
+}
+
+function topo(lang, atual) {
+  const t = T[lang];
+  const item = (p, rotulo, cls = "") =>
+    `<a href="${t.base}${p}/" class="${cls}${atual === p ? " ativo" : ""}"${atual === p ? ' aria-current="page"' : ""}>${esc(rotulo)}</a>`;
+  return `<body data-help-pagina="${atual || "inicio"}">
+<a class="pular" href="#conteudo">${lang === "ja" ? "本文へ移動" : "Ir para o conteúdo"}</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="${t.base}" aria-label="${esc(t.nav.inicio)}">
+      <img src="/help/assets/carta.svg" alt="" width="30" height="40">
+      <span class="marca-txt"><b>HELP</b><small>FJU JAPAN</small></span>
+    </a>
+    <nav class="topo-nav" aria-label="HELP">
+      ${item("acompanhar", t.nav.acompanhar, "link")}
+      ${item("consulta", t.nav.consulta, "botao-topo")}
+    </nav>
+  </div>
+</header>
+<main id="conteudo">`;
+}
+
+function rodape(lang) {
+  const t = T[lang];
+  return `</main>
+<footer class="rodape">
+  <div class="rodape-in">
+    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP – FJU JAPAN</b></div>
+    <p>${esc(t.rodape.operador)}</p>
+    <p>${esc(t.rodape.contato)}：<a href="${TEL_LINK}">${TEL}</a></p>
+    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a><a href="/">${esc(t.rodape.connect)}</a></p>
+    <p class="copy">© 2026 FJU JAPAN</p>
+  </div>
+</footer>
+<script type="module" src="/help/assets/help.js?v=${VERSAO}"></script>
+</body>
+</html>
+`;
+}
+
+function organizacao() {
+  return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "FJU JAPAN", url: `${DOMINIO}/`,
+    logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661", email: "fjujapao@gmail.com",
+    address: { "@type": "PostalAddress", addressLocality: "Hamamatsu", addressRegion: "Shizuoka", addressCountry: "JP" } };
+}
+
+function landing(lang) {
+  const t = T[lang], L = t.landing;
+  const jsonld = [
+    { "@context": "https://schema.org", "@graph": [
+      organizacao(),
+      { "@type": "WebSite", "@id": `${DOMINIO}/help/#site`, name: "HELP – FJU JAPAN", url: url(lang), inLanguage: t.htmlLang, publisher: { "@id": `${DOMINIO}/help/#org` } },
+      { "@type": "WebPage", name: L.title, url: url(lang), description: L.description, inLanguage: t.htmlLang,
+        isPartOf: { "@id": `${DOMINIO}/help/#site` }, about: { "@id": `${DOMINIO}/help/#org` } },
+      { "@type": "FAQPage", mainEntity: L.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ] },
+  ];
+  const lista = (itens, tag = "ul", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""}>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
+  return cabeca(lang, "", { title: L.title, description: L.description, jsonld }) + "\n" + topo(lang, "") + `
+<section class="heroi">
+  <div class="heroi-in">
+    <div class="heroi-txt">
+      <p class="selo">HELP – FJU JAPAN</p>
+      <h1>${L.h1}</h1>
+      <p class="sub">${esc(L.subtitulo)}</p>
+      <div class="acoes">
+        <a class="btn btn-principal" href="${t.base}consulta/">${esc(L.botao)}</a>
+        <a class="btn btn-secundario" href="${t.base}acompanhar/">${esc(L.botao2)}</a>
+      </div>
+    </div>
+    <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span><small>FJU JAPAN</small></div></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="bloco-in duas">
+    <div><h2>${esc(L.sobreTitulo)}</h2><p>${esc(L.sobre)}</p></div>
+    <div class="cartao"><h2>${esc(L.temasTitulo)}</h2>${lista(L.temas, "ul", "lista-check")}</div>
+  </div>
+</section>
+
+<section class="bloco bloco-creme">
+  <div class="bloco-in">
+    <h2>${esc(L.passosTitulo)}</h2>
+    ${lista(L.passos, "ol", "passos")}
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="bloco-in duas">
+    <div class="cartao"><h2>${esc(L.confiancaTitulo)}</h2>${lista(L.confianca, "ul", "lista-check")}</div>
+    <div><h2>${esc(L.respostasTitulo)}</h2><p>${esc(L.respostas)}</p></div>
+  </div>
+</section>
+
+<section class="bloco bloco-creme">
+  <div class="bloco-in">
+    <h2>${esc(L.faqTitulo)}</h2>
+    <div class="faq">${L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+  </div>
+</section>
+
+<section class="chamada">
+  <div class="bloco-in">
+    <p>${L.chamada}</p>
+    <a class="btn btn-escuro" href="${t.base}consulta/">${esc(L.botao)}</a>
+  </div>
+</section>
+<div class="barra-fixa"><a class="btn btn-escuro" href="${t.base}consulta/">${esc(L.botao)}</a></div>
+` + rodape(lang);
+}
+
+function consulta(lang) {
+  const t = T[lang], C = t.consulta, f = F[lang];
+  const opcoes = (pares) => pares.map(([v, r]) => `<option value="${esc(v)}">${esc(r)}</option>`).join("");
+  return cabeca(lang, "consulta", { title: C.title, description: C.description,
+    jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: C.title, url: url(lang, "consulta"), inLanguage: t.htmlLang, description: C.description }] }) +
+    `\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>\n` +
+    topo(lang, "consulta") + `
+<section class="pagina">
+  <div class="pagina-in">
+    <h1>${esc(C.h1)}</h1>
+    <p class="intro">${esc(C.intro)}</p>
+    <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+
+    <form id="form-help" class="form" novalidate data-sitekey="${SITE_KEY}">
+      <div id="membro-box" class="membro" hidden>
+        <p class="membro-titulo">${esc(f.membroTitulo)}</p>
+        <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
+        <label class="radio"><input type="radio" name="identificado" value="nao"> ${esc(f.membroNao)}</label>
+        <p class="ajuda">${esc(f.membroAjuda)}</p>
+      </div>
+
+      <label class="campo"><span>${esc(f.tema)}</span>
+        <select name="tema" required><option value="">${esc(f.escolha)}</option>${opcoes(t.temasForm)}</select>
+      </label>
+
+      <label class="campo"><span>${esc(f.mensagem)}</span>
+        <textarea name="texto" rows="8" maxlength="4000" required></textarea>
+        <small class="ajuda"><span id="contador">0</span> / 4000</small>
+      </label>
+
+      <fieldset class="opcionais">
+        <legend>${esc(f.opcionalTitulo)}</legend>
+        <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+        <div class="so-publico">
+          <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
+          <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
+          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email">
+            <small class="ajuda">${esc(f.emailAjuda)}</small></label>
+        </div>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
+      <div id="help-turnstile" class="turnstile so-publico"></div>
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.enviar)}</button>
+    </form>
+
+    <div id="resultado" class="resultado" hidden tabindex="-1"></div>
+  </div>
+</section>
+` + rodape(lang);
+}
+
+function acompanhar(lang) {
+  const t = T[lang], A = t.acompanhar, f = F[lang];
+  return cabeca(lang, "acompanhar", { title: A.title, description: A.description }) + "\n" + topo(lang, "acompanhar") + `
+<section class="pagina">
+  <div class="pagina-in">
+    <h1>${esc(A.h1)}</h1>
+    <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+    <div id="conversa" class="conversa" hidden></div>
+    <div id="lista-membro" class="cartao" hidden><h2>${esc(f.meusCasos)}</h2><ul class="casos"></ul></div>
+    <div id="lista-salvos" class="cartao" hidden><h2>${esc(f.salvos)}</h2><ul class="casos"></ul></div>
+    <form id="form-abrir" class="form cartao" novalidate>
+      <h2>${esc(f.ou)}</h2>
+      <label class="campo"><span>${esc(f.protocolo)}</span><input name="protocolo" placeholder="HELP-XXXXXX" autocapitalize="characters" autocomplete="off" required></label>
+      <label class="campo"><span>${esc(f.chave)}</span><input name="chave" autocomplete="off" spellcheck="false" required></label>
+      <p id="abrir-erro" class="erro" role="alert" hidden></p>
+      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.abrir)}</button>
+    </form>
+  </div>
+</section>
+` + rodape(lang);
+}
+
+function privacidade(lang) {
+  const t = T[lang], P = t.privacidade;
+  return cabeca(lang, "privacidade", { title: P.title, description: P.description }) + "\n" + topo(lang, "privacidade") + `
+<section class="pagina">
+  <div class="pagina-in texto-longo">
+    <h1>${esc(P.h1)}</h1>
+    <p class="intro">${esc(P.atualizado)}</p>
+    ${P.secoes.map(([h, itens]) => `<h2>${esc(h)}</h2><ul>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("\n    ")}
+  </div>
+</section>
+` + rodape(lang);
+}
+
+function gravar(rel, conteudo) {
+  const p = join(RAIZ, rel);
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, conteudo);
+  console.log("ok", rel);
+}
+
+for (const lang of ["ja", "pt"]) {
+  const pasta = lang === "ja" ? "help" : "help/pt";
+  gravar(`${pasta}/index.html`, landing(lang));
+  gravar(`${pasta}/consulta/index.html`, consulta(lang));
+  gravar(`${pasta}/acompanhar/index.html`, acompanhar(lang));
+  gravar(`${pasta}/privacidade/index.html`, privacidade(lang));
+}
+
+// Sitemap: início do FJU Connect + páginas indexáveis do HELP (acompanhar fica de fora: é pessoal).
+const hoje = "2026-12-17";
+const paginas = ["", "consulta", "privacidade"];
+const entradas = [`  <url><loc>${DOMINIO}/</loc><lastmod>${hoje}</lastmod></url>`];
+for (const p of paginas) {
+  const alt = ["ja", "pt"].map((l) => `    <xhtml:link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, p)}"/>`).join("\n") +
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url("ja", p)}"/>`;
+  for (const l of ["ja", "pt"]) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
+}
+gravar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entradas.join("\n")}
+</urlset>
+`);
