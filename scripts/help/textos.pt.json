@@ -4,7 +4,11 @@
   "ogLocale": "pt_BR",
   "base": "/help/pt/",
   "marca": "HELP – FJU JAPAN",
-  "nav": { "consulta": "Quero conversar", "acompanhar": "Ver resposta", "inicio": "Início do HELP" },
+  "nav": {
+    "consulta": "Quero conversar",
+    "acompanhar": "Ver resposta",
+    "inicio": "Início do HELP"
+  },
   "landing": {
     "title": "Atendimento gratuito em português no Japão | HELP – FJU JAPAN",
     "description": "Passando por algo difícil e sem ter com quem conversar? O HELP – FJU JAPAN é um atendimento gratuito para jovens que vivem no Japão. Envie sua mensagem sem precisar se identificar.",
@@ -16,23 +20,64 @@
     "sobreTitulo": "O que é o HELP",
     "sobre": "O HELP – FJU JAPAN é um espaço para conversar sobre o que pesa no seu dia a dia: escola, trabalho, família, amizades e a vida no Japão. Jovens japoneses e estrangeiros podem usar. Não precisa de cadastro nem login.",
     "temasTitulo": "Sobre o que você pode falar",
-    "temas": ["Amizades, namoro e relacionamentos", "Família", "Estresse na escola ou no trabalho", "Vida no Japão, idioma e diferenças culturais", "Dúvidas sobre o futuro e a carreira", "Fé e sentido da vida", "Quando você só precisa que alguém escute"],
+    "temas": [
+      "Amizades, namoro e relacionamentos",
+      "Família",
+      "Estresse na escola ou no trabalho",
+      "Vida no Japão, idioma e diferenças culturais",
+      "Dúvidas sobre o futuro e a carreira",
+      "Fé e sentido da vida",
+      "Quando você só precisa que alguém escute"
+    ],
     "passosTitulo": "Como funciona",
-    "passos": ["Toque em \"Quero conversar\" e escreva sua mensagem. Não precisa colocar seu nome.", "Guarde o número de protocolo que aparece depois do envio.", "A equipe HELP lê e responde por mensagem. Você confere a resposta com o seu protocolo."],
+    "passos": [
+      "Toque em \"Quero conversar\", informe seu e-mail e escreva sua mensagem. Não precisa colocar seu nome.",
+      "Você recebe um e-mail de confirmação. O botão desse e-mail abre a sua conversa quando quiser.",
+      "Quando a equipe HELP responder, você recebe um aviso por e-mail e continua a conversa por ali."
+    ],
     "confiancaTitulo": "Por que você pode confiar",
-    "confianca": ["É gratuito.", "Você não precisa se identificar.", "Só a equipe HELP lê as mensagens.", "Nada do que você escreve é divulgado."],
+    "confianca": [
+      "É gratuito.",
+      "Você não precisa se identificar.",
+      "Só a equipe HELP lê as mensagens.",
+      "Nada do que você escreve é divulgado."
+    ],
     "respostasTitulo": "Sobre as respostas",
     "respostas": "O HELP é um atendimento por mensagem. A equipe lê e responde por ordem de chegada, então a resposta pode levar algum tempo.",
     "faqTitulo": "Perguntas frequentes",
     "faq": [
-      ["É gratuito mesmo?", "Sim. O atendimento não tem nenhum custo."],
-      ["Posso falar sem dizer meu nome?", "Sim. Você pode usar um apelido ou não colocar nome nenhum."],
-      ["Preciso de cadastro ou login?", "Não. Quem é membro do FJU Connect também pode entrar e enviar pela My Page."],
-      ["Sou estrangeiro. Posso usar?", "Sim. Qualquer jovem que mora no Japão pode usar, de qualquer nacionalidade."],
-      ["Quando recebo a resposta?", "A equipe responde por ordem de chegada. Dependendo do caso, pode levar algum tempo. Confira a resposta com o seu protocolo."],
-      ["Quem lê minhas mensagens?", "Só a equipe HELP. Nada é divulgado."],
-      ["Perdi meu protocolo. E agora?", "Se você informou um e-mail, o e-mail de confirmação traz o acesso à conversa. Se não informou, envie uma nova mensagem."],
-      ["Vão tentar me converter a alguma religião?", "Não. Se você quiser falar sobre fé, pode falar quando quiser."]
+      [
+        "É gratuito mesmo?",
+        "Sim. O atendimento não tem nenhum custo."
+      ],
+      [
+        "Posso falar sem dizer meu nome?",
+        "Sim. Você pode usar um apelido ou não colocar nome nenhum."
+      ],
+      [
+        "Preciso de cadastro ou login?",
+        "Não. Basta informar um e-mail. Quem é membro do FJU Connect também pode entrar e enviar pela My Page."
+      ],
+      [
+        "Sou estrangeiro. Posso usar?",
+        "Sim. Qualquer jovem que mora no Japão pode usar, de qualquer nacionalidade."
+      ],
+      [
+        "Quando recebo a resposta?",
+        "A equipe responde por ordem de chegada. Dependendo do caso, pode levar algum tempo. Quando houver resposta, você recebe um aviso por e-mail."
+      ],
+      [
+        "Quem lê minhas mensagens?",
+        "Só a equipe HELP. Nada é divulgado."
+      ],
+      [
+        "Perdi meu protocolo. E agora?",
+        "Sem problema. O botão do e-mail de confirmação ou do aviso de resposta abre a sua conversa a qualquer momento."
+      ],
+      [
+        "Vão tentar me converter a alguma religião?",
+        "Não. Se você quiser falar sobre fé, pode falar quando quiser."
+      ]
     ],
     "chamada": "O que você está sentindo importa.<br>Comece com uma frase só."
   },
@@ -59,25 +104,157 @@
     "h1": "Política de privacidade",
     "atualizado": "Em vigor desde 17/12/2026",
     "secoes": [
-      ["O que recebemos", ["O texto da sua mensagem e o tipo de assunto.", "O que você quiser informar: apelido, faixa de idade, província onde mora e e-mail.", "Se você enviar logado no FJU Connect: a ligação com a sua conta. Se escolher \"não me identificar\", a equipe não vê o seu nome."]],
-      ["Para que usamos", ["Só para responder você e avisar quando houver resposta.", "Nunca para propaganda nem para tentar converter você a uma religião."]],
-      ["Quem lê", ["Só a equipe HELP lê as mensagens. Os coordenadores dos polos não têm acesso.", "O e-mail é usado só para os avisos automáticos e não aparece para a equipe."]],
-      ["Compartilhamento", ["Não passamos suas informações a terceiros sem o seu consentimento, exceto quando a lei exigir."]],
-      ["Por quanto tempo guardamos", ["Seis meses depois que o atendimento é encerrado, todo o registro, incluindo as mensagens, é apagado automaticamente."]],
-      ["Segurança", ["Usamos o Turnstile, da Cloudflare, para bloquear spam. A Cloudflare processa dados técnicos para confirmar o envio.", "Não guardamos o seu endereço IP. Para evitar envios em massa, guardamos só uma versão irreversível (hash) por no máximo 2 dias.", "Os dados viajam criptografados e ficam em um banco de dados com acesso restrito."]],
-      ["Apagar ou tirar dúvidas", ["Para apagar o seu registro, escreva \"quero apagar\" na própria conversa.", "Outras dúvidas: fjujapao@gmail.com / 090-9947-1661"]]
+      [
+        "O que recebemos",
+        [
+          "O texto da sua mensagem e o tipo de assunto.",
+          "E-mail (obrigatório): usado para enviar o link da sua conversa e avisar quando houver resposta.",
+          "O que você quiser informar: apelido, faixa de idade e província onde mora.",
+          "Se você enviar logado no FJU Connect: a ligação com a sua conta. Se escolher \"não me identificar\", a equipe não vê o seu nome."
+        ]
+      ],
+      [
+        "Para que usamos",
+        [
+          "Só para responder você e avisar quando houver resposta.",
+          "Nunca para propaganda nem para tentar converter você a uma religião."
+        ]
+      ],
+      [
+        "Quem lê",
+        [
+          "Só a equipe HELP lê as mensagens. Os coordenadores dos polos não têm acesso.",
+          "O e-mail é usado só para os avisos automáticos e não aparece para a equipe."
+        ]
+      ],
+      [
+        "Compartilhamento",
+        [
+          "Não passamos suas informações a terceiros sem o seu consentimento, exceto quando a lei exigir."
+        ]
+      ],
+      [
+        "Por quanto tempo guardamos",
+        [
+          "Seis meses depois que o atendimento é encerrado, todo o registro, incluindo as mensagens, é apagado automaticamente."
+        ]
+      ],
+      [
+        "Segurança",
+        [
+          "Usamos o Turnstile, da Cloudflare, para bloquear spam. A Cloudflare processa dados técnicos para confirmar o envio.",
+          "Não guardamos o seu endereço IP. Para evitar envios em massa, guardamos só uma versão irreversível (hash) por no máximo 2 dias.",
+          "Os dados viajam criptografados e ficam em um banco de dados com acesso restrito."
+        ]
+      ],
+      [
+        "Apagar ou tirar dúvidas",
+        [
+          "Para apagar o seu registro, escreva \"quero apagar\" na própria conversa.",
+          "Outras dúvidas: fjujapao@gmail.com / 090-9947-1661"
+        ]
+      ]
     ]
   },
   "temasForm": [
-    ["relacionamentos", "Relacionamentos (amizade, namoro)"],
-    ["familia", "Família"],
-    ["escola_trabalho", "Escola ou trabalho"],
-    ["vida_no_japao", "Vida no Japão"],
-    ["futuro", "Futuro e carreira"],
-    ["fe", "Fé e sentido da vida"],
-    ["conversar", "Só quero conversar"],
-    ["outro", "Outro assunto"]
+    [
+      "relacionamentos",
+      "Relacionamentos (amizade, namoro)"
+    ],
+    [
+      "familia",
+      "Família"
+    ],
+    [
+      "escola_trabalho",
+      "Escola ou trabalho"
+    ],
+    [
+      "vida_no_japao",
+      "Vida no Japão"
+    ],
+    [
+      "futuro",
+      "Futuro e carreira"
+    ],
+    [
+      "fe",
+      "Fé e sentido da vida"
+    ],
+    [
+      "conversar",
+      "Só quero conversar"
+    ],
+    [
+      "outro",
+      "Outro assunto"
+    ]
   ],
-  "faixas": [["ate_17", "Até 17 anos"], ["18_24", "18 a 24 anos"], ["25_30", "25 a 30 anos"], ["31_mais", "31 anos ou mais"]],
-  "provincias": ["Hokkaido","Aomori","Iwate","Miyagi","Akita","Yamagata","Fukushima","Ibaraki","Tochigi","Gunma","Saitama","Chiba","Tóquio","Kanagawa","Niigata","Toyama","Ishikawa","Fukui","Yamanashi","Nagano","Gifu","Shizuoka","Aichi","Mie","Shiga","Quioto","Osaka","Hyogo","Nara","Wakayama","Tottori","Shimane","Okayama","Hiroshima","Yamaguchi","Tokushima","Kagawa","Ehime","Kochi","Fukuoka","Saga","Nagasaki","Kumamoto","Oita","Miyazaki","Kagoshima","Okinawa"]
+  "faixas": [
+    [
+      "ate_17",
+      "Até 17 anos"
+    ],
+    [
+      "18_24",
+      "18 a 24 anos"
+    ],
+    [
+      "25_30",
+      "25 a 30 anos"
+    ],
+    [
+      "31_mais",
+      "31 anos ou mais"
+    ]
+  ],
+  "provincias": [
+    "Hokkaido",
+    "Aomori",
+    "Iwate",
+    "Miyagi",
+    "Akita",
+    "Yamagata",
+    "Fukushima",
+    "Ibaraki",
+    "Tochigi",
+    "Gunma",
+    "Saitama",
+    "Chiba",
+    "Tóquio",
+    "Kanagawa",
+    "Niigata",
+    "Toyama",
+    "Ishikawa",
+    "Fukui",
+    "Yamanashi",
+    "Nagano",
+    "Gifu",
+    "Shizuoka",
+    "Aichi",
+    "Mie",
+    "Shiga",
+    "Quioto",
+    "Osaka",
+    "Hyogo",
+    "Nara",
+    "Wakayama",
+    "Tottori",
+    "Shimane",
+    "Okayama",
+    "Hiroshima",
+    "Yamaguchi",
+    "Tokushima",
+    "Kagawa",
+    "Ehime",
+    "Kochi",
+    "Fukuoka",
+    "Saga",
+    "Nagasaki",
+    "Kumamoto",
+    "Oita",
+    "Miyazaki",
+    "Kagoshima",
+    "Okinawa"
+  ]
 }

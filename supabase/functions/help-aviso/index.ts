@@ -194,12 +194,16 @@ Deno.serve(async (req) => {
     }
     const { data: acesso } = await admin.from("help_acessos").select("contato_email").eq("atendimento_id", caso.id).maybeSingle();
     if (!acesso?.contato_email) return Response.json({ sucesso: true, emails: 0, motivo: "Sem e-mail de contato" });
-    const link = `${SITE}/${pt ? "pt/" : ""}acompanhar/`;
+    // Link pessoal direto para a conversa (a chave é decifrada só aqui, pela função de avisos).
+    const { data: chave } = await admin.rpc("help_chave_para_aviso", { p_atendimento: caso.id });
+    const link = chave
+      ? `${SITE}/${pt ? "pt/" : ""}acompanhar/#p=${caso.protocolo}&k=${chave}`
+      : `${SITE}/${pt ? "pt/" : ""}acompanhar/`;
     const corpoPessoa = pt
-      ? `<p>Seu protocolo: <b>${esc(caso.protocolo)}</b></p><p>Para ler, use o botão "Abrir minha conversa" do primeiro e-mail que enviamos, ou digite seu protocolo e sua chave na página de acompanhamento.</p>`
-      : `<p>受付番号：<b>${esc(caso.protocolo)}</b></p><p>最初にお送りしたメールの「相談の画面を開く」ボタン、または確認ページで受付番号とキーを入力して返信を確認してください。</p>`;
+      ? `<p>Seu protocolo: <b>${esc(caso.protocolo)}</b></p><p>Toque no botão abaixo para ler a resposta e continuar a conversa.</p>`
+      : `<p>受付番号：<b>${esc(caso.protocolo)}</b></p><p>下のボタンから返信を確認して、そのまま相談を続けられます。</p>`;
     const emails = await enviarEmail([acesso.contato_email], titulo,
-      layout(titulo, corpoPessoa, link, pt ? "Página de acompanhamento" : "確認ページへ", rodape),
+      layout(titulo, corpoPessoa, link, pt ? "Abrir minha conversa" : "相談の画面を開く", rodape),
       `${titulo} (${caso.protocolo}): ${link}`);
     return Response.json({ sucesso: true, emails });
   } catch (erro) {
