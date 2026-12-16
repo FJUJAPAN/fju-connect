@@ -35,3 +35,21 @@ Migração: `supabase/20261217_help_fju_japan.sql`. Nenhuma tabela, função ou 
 
 ### Testes de permissão (feitos em produção dentro de transação desfeita)
 31 verificações aprovadas: formato do protocolo, chave errada bloqueada, chave não guardada em claro, membro só vê os próprios casos, tabelas protegidas, outro membro bloqueado, coordenador de polo sem acesso, atendente com visão restrita, atendente não atribui a outros nem gerencia equipe, visitante não vê nota interna nem nome da equipe, Nacional supervisora, exclusão em 6 meses ao encerrar, reabertura ao responder, auditoria, limite anti-abuso, `anon` sem acesso direto a nada.
+
+## Etapa 2 — Edge Functions (17/12/2026)
+- `supabase/functions/help-publico` (sem JWT; protegida por origem, Turnstile e limite por IP):
+  `abrir` (exige Turnstile; 5 por hora por IP), `conversa` (120/h), `responder` (30/h).
+  Origens aceitas: www.fju.jp, fju.jp, fju-connect.vercel.app e localhost. O IP nunca é guardado, só um hash.
+  Se a pessoa informar e-mail, recebe na hora o link pessoal `/help/acompanhar/#p=PROTOCOLO&k=CHAVE`
+  (a chave vai depois do `#`, que o navegador não envia a servidores).
+- `supabase/functions/help-aviso` (chamada só pelo banco com `FJU_CRON_SECRET`): avisa a equipe de caso novo
+  (e-mail + push), o responsável de mensagem nova (push), a pessoa de resposta (e-mail; push se for membro)
+  e supervisores/responsáveis de atraso de 24h. Nenhum aviso leva o texto da conversa.
+- Remetente: fjujapao@gmail.com. Secrets necessários no Supabase (Edge Functions → Secrets):
+  `TURNSTILE_SECRET_KEY` (Cloudflare Turnstile, widget "HELP – FJU JAPAN") e `GMAIL_APP_PASSWORD`
+  (senha de app do Gmail da conta fjujapao@gmail.com, também usada pelo "Fale com a FJU JAPAN").
+- Site Key pública do Turnstile (vai nas páginas da etapa 3): `0x4AAAAAAGymBMrKSfo-iEe5`.
+- Teste do e-mail: `select public.help_chamar_aviso('{"evento":"teste_email"}'::jsonb);`
+  e depois `select status_code, content from net._http_response order by id desc limit 1;`
+- Testes feitos: origem estranha → 403; ação inválida → 400; protocolo/chave errados → 404;
+  abrir sem Turnstile válido → recusado.
