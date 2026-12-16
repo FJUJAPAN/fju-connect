@@ -11,7 +11,7 @@ const SALVOS = "help-fju-casos";
 
 const T = {
   ja: {
-    obrigatorio: "相談の種類とメッセージを入力してください。", consentimento: "プライバシーポリシーへの同意が必要です。",
+    obrigatorio: "相談の種類とメッセージを入力してください。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
     turnstile: "確認が終わるまで少し待ってから、もう一度送信してください。", enviando: "送信中…",
     limite: "短い時間に送信が多すぎます。しばらくしてからもう一度お試しください。",
     turnstile_invalido: "確認に失敗しました。ページを再読み込みして、もう一度お試しください。",
@@ -22,7 +22,7 @@ const T = {
     guarde: "この2つは返信を見るために必要です。スクリーンショットやメモで保存してください。",
     protocolo: "受付番号", chave: "キー", link: "相談の画面を開くリンク", copiar: "リンクをコピー", copiado: "コピーしました",
     salvar: "この端末に保存", salvo: "この端末に保存しました", verConversa: "相談の画面を開く",
-    emailEnviado: "入力したメールアドレスにも、受付番号とリンクを送りました。",
+    emailEnviado: "入力したメールアドレスに、受付番号と相談の画面を開くリンクを送りました。メールが見つからない場合は、迷惑メールフォルダも確認してください。",
     membroEnviado: "あなたの相談はFJU Connectのアカウントに保存されました。",
     estados: { novo: "受付済み", em_atendimento: "対応中", aguardando_pessoa: "返信あり", encerrado: "終了" },
     voce: "あなた", responder: "メッセージを送る", enviar: "送信", carregando: "読み込み中…",
@@ -30,7 +30,7 @@ const T = {
     vazio: "まだ返信はありません。返信が届くとここに表示されます。", outro: "別の相談を開く",
   },
   pt: {
-    obrigatorio: "Escolha o assunto e escreva sua mensagem.", consentimento: "É preciso concordar com a política de privacidade.",
+    obrigatorio: "Escolha o assunto e escreva sua mensagem.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
     turnstile: "Espere a verificação terminar e envie de novo.", enviando: "Enviando…",
     limite: "Muitos envios em pouco tempo. Tente de novo daqui a pouco.",
     turnstile_invalido: "A verificação falhou. Recarregue a página e tente de novo.",
@@ -41,7 +41,7 @@ const T = {
     guarde: "Você vai precisar destes dois códigos para ver a resposta. Tire um print ou anote.",
     protocolo: "Protocolo", chave: "Chave", link: "Link para abrir a conversa", copiar: "Copiar link", copiado: "Copiado",
     salvar: "Salvar neste aparelho", salvo: "Salvo neste aparelho", verConversa: "Abrir a conversa",
-    emailEnviado: "Também enviamos o protocolo e o link para o e-mail que você informou.",
+    emailEnviado: "Enviamos o protocolo e o link da conversa para o seu e-mail. Se não encontrar, confira a caixa de spam.",
     membroEnviado: "Sua conversa ficou salva na sua conta do FJU Connect.",
     estados: { novo: "Recebida", em_atendimento: "Em atendimento", aguardando_pessoa: "Respondida", encerrado: "Encerrada" },
     voce: "Você", responder: "Enviar mensagem", enviar: "Enviar", carregando: "Carregando…",
@@ -141,6 +141,7 @@ async function iniciarConsulta() {
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
     if (!d.tema || !String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
+    if (!membro && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || "").trim())) return mostrarErro(erro, "email_obrigatorio");
     if (!form.elements.consentimento.checked) return mostrarErro(erro, "consentimento");
     if (!membro && !tokenTs) return mostrarErro(erro, "turnstile");
     const botao = form.querySelector('button[type="submit"]'), rotulo = botao.textContent;

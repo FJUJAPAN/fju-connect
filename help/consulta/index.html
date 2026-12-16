@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261217-1">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261217-2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP – FJU JAPAN（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELP – FJU JAPANの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -69,14 +69,17 @@
         <small class="ajuda"><span id="contador">0</span> / 4000</small>
       </label>
 
+      <div class="so-publico">
+        <label class="campo"><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+          <small class="ajuda">相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。</small></label>
+      </div>
+
       <fieldset class="opcionais">
         <legend>任意の項目（書かなくても大丈夫です）</legend>
         <label class="campo"><span>ニックネーム</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
         <div class="so-publico">
           <label class="campo"><span>年代</span><select name="faixa_etaria"><option value="">答えない</option><option value="ate_17">17歳以下</option><option value="18_24">18〜24歳</option><option value="25_30">25〜30歳</option><option value="31_mais">31歳以上</option></select></label>
           <label class="campo"><span>お住まいの都道府県</span><select name="provincia"><option value="">答えない</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></label>
-          <label class="campo"><span>メールアドレス</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email">
-            <small class="ajuda">入力すると、受付番号と相談の画面を開くリンクをお送りします。返信が届いたときもお知らせします。</small></label>
         </div>
       </fieldset>
 
@@ -99,6 +102,6 @@
     <p class="copy">© 2026 FJU JAPAN</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261217-1"></script>
+<script type="module" src="/help/assets/help.js?v=20261217-2"></script>
 </body>
 </html>

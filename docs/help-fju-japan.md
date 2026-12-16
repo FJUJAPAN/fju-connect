@@ -73,3 +73,11 @@ Migração: `supabase/20261217_help_fju_japan.sql`. Nenhuma tabela, função ou 
 - RPC nova `help_equipe_apagar` (`supabase/20261217_help_apagar_caso.sql`), só supervisor; a auditoria guarda o protocolo e o motivo.
 - Notificação no celular: cada pessoa da equipe ativa em Ajustes → "Ativar notificações neste aparelho"
   (no iPhone, pelo ícone do painel na tela de início).
+
+## E-mail obrigatório (17/12/2026)
+- Quem envia sem login precisa informar o e-mail (formulário, `help-publico` e `help_publico_abrir` recusam sem e-mail).
+- Todos os e-mails para o visitante levam o link pessoal direto à conversa (`/help/acompanhar/#p=…&k=…`):
+  o de confirmação e os avisos de resposta. Para isso a chave também fica guardada cifrada
+  (`help_acessos.token_cifrado`, `pgp_sym_encrypt` com o segredo do Vault); só a função de avisos a decifra
+  (`help_chave_para_aviso`, service_role). Casos criados antes desta mudança recebem o aviso sem o link direto.
+- Migração: `supabase/20261217_help_email_obrigatorio.sql`.

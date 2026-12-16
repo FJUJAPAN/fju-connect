@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261217-1";
+const VERSAO = "20261217-2";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -22,8 +22,8 @@ const F = {
   ja: {
     tema: "相談の種類", escolha: "選んでください", mensagem: "メッセージ", mensagemAjuda: "4000文字まで",
     opcionalTitulo: "任意の項目（書かなくても大丈夫です）", apelido: "ニックネーム", faixa: "年代", provincia: "お住まいの都道府県",
-    naoInformar: "答えない", email: "メールアドレス",
-    emailAjuda: "入力すると、受付番号と相談の画面を開くリンクをお送りします。返信が届いたときもお知らせします。",
+    naoInformar: "答えない", email: "メールアドレス（必須）",
+    emailAjuda: "相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。",
     consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します", enviar: "送信する",
     membroTitulo: "FJU Connectにログイン中です", membroSim: "名前を出して相談する", membroNao: "名前を出さずに相談する",
     membroAjuda: "名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。",
@@ -34,8 +34,8 @@ const F = {
   pt: {
     tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
     opcionalTitulo: "Opcional (não precisa preencher)", apelido: "Apelido", faixa: "Idade", provincia: "Província onde mora",
-    naoInformar: "Prefiro não dizer", email: "E-mail",
-    emailAjuda: "Se informar, enviamos o seu protocolo e o link para abrir a conversa. Também avisamos quando houver resposta.",
+    naoInformar: "Prefiro não dizer", email: "E-mail (obrigatório)",
+    emailAjuda: "Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.",
     consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>", enviar: "Enviar",
     membroTitulo: "Você está logado no FJU Connect", membroSim: "Enviar com meu nome", membroNao: "Enviar sem me identificar",
     membroAjuda: "Se você enviar sem se identificar, a equipe não vê o seu nome.",
@@ -227,14 +227,17 @@ function consulta(lang) {
         <small class="ajuda"><span id="contador">0</span> / 4000</small>
       </label>
 
+      <div class="so-publico">
+        <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+          <small class="ajuda">${esc(f.emailAjuda)}</small></label>
+      </div>
+
       <fieldset class="opcionais">
         <legend>${esc(f.opcionalTitulo)}</legend>
         <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
         <div class="so-publico">
           <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
           <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
-          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email">
-            <small class="ajuda">${esc(f.emailAjuda)}</small></label>
         </div>
       </fieldset>
 
