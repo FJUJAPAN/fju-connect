@@ -171,7 +171,7 @@ const translations={
   pt:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sua conta FJU Connect JAPAN, sem sair do site oficial.',
-    youthOverline:'MINHA PÁGINA',youthCard:'Carteirinha',youthRanking:'Meus pontos',youthMenuHeading:'Acesso rápido',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
+    youthOverline:'MINHA PÁGINA',youthCard:'Carteirinha',youthRanking:'Meus pontos',youthMenuHeading:'Acesso rápido',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthSupport:'Fale com a FJU JAPAN',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
     loading:'Verificando sua conta...',
     email:'E-mail',password:'Senha',loginButton:'Entrar',
     forgotLink:'Esqueci minha senha',forgotTitle:'Recuperar acesso',
@@ -202,7 +202,7 @@ const translations={
   ja:{
     loginHeader:'ログイン',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'FJU公式サイトから離れずにログインできます。',
-    youthOverline:'マイページ',youthCard:'会員証',youthRanking:'ポイント',youthMenuHeading:'クイックアクセス',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
+    youthOverline:'マイページ',youthCard:'会員証',youthRanking:'ポイント',youthMenuHeading:'クイックアクセス',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthSupport:'FJU JAPANに相談',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
     loading:'アカウントを確認しています...',
     email:'メールアドレス',password:'パスワード',loginButton:'ログイン',
     forgotLink:'パスワードを忘れた方',forgotTitle:'パスワードの再設定',
@@ -233,7 +233,7 @@ const translations={
   en:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sign in without leaving the official FJU site.',
-    youthOverline:'MY PAGE',youthCard:'Member card',youthRanking:'My points',youthMenuHeading:'Quick access',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
+    youthOverline:'MY PAGE',youthCard:'Member card',youthRanking:'My points',youthMenuHeading:'Quick access',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthSupport:'Talk to FJU JAPAN',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
     loading:'Checking your account...',
     email:'Email',password:'Password',loginButton:'Sign in',
     forgotLink:'Forgot password?',forgotTitle:'Recover access',
