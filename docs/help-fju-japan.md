@@ -53,3 +53,14 @@ Migração: `supabase/20261217_help_fju_japan.sql`. Nenhuma tabela, função ou 
   e depois `select status_code, content from net._http_response order by id desc limit 1;`
 - Testes feitos: origem estranha → 403; ação inválida → 400; protocolo/chave errados → 404;
   abrir sem Turnstile válido → recusado.
+
+## Etapa 3 — páginas públicas (17/12/2026)
+- Textos em `scripts/help/textos.ja.json` e `scripts/help/textos.pt.json`; gerador `node scripts/help/gerar-help.mjs`
+  (gera `help/**/index.html` e `sitemap.xml`). Depois de mudar um texto, rode o gerador e commite o resultado.
+- Páginas: `/help/` e `/help/pt/` (início), `consulta/` (formulário), `acompanhar/` (conversa, `noindex`), `privacidade/`.
+  Uma língua não menciona a outra; as versões só se ligam por `hreflang` (x-default = japonês).
+- Visitante: formulário com Turnstile → `help-publico`. Membro logado (mesma sessão do FJU Connect): sem Turnstile,
+  pode escolher enviar com o nome ou sem se identificar (RPC `help_membro_abrir`); vê os seus casos em `acompanhar/`.
+- Tema "carta amarela" em `help/assets/help.css`; zoom liberado; imagens OG por idioma em `help/assets/`.
+- `vercel.json`: CSP libera `https://challenges.cloudflare.com` (script e frame); redirecionamentos `/HELP` e `/help/pt`.
+- `robots.txt` novo na raiz (com o sitemap); `acompanhar/` e `/atendimento/` fora da indexação.

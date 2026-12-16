@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /painel-interno/
+Disallow: /cadastro-demo/
+Disallow: /atendimento/
+Disallow: /help/acompanhar/
+Disallow: /help/pt/acompanhar/
+
+Sitemap: https://www.fju.jp/sitemap.xml
