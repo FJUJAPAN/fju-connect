@@ -1,0 +1,16 @@
+/* FJU Japan public home — coordinated premium visual identity */
+:root{--fju-home-bg:#050b19;--fju-home-panel:#0d1b35;--fju-home-line:#29416d;--fju-home-cyan:#25d9ff;--fju-home-blue:#328cff;--fju-home-violet:#9b72ff;--fju-home-red:#ff315d}
+html,body{background:var(--fju-home-bg)!important;color:#f5f8ff!important}
+.site-header{background:#061027eF!important;border-color:#24416c!important;backdrop-filter:blur(20px)!important}
+.desktop-nav a{color:#c4d0e8!important}.desktop-nav a:hover{color:var(--fju-home-cyan)!important}
+.hero{background:radial-gradient(ellipse at 75% 45%,#25205a 0%,#101b35 42%,#050b19 82%)!important}
+.hero-glow-a{background:#318cff40!important}.hero-glow-b{background:#9b39a82e!important}
+.hero h1 em,.live-panel h3 em{color:var(--fju-home-cyan)!important}.hero h1>span{color:var(--fju-home-red)!important}
+.eyebrow,.kicker{color:var(--fju-home-cyan)!important}
+.btn-primary{background:linear-gradient(105deg,var(--fju-home-violet),var(--fju-home-blue),var(--fju-home-cyan))!important;color:#fff!important;border:0!important;box-shadow:0 10px 28px #318cff33}
+.btn-ghost,.btn-outline{background:#0d1b35!important;border-color:#2c4774!important;color:#f5f8ff!important}
+.hero-art-card{border:1px solid #438bff55!important}
+.card-back{background:linear-gradient(150deg,#153e70,#482d7c,#8b2552)!important}
+.hero-meta{color:#aab8d3!important}
+section:not(.hero),.live-panel,.event-card,.project-card,.feature-card,.find-polo-card{border-color:var(--fju-home-line)!important}
+@media(max-width:760px){.site-header{background:#061027f5!important}.hero-grid{padding-top:42px!important}.hero h1{letter-spacing:-2px!important}}
