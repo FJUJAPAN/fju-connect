@@ -34,11 +34,17 @@ test('comportamento de app em todas as páginas com o menu do celular',()=>{
  assert.match(js,/gesturestart/);
  assert.match(js,/touch-action:manipulation/);
  assert.match(js,/font-size:16px!important/);
+ // Todas as páginas carregam o menu do celular com a MESMA versão (?v=), seja ela qual for:
+ // a versão muda a cada ajuste do menu e não deve travar este teste.
+ const versions=new Set();
  for(const p of ['index.html','check-in/index.html','encontre-a-fju/index.html','eventos/index.html','materia.html','materias.html','polos/hamamatsu/index.html','projetos/index.html','ranking/index.html']){
   const html=readFileSync(new URL(p,root),'utf8');
   assert.match(html,/user-scalable=no/,p);
-  assert.match(html,/unified-mobile-header\.js\?v=20261123-app-1/,p);
+  const m=html.match(/unified-mobile-header\.js\?v=([\w-]+)/);
+  assert.ok(m,p+' não carrega unified-mobile-header.js com ?v=');
+  versions.add(m[1]);
  }
+ assert.equal(versions.size,1,'versões diferentes do menu: '+[...versions].join(', '));
 });
 
 test('páginas sem fotos embutidas no HTML (carregam leves)',()=>{

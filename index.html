@@ -1086,7 +1086,7 @@ body{padding-top:78px}
 </style><script src="./signed-url-cache.js?v=20261124-cache"></script>
 <link rel="stylesheet" href="./fju-neon-base.css?v=20261206-1"><script src="./fju-neon-auto.js?v=20261206-1" defer></script>
 <script src="/auth-leve.js?v=20261214"></script>
-<link rel="stylesheet" href="/assets/fju-home-redesign.css?v=20261218">\n</head>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -1594,5 +1594,7 @@ el('fju-news-prev').onclick=()=>{advance(-1);start()};el('fju-news-next').onclic
 try{const{data,error}=await db.from('fju_materias').select('id,categoria,data_materia,titulo_pt,titulo_ja,titulo_en,texto1_pt,texto1_ja,texto1_en,texto2_pt,texto2_ja,texto2_en,final_pt,final_ja,final_en,foto1,foto2,foto3').eq('status','publicada').neq('secao_publicacao','proximos_eventos').order('criado_em',{ascending:false}).limit(10);if(error)throw error;articles=(data||[]).filter(a=>available(a).length);el('fju-news').hidden=false;if(articles.length){render();start();}else{el('fju-news-card').replaceChildren();add(el('fju-news-card'),'h3','Nenhuma matéria publicada disponível no momento.');el('fju-news-controls').hidden=true;}}catch(err){el('fju-news').hidden=false;el('fju-news-card').replaceChildren();add(el('fju-news-card'),'h3','Não foi possível carregar as matérias.');add(el('fju-news-card'),'p','Erro: '+(err.message||'Falha de conexão'));el('fju-news-controls').hidden=true;console.warn('Matérias FJU indisponíveis:',err.message);}
 </script><script type="module" src="assets/upcoming-events.js?v=20261124-cache"></script><script type="module" src="./unified-mobile-header.js?v=20261213-align"></script><script>if(location.hash==="#fju-ranking"){location.replace("./ranking/#fju-ranking")}</script><script type="module" src="./fju-pontos-ranking.js?v=20261207-anon"></script>
 <link rel="stylesheet" href="./fju-tema-neon.css?v=20261206-1">
+<!-- Identidade visual da home: tem que vir DEPOIS do tema neon, senão é sobreposta (ver docs/design-do-site.md). -->
+<link rel="stylesheet" href="/assets/fju-home-redesign.css?v=20261219">
 </body>
 </html>
