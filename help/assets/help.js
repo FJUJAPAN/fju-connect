@@ -160,13 +160,24 @@ async function iniciarConsulta() {
     $("#membro-box").hidden = false;
     $("#login-box").hidden = true;
     form.querySelectorAll(".so-publico").forEach((n) => { n.hidden = true; });
-    await retomarMembro();
+    const c = await db();
+    const { data } = await c.rpc("help_meus_atendimentos");
+    const aberto = data?.find((a) => a.status !== "encerrado" && Date.now() - new Date(a.ultima_msg_em) < PRAZO);
+    if (aberto) oferecerAnterior(() => retomarMembro(aberto.id));
   };
 
   const abrirChat = () => { $("#antes").hidden = true; $(".chat").hidden = false; window.scrollTo(0, 0); };
-  // Conversa guardada neste aparelho: volta direto para ela.
+  // Cada visita começa nas opções (conversa nova). A anterior só abre se a pessoa pedir.
+  const anterior = $("#anterior"), anteriorErro = $("#anterior-erro");
+  const oferecerAnterior = (abrir) => {
+    anterior.hidden = false;
+    anterior.onclick = async () => { anterior.disabled = true; anteriorErro.hidden = true; await abrir(); anterior.disabled = false; };
+  };
   const salvo = lerSalvos()[0];
-  if (salvo) await retomar(salvo);
+  if (salvo) {
+    salvar(salvo.p, salvo.k); // o prazo de 7 dias conta do último acesso
+    oferecerAnterior(() => retomar(salvo));
+  }
   if (await sessao()) await virarMembro();
   else prepararLogin(virarMembro);
   continuar.disabled = false;
@@ -192,26 +203,19 @@ async function iniciarConsulta() {
       apagar.hidden = false;
       apagar.onclick = () => { esquecer(p); location.reload(); };
     } catch (e) {
-      if (e.message === "nao_encontrado") esquecer(p);
-      else mostrarErro(erro, e.message);
+      if (e.message === "nao_encontrado") { esquecer(p); anterior.hidden = true; }
+      mostrarErro($("#antes").hidden ? erro : anteriorErro, e.message);
     }
   }
 
   async function retomarMembro(id) {
-    if (!inicio.hidden) {
-      const c = await db();
-      if (!id) {
-        const { data } = await c.rpc("help_meus_atendimentos");
-        id = data?.find((a) => a.status !== "encerrado" && Date.now() - new Date(a.ultima_msg_em) < PRAZO)?.id;
-      }
-      if (!id) return;
-      const ler = async (nome, args) => { const r = await c.rpc(nome, args); if (r.error) throw new Error("falha"); return r.data; };
-      try {
-        mostrarConversa(await ler("help_membro_conversa", { p_atendimento: id }),
-          (txt) => ler("help_membro_responder", { p_atendimento: id, p_texto: txt }),
-          () => ler("help_membro_conversa", { p_atendimento: id }));
-      } catch (e) { mostrarErro(erro, e.message); }
-    }
+    const c = await db();
+    const ler = async (nome, args) => { const r = await c.rpc(nome, args); if (r.error) throw new Error("falha"); return r.data; };
+    try {
+      mostrarConversa(await ler("help_membro_conversa", { p_atendimento: id }),
+        (txt) => ler("help_membro_responder", { p_atendimento: id, p_texto: txt }),
+        () => ler("help_membro_conversa", { p_atendimento: id }));
+    } catch (e) { mostrarErro($("#antes").hidden ? erro : anteriorErro, e.message); }
   }
 
   function mostrarPrevia() {

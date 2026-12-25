@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-10">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-11">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -51,6 +51,8 @@
   <div class="pagina-in">
     <h1>今の気持ちに近いものは？</h1>
     <p class="aviso urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>すぐに出られないこともあります。</small></p>
+    <p><button id="anterior" type="button" class="btn btn-escuro btn-largo" hidden>前の会話を開く</button></p>
+    <p id="anterior-erro" class="erro" role="alert" hidden></p>
     <div id="chat-menu" class="menu">
       <button type="button" class="opcao" data-opcao="conversar" data-resposta="はい、気軽に話してください。">ただ話したい</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="話してくれてありがとうございます。今つらくて危ないと感じたら、090-9947-1661 に電話してください。すぐに出られないこともあります。">死にたい気持ちについて聞きたい</button><button type="button" class="opcao" data-opcao="entender" data-resposta="あなたの言葉で大丈夫です。ゆっくり聞かせてください。">わかってくれる人と話したい</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="まとまっていなくて大丈夫です。そのまま書いてください。">気持ちを吐き出したい</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="わかりました。今のようすを少しだけ教えてもらえると、あなたに合う言葉を届けられます。">ひとこと言葉がほしい</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="わかりました。何があったか、書ける範囲で教えてください。">元気が出る言葉がほしい</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="理由がわからなくても大丈夫です。その感じを聞かせてください。">心にぽっかり穴があいたようだ</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="ここに来てくれてよかったです。何が起きているか、少しずつで大丈夫です。">助けてほしい</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="わからないままで大丈夫です。一緒に考えましょう。">何がほしいかわからない、でも助けが必要</button>
     </div>
@@ -136,6 +138,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-10"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-11"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-10";
+const VERSAO = "20261225-11";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -34,7 +34,7 @@ const F = {
     protocolo: "受付番号", chave: "キー", abrir: "返信を見る", meusCasos: "あなたの相談",
     salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
-    pular: "選ばずに書く", saidaTitulo: "本当に話さなくて大丈夫ですか？", saidaTexto: "一言だけでも大丈夫です。いつでも戻ってきてください。", saidaConversar: "話してみる", saidaSair: "今はやめておく", urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
+    pular: "選ばずに書く", anterior: "前の会話を開く", saidaTitulo: "本当に話さなくて大丈夫ですか？", saidaTexto: "一言だけでも大丈夫です。いつでも戻ってきてください。", saidaConversar: "話してみる", saidaSair: "今はやめておく", urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
     chatOla: "こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。", chatEscreva: "メッセージを入力",
     chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
     loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
@@ -50,7 +50,7 @@ const F = {
     protocolo: "Reference number", chave: "Key", abrir: "See reply", meusCasos: "Your conversations",
     salvos: "Conversations saved on this device", ou: "Enter your reference number and key",
     semJs: "Please enable JavaScript to use this page.",
-    pular: "Write without choosing", saidaTitulo: "Are you sure you don't want to talk?", saidaTexto: "One sentence is enough. You can come back any time.", saidaConversar: "I want to talk", saidaSair: "Not now", urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
+    pular: "Write without choosing", anterior: "Open my previous conversation", saidaTitulo: "Are you sure you don't want to talk?", saidaTexto: "One sentence is enough. You can come back any time.", saidaConversar: "I want to talk", saidaSair: "Not now", urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
     chatOla: "Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.", chatEscreva: "Write your message",
     chatQuase: "Almost there. So the reply can reach you:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
     loginBotao: "FJU Connect member? Log in", loginEmail: "E-mail", loginSenha: "Password", loginEntrar: "Log in",
@@ -66,7 +66,7 @@ const F = {
     protocolo: "Protocolo", chave: "Chave", abrir: "Ver resposta", meusCasos: "Suas conversas",
     salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
     semJs: "Para usar esta página, ative o JavaScript.",
-    pular: "Escrever sem escolher", saidaTitulo: "Você tem certeza que não quer conversar?", saidaTexto: "Pode ser só uma frase. E você pode voltar quando quiser.", saidaConversar: "Quero conversar", saidaSair: "Agora não", urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
+    pular: "Escrever sem escolher", anterior: "Abrir minha conversa anterior", saidaTitulo: "Você tem certeza que não quer conversar?", saidaTexto: "Pode ser só uma frase. E você pode voltar quando quiser.", saidaConversar: "Quero conversar", saidaSair: "Agora não", urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
     chatOla: "Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.", chatEscreva: "Escreva sua mensagem",
     chatQuase: "Falta pouco. Para a resposta chegar até você:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
     loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
@@ -269,6 +269,8 @@ function consulta(lang) {
   <div class="pagina-in">
     <h1>${esc(t.menu.titulo)}</h1>
     ${urgente(lang)}
+    <p><button id="anterior" type="button" class="btn btn-escuro btn-largo" hidden>${esc(f.anterior)}</button></p>
+    <p id="anterior-erro" class="erro" role="alert" hidden></p>
     <div id="chat-menu" class="menu">
       ${t.menu.opcoes.map(([k, rotulo, resposta]) => `<button type="button" class="opcao" data-opcao="${k}" data-resposta="${esc(resposta)}">${esc(rotulo)}</button>`).join("")}
     </div>
