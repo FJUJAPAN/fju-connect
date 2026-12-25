@@ -182,3 +182,54 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tinta);b
 html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"] .sub{word-break:auto-phrase}
 .marca-txt small,.topo-nav .link,.botao-topo{white-space:nowrap}
 @media (max-width:380px){.topo-nav .link{padding:8px 6px;font-size:12px}.botao-topo{padding:9px 10px;font-size:12px}}
+
+/* Telefone para urgências e botão de login */
+.urgente{margin:16px 0}
+.urgente a{color:inherit;font-size:19px;white-space:nowrap}
+.login-box{display:grid;gap:12px;margin:0 0 18px}
+.login-box[hidden],.login-box form[hidden]{display:none}
+.resultado,.conversa{scroll-margin-top:84px}
+
+/* Chat */
+[data-help-pagina="consulta"] .rodape{display:none}
+.chat{display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;height:calc(100dvh - 66px);min-height:460px;background:#E7EDF3}
+.chat [hidden]{display:none !important}
+.chat-topo{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#2B3544;color:#fff}
+.chat-nome{flex:1}.chat-nome h1{margin:0;font-size:17px;line-height:1.3}.chat-nome small{font-size:12px;opacity:.8}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:#FFC400;color:#1d1d1f;font-weight:900;display:grid;place-items:center}
+.chat-link{font:inherit;font-size:12px;background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:6px 10px;cursor:pointer}
+.chat-urgente{margin:0;padding:6px 14px;font-size:13px;background:#FFF3C4}.chat-urgente a{color:inherit;white-space:nowrap}
+.chat-area{flex:1;min-height:0;display:flex;flex-direction:column}
+#chat-inicio{overflow-y:auto}
+.chat-corpo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;margin:0}
+.msgs.chat-corpo{min-height:0;overflow-y:auto;max-height:none}
+.chat-corpo .msg{max-width:82%;padding:10px 14px;border-radius:18px;border:0;box-shadow:0 1px 1px #0001;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-corpo .msg.equipe{align-self:flex-start;background:#fff;color:#1d1d1f;border-top-left-radius:4px}
+.chat-corpo .msg.voce{align-self:flex-end;background:#A8E87C;color:#1d1d1f;border-top-right-radius:4px}
+.chat-corpo .login-box{align-self:stretch;margin:0}
+.chat-form{display:flex;flex-direction:column;gap:0}
+.chat-dados{background:#fff;padding:14px;display:grid;gap:14px;border-radius:18px 18px 0 0}
+.chat-passo{margin:0;font-weight:800}
+.chat-mais summary{cursor:pointer;font-weight:700;font-size:14px}.chat-mais label{margin-top:12px}
+.chat-barra{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;position:sticky;bottom:0}
+.chat-barra textarea{flex:1;min-height:44px;height:44px;max-height:140px;resize:none;border-radius:22px;padding:9px 16px;line-height:1.5}
+.chat-enviar{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#2B3544;color:#fff;font-size:18px;cursor:pointer}
+.chat-enviar:disabled{opacity:.4}
+.chat-corpo .msg small{color:#3d4a3a}
+.idiomas{display:flex;gap:14px;margin:0 0 14px;font-size:14px}.idiomas a{color:inherit}
+
+/* Menu de opções */
+.menu{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.chat-corpo .menu{align-self:stretch;grid-template-columns:1fr;flex:none}
+.menu-titulo{margin:4px 0 0;font-weight:800;font-size:14px}
+.opcao{font:inherit;font-weight:700;text-align:left;text-decoration:none;color:#1d1d1f;background:#fff;border:2px solid #D9CFA8;border-radius:16px;padding:12px 16px;cursor:pointer}
+.opcao:hover,.opcao:focus-visible,.opcao[aria-pressed="true"]{border-color:#1d1d1f;background:#FFF3C4}
+.chat-corpo>.msg{flex:none}
+.chat-corpo .opcao{padding:9px 14px;font-size:14px}.chat-corpo .menu{gap:6px}
+
+.chat[hidden],#antes[hidden]{display:none}
+.chat-nome b{display:block;font-size:17px;line-height:1.3}
+[data-help-pagina="consulta"] .pagina h1{font-size:clamp(22px,6vw,30px)}
+.heroi .menu{margin:6px 0 18px}.heroi .opcao{padding:10px 14px;font-size:14px}
+.saida{border:3px solid #1d1d1f;border-radius:22px;padding:24px 20px;width:min(92vw,420px);text-align:center}
+.saida::backdrop{background:#0008}.saida .btn{margin-top:10px}.saida h2{margin:0 0 8px;font-size:20px}.saida h2::before{display:none}

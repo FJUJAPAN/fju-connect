@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import nodemailer from "npm:nodemailer@6.9.16";
 
-// HELP – FJU JAPAN — porta de entrada do visitante sem login.
+// HELP — porta de entrada do visitante sem login.
 // O navegador nunca acessa o banco direto: esta função valida tudo e chama as RPCs com service_role.
 // Ações (POST JSON):
 //   { acao: "abrir", turnstile, tema, texto, email, apelido?, idioma?, faixa_etaria?, provincia? }  (e-mail obrigatório)
@@ -17,7 +17,7 @@ const ORIGENS = new Set([
 ]);
 const TEMAS = new Set(["relacionamentos", "familia", "escola_trabalho", "vida_no_japao", "futuro", "fe", "conversar", "outro"]);
 const FAIXAS = new Set(["ate_17", "18_24", "25_30", "31_mais"]);
-const LIMITES = { abrir: 5, responder: 30, conversa: 120 } as const;
+const LIMITES = { abrir: 5, responder: 90, conversa: 120 } as const;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PROTOCOLO_RE = /^HELP-[A-HJ-NP-Z2-9]{6}$/;
 const CHAVE_RE = /^[0-9a-f]{36}$/;
@@ -85,25 +85,29 @@ async function emailConfirmacao(para: string, idioma: string, protocolo: string,
   const senha = Deno.env.get("GMAIL_APP_PASSWORD");
   if (!senha) return;
   const pt = idioma === "pt";
-  const link = `${SITE}/${pt ? "pt/" : ""}acompanhar/#p=${protocolo}&k=${chave}`;
-  const assunto = pt ? "HELP – FJU JAPAN · Recebemos sua mensagem" : "HELP – FJU JAPAN｜メッセージを受け付けました";
+  const en = idioma === "en";
+  const link = `${SITE}/${pt ? "pt/" : en ? "en/" : ""}acompanhar/#p=${protocolo}&k=${chave}`;
+  const assunto = pt ? "HELP · Recebemos sua mensagem" : en ? "HELP · We received your message" : "HELP｜メッセージを受け付けました";
   const corpo = pt
     ? `<p>Recebemos sua mensagem. A equipe HELP vai ler e responder por aqui.</p><p>Seu protocolo: <b>${esc(protocolo)}</b></p><p>Guarde este e-mail: o botão abaixo abre a sua conversa.</p>`
+    : en
+    ? `<p>We received your message. HELP will read it and reply here.</p><p>Your reference number: <b>${esc(protocolo)}</b></p><p>Keep this e-mail: the button below opens your conversation.</p>`
     : `<p>メッセージを受け付けました。HELPのスタッフが読んで、ここから返信します。</p><p>受付番号：<b>${esc(protocolo)}</b></p><p>このメールは保存してください。下のボタンから相談の画面を開けます。</p>`;
-  const botao = pt ? "Abrir minha conversa" : "相談の画面を開く";
+  const botao = pt ? "Abrir minha conversa" : en ? "Open my conversation" : "相談の画面を開く";
   const html = `<!doctype html><html><body style="margin:0;background:#fffbea;font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;color:#1d1d1f">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px">
-<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP – FJU JAPAN</div>
+<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP</div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:22px 20px;border:1px solid #f1e3a8;border-top:0">${corpo}
 <p style="margin:22px 0 4px"><a href="${esc(link)}" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700">${esc(botao)}</a></p>
-</div><p style="color:#8a7a3c;font-size:12px;text-align:center;margin:14px 0 0">${pt ? "Este e-mail é automático." : "このメールは自動送信です。"}</p></div></body></html>`;
+<p style="margin:18px 0 0;font-size:14px">${pt ? "Se for urgente, ligue" : en ? "If it is urgent, call" : "急ぎのときは、お電話ください"}：<a href="tel:+819099471661"><b>090-9947-1661</b></a></p>
+</div><p style="color:#8a7a3c;font-size:12px;text-align:center;margin:14px 0 0">${pt ? "Este e-mail é automático." : en ? "This is an automatic e-mail." : "このメールは自動送信です。"}</p></div></body></html>`;
   const transporte = nodemailer.createTransport({
     host: "smtp.gmail.com", port: 465, secure: true,
     auth: { user: REMETENTE, pass: senha.replace(/\s+/g, "") },
   });
   await transporte.sendMail({
-    from: `"HELP – FJU JAPAN" <${REMETENTE}>`, to: para, subject: assunto, html,
-    text: `${assunto}\n${pt ? "Protocolo" : "受付番号"}: ${protocolo}\n${link}`,
+    from: `"HELP" <${REMETENTE}>`, to: para, subject: assunto, html,
+    text: `${assunto}\n${pt ? "Protocolo" : en ? "Reference number" : "受付番号"}: ${protocolo}\n${link}`,
   });
 }
 
@@ -138,7 +142,7 @@ Deno.serve(async (req) => {
       if (!ts.ok) return resposta(origem, { erro: ts.erro }, 400);
       const msg = texto(c.texto, 4000);
       const tema = typeof c.tema === "string" && TEMAS.has(c.tema) ? c.tema : "outro";
-      const idioma = c.idioma === "pt" ? "pt" : "ja";
+      const idioma = c.idioma === "pt" ? "pt" : c.idioma === "en" ? "en" : "ja";
       const faixa = typeof c.faixa_etaria === "string" && FAIXAS.has(c.faixa_etaria) ? c.faixa_etaria : null;
       const apelido = opcional(c.apelido, 40);
       const provincia = opcional(c.provincia, 20);

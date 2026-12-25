@@ -81,3 +81,10 @@ Migração: `supabase/20261217_help_fju_japan.sql`. Nenhuma tabela, função ou 
   (`help_acessos.token_cifrado`, `pgp_sym_encrypt` com o segredo do Vault); só a função de avisos a decifra
   (`help_chave_para_aviso`, service_role). Casos criados antes desta mudança recebem o aviso sem o link direto.
 - Migração: `supabase/20261217_help_email_obrigatorio.sql`.
+
+## Urgência, alertas repetidos e login (25/12/2026) — publicar junto
+- `supabase/20261225_help_urgencia_alertas.sql`: termos de crise marcam o caso como `alta`; alerta repete até a resposta
+  (urgente: 1h e a cada 1h; normal: 24h e a cada 12h).
+- Reimplantar `help-publico` e `help-aviso`.
+- Telefone para urgências nas páginas e e-mails: só 090-9947-1661 (decisão da coordenação).
+- Privacidade revisada para a APPI. Pendente: revisão por quem conhece a lei japonesa.

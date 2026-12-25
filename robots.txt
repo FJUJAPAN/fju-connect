@@ -5,5 +5,6 @@ Disallow: /cadastro-demo/
 Disallow: /atendimento/
 Disallow: /help/acompanhar/
 Disallow: /help/pt/acompanhar/
+Disallow: /help/en/acompanhar/
 
 Sitemap: https://www.fju.jp/sitemap.xml

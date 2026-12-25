@@ -1,4 +1,4 @@
-// Gera as páginas estáticas do HELP – FJU JAPAN a partir de textos.ja.json e textos.pt.json.
+// Gera as páginas estáticas do HELP a partir de textos.ja.json e textos.pt.json.
 // Uso: node scripts/help/gerar-help.mjs   (rodar na raiz do repositório e commitar o resultado)
 // Cada idioma tem a sua própria URL com HTML pronto (bom para o Google); as versões se ligam só por hreflang.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -8,40 +8,68 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261217-2";
+const VERSAO = "20261225-9";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
 const T = {
   ja: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.ja.json"), "utf8")),
   pt: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.pt.json"), "utf8")),
+  en: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.en.json"), "utf8")),
 };
 
 // Rótulos do formulário e da página de acompanhamento (texto fixo do HTML).
+const LINGUAS = ["ja", "pt", "en"];
+const NOMES = { ja: "日本語", pt: "Português", en: "English" };
+
 const F = {
   ja: {
     tema: "相談の種類", escolha: "選んでください", mensagem: "メッセージ", mensagemAjuda: "4000文字まで",
     opcionalTitulo: "任意の項目（書かなくても大丈夫です）", apelido: "ニックネーム", faixa: "年代", provincia: "お住まいの都道府県",
     naoInformar: "答えない", email: "メールアドレス（必須）",
     emailAjuda: "相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。",
-    consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します", enviar: "送信する",
+    consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します（健康や信仰など、書いた内容を相談のために取り扱うことを含みます）", enviar: "送信する",
     membroTitulo: "FJU Connectにログイン中です", membroSim: "名前を出して相談する", membroNao: "名前を出さずに相談する",
     membroAjuda: "名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。",
     protocolo: "受付番号", chave: "キー", abrir: "返信を見る", meusCasos: "あなたの相談",
     salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
+    pular: "選ばずに書く", saidaTitulo: "本当に話さなくて大丈夫ですか？", saidaTexto: "一言だけでも大丈夫です。いつでも戻ってきてください。", saidaConversar: "話してみる", saidaSair: "今はやめておく", urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
+    chatOla: "こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。", chatEscreva: "メッセージを入力",
+    chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
+    loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
+  },
+  en: {
+    tema: "Topic", escolha: "Choose one", mensagem: "Message", mensagemAjuda: "Up to 4000 characters",
+    opcionalTitulo: "Optional (you can leave this empty)", apelido: "Nickname", faixa: "Age", provincia: "Prefecture",
+    naoInformar: "Prefer not to say", email: "E-mail (required)",
+    emailAjuda: "We send your conversation link to this address and let you know when there is a reply. Your name is not needed.",
+    consentimento: "I agree to the <a href=\"{priv}\">privacy policy</a>, including the use of what I write about health or faith to support me", enviar: "Send",
+    membroTitulo: "You are logged in to FJU Connect", membroSim: "Send with my name", membroNao: "Send without identifying myself",
+    membroAjuda: "If you send without identifying yourself, staff will not see your name.",
+    protocolo: "Reference number", chave: "Key", abrir: "See reply", meusCasos: "Your conversations",
+    salvos: "Conversations saved on this device", ou: "Enter your reference number and key",
+    semJs: "Please enable JavaScript to use this page.",
+    pular: "Write without choosing", saidaTitulo: "Are you sure you don't want to talk?", saidaTexto: "One sentence is enough. You can come back any time.", saidaConversar: "I want to talk", saidaSair: "Not now", urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
+    chatOla: "Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.", chatEscreva: "Write your message",
+    chatQuase: "Almost there. So the reply can reach you:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
+    loginBotao: "FJU Connect member? Log in", loginEmail: "E-mail", loginSenha: "Password", loginEntrar: "Log in",
   },
   pt: {
     tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
     opcionalTitulo: "Opcional (não precisa preencher)", apelido: "Apelido", faixa: "Idade", provincia: "Província onde mora",
     naoInformar: "Prefiro não dizer", email: "E-mail (obrigatório)",
     emailAjuda: "Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.",
-    consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>", enviar: "Enviar",
+    consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>, inclusive com o uso do que eu escrever sobre saúde ou fé para me atender", enviar: "Enviar",
     membroTitulo: "Você está logado no FJU Connect", membroSim: "Enviar com meu nome", membroNao: "Enviar sem me identificar",
     membroAjuda: "Se você enviar sem se identificar, a equipe não vê o seu nome.",
     protocolo: "Protocolo", chave: "Chave", abrir: "Ver resposta", meusCasos: "Suas conversas",
     salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
     semJs: "Para usar esta página, ative o JavaScript.",
+    pular: "Escrever sem escolher", saidaTitulo: "Você tem certeza que não quer conversar?", saidaTexto: "Pode ser só uma frase. E você pode voltar quando quiser.", saidaConversar: "Quero conversar", saidaSair: "Agora não", urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
+    chatOla: "Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.", chatEscreva: "Escreva sua mensagem",
+    chatQuase: "Falta pouco. Para a resposta chegar até você:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
+    loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
   },
 };
 
@@ -51,7 +79,7 @@ const url = (lang, pagina = "") => `${DOMINIO}${T[lang].base}${pagina ? pagina +
 function cabeca(lang, pagina, { title, description, indexar = true, jsonld = [] }) {
   const t = T[lang];
   const alternos = indexar
-    ? ["ja", "pt"].map((l) => `<link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, pagina)}">`).join("\n  ") +
+    ? LINGUAS.map((l) => `<link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, pagina)}">`).join("\n  ") +
       `\n  <link rel="alternate" hreflang="x-default" href="${url("ja", pagina)}">`
     : "";
   return `<!doctype html>
@@ -67,11 +95,11 @@ function cabeca(lang, pagina, { title, description, indexar = true, jsonld = [] 
   <link rel="canonical" href="${url(lang, pagina)}">
   ${alternos}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="HELP – FJU JAPAN">
+  <meta property="og:site_name" content="HELP">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url(lang, pagina)}">
-  <meta property="og:image" content="${DOMINIO}/help/assets/og-help-${lang}.jpg">
+  <meta property="og:image" content="${DOMINIO}/help/assets/og-help-${lang}.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="${t.ogLocale}">
@@ -91,12 +119,12 @@ function topo(lang, atual) {
   const item = (p, rotulo, cls = "") =>
     `<a href="${t.base}${p}/" class="${cls}${atual === p ? " ativo" : ""}"${atual === p ? ' aria-current="page"' : ""}>${esc(rotulo)}</a>`;
   return `<body data-help-pagina="${atual || "inicio"}">
-<a class="pular" href="#conteudo">${lang === "ja" ? "本文へ移動" : "Ir para o conteúdo"}</a>
+<a class="pular" href="#conteudo">${{ ja: "本文へ移動", pt: "Ir para o conteúdo", en: "Skip to content" }[lang]}</a>
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="${t.base}" aria-label="${esc(t.nav.inicio)}">
       <img src="/help/assets/carta.svg" alt="" width="30" height="40">
-      <span class="marca-txt"><b>HELP</b><small>FJU JAPAN</small></span>
+      <span class="marca-txt"><b>HELP</b></span>
     </a>
     <nav class="topo-nav" aria-label="HELP">
       ${item("acompanhar", t.nav.acompanhar, "link")}
@@ -108,15 +136,23 @@ function topo(lang, atual) {
 }
 
 function rodape(lang) {
-  const t = T[lang];
+  const t = T[lang], f = F[lang];
   return `</main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">${esc(f.saidaTitulo)}</h2>
+  <p>${esc(f.saidaTexto)}</p>
+  <a class="btn btn-escuro btn-largo" href="${t.base}consulta/?o=conversar">${esc(f.saidaConversar)}</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">${esc(f.saidaSair)}</button>
+  <p class="ajuda">${esc(f.urgente)} <a href="${TEL_LINK}">${TEL}</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
-    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP – FJU JAPAN</b></div>
+    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
     <p>${esc(t.rodape.operador)}</p>
     <p>${esc(t.rodape.contato)}：<a href="${TEL_LINK}">${TEL}</a></p>
-    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a><a href="/">${esc(t.rodape.connect)}</a></p>
-    <p class="copy">© 2026 FJU JAPAN</p>
+    <p class="rodape-links">${LINGUAS.filter((l) => l !== lang).map((l) => `<a href="${T[l].base}" hreflang="${T[l].htmlLang}" lang="${T[l].htmlLang}">${NOMES[l]}</a>`).join("")}</p>
+    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a></p>
+    <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
 <script type="module" src="/help/assets/help.js?v=${VERSAO}"></script>
@@ -125,10 +161,28 @@ function rodape(lang) {
 `;
 }
 
+// Telefone para quem tem pressa (único número publicado no HELP).
+function urgente(lang) {
+  const f = F[lang];
+  return `<p class="aviso urgente">${esc(f.urgente)} <a href="${TEL_LINK}"><b>${TEL}</b></a><br><small>${esc(f.urgenteNota)}</small></p>`;
+}
+
+function loginBox(lang) {
+  const f = F[lang];
+  return `<div id="login-box" class="login-box" hidden>
+      <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">${esc(f.loginBotao)}</button>
+      <form id="form-login" class="form cartao" method="post" novalidate hidden>
+        <label class="campo"><span>${esc(f.loginEmail)}</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>${esc(f.loginSenha)}</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="btn btn-escuro btn-largo" type="submit">${esc(f.loginEntrar)}</button>
+      </form>
+    </div>`;
+}
+
 function organizacao() {
-  return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "FJU JAPAN", url: `${DOMINIO}/`,
-    logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661", email: "fjujapao@gmail.com",
-    address: { "@type": "PostalAddress", addressLocality: "Hamamatsu", addressRegion: "Shizuoka", addressCountry: "JP" } };
+  return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "HELP", url: `${DOMINIO}/help/`,
+    logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661" };
 }
 
 function landing(lang) {
@@ -136,7 +190,7 @@ function landing(lang) {
   const jsonld = [
     { "@context": "https://schema.org", "@graph": [
       organizacao(),
-      { "@type": "WebSite", "@id": `${DOMINIO}/help/#site`, name: "HELP – FJU JAPAN", url: url(lang), inLanguage: t.htmlLang, publisher: { "@id": `${DOMINIO}/help/#org` } },
+      { "@type": "WebSite", "@id": `${DOMINIO}/help/#site`, name: "HELP", url: url(lang), inLanguage: t.htmlLang, publisher: { "@id": `${DOMINIO}/help/#org` } },
       { "@type": "WebPage", name: L.title, url: url(lang), description: L.description, inLanguage: t.htmlLang,
         isPartOf: { "@id": `${DOMINIO}/help/#site` }, about: { "@id": `${DOMINIO}/help/#org` } },
       { "@type": "FAQPage", mainEntity: L.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
@@ -147,15 +201,21 @@ function landing(lang) {
 <section class="heroi">
   <div class="heroi-in">
     <div class="heroi-txt">
-      <p class="selo">HELP – FJU JAPAN</p>
+      <p class="idiomas">${LINGUAS.map((l) => l === lang ? `<b aria-current="true">${NOMES[l]}</b>` : `<a href="${T[l].base}" lang="${T[l].htmlLang}">${NOMES[l]}</a>`).join("")}</p>
+      <p class="selo">HELP</p>
       <h1>${L.h1}</h1>
       <p class="sub">${esc(L.subtitulo)}</p>
+      <div id="opcoes">
+        <p class="menu-titulo">${esc(t.menu.titulo)}</p>
+        <div class="menu">${t.menu.opcoes.map(([k, rotulo]) => `<a class="opcao" href="${t.base}consulta/?o=${k}">${esc(rotulo)}</a>`).join("")}</div>
+      </div>
       <div class="acoes">
         <a class="btn btn-principal" href="${t.base}consulta/">${esc(L.botao)}</a>
         <a class="btn btn-secundario" href="${t.base}acompanhar/">${esc(L.botao2)}</a>
       </div>
+      ${urgente(lang)}
     </div>
-    <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span><small>FJU JAPAN</small></div></div>
+    <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span></div></div>
   </div>
 </section>
 
@@ -197,6 +257,7 @@ function landing(lang) {
 ` + rodape(lang);
 }
 
+// Conversa em formato de chat: a pessoa escreve primeiro; e-mail e consentimento vêm depois.
 function consulta(lang) {
   const t = T[lang], C = t.consulta, f = F[lang];
   const opcoes = (pares) => pares.map(([v, r]) => `<option value="${esc(v)}">${esc(r)}</option>`).join("");
@@ -204,51 +265,68 @@ function consulta(lang) {
     jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: C.title, url: url(lang, "consulta"), inLanguage: t.htmlLang, description: C.description }] }) +
     `\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>\n` +
     topo(lang, "consulta") + `
-<section class="pagina">
+<section id="antes" class="pagina">
   <div class="pagina-in">
-    <h1>${esc(C.h1)}</h1>
-    <p class="intro">${esc(C.intro)}</p>
-    <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
-
-    <form id="form-help" class="form" novalidate data-sitekey="${SITE_KEY}">
-      <div id="membro-box" class="membro" hidden>
-        <p class="membro-titulo">${esc(f.membroTitulo)}</p>
-        <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
-        <label class="radio"><input type="radio" name="identificado" value="nao"> ${esc(f.membroNao)}</label>
-        <p class="ajuda">${esc(f.membroAjuda)}</p>
-      </div>
-
-      <label class="campo"><span>${esc(f.tema)}</span>
-        <select name="tema" required><option value="">${esc(f.escolha)}</option>${opcoes(t.temasForm)}</select>
-      </label>
-
-      <label class="campo"><span>${esc(f.mensagem)}</span>
-        <textarea name="texto" rows="8" maxlength="4000" required></textarea>
-        <small class="ajuda"><span id="contador">0</span> / 4000</small>
-      </label>
-
-      <div class="so-publico">
-        <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
-          <small class="ajuda">${esc(f.emailAjuda)}</small></label>
-      </div>
-
-      <fieldset class="opcionais">
-        <legend>${esc(f.opcionalTitulo)}</legend>
-        <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
-        <div class="so-publico">
-          <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
-          <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
-        </div>
-      </fieldset>
-
-      <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
-      <div id="help-turnstile" class="turnstile so-publico"></div>
-      <p id="form-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.enviar)}</button>
-    </form>
-
-    <div id="resultado" class="resultado" hidden tabindex="-1"></div>
+    <h1>${esc(t.menu.titulo)}</h1>
+    ${urgente(lang)}
+    <div id="chat-menu" class="menu">
+      ${t.menu.opcoes.map(([k, rotulo, resposta]) => `<button type="button" class="opcao" data-opcao="${k}" data-resposta="${esc(resposta)}">${esc(rotulo)}</button>`).join("")}
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>${esc(f.pular)}</button></p>
+    ${loginBox(lang)}
   </div>
+</section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>${esc(f.chatSub)}</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>${esc(f.chatApagar)}</button>
+  </div>
+  <p class="chat-urgente">${esc(f.urgente)} <a href="${TEL_LINK}"><b>${TEL}</b></a>　${esc(f.urgenteNota)}</p>
+  <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">${esc(f.chatOla)}</div>
+      <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
+    </div>
+
+    <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="${SITE_KEY}">
+      <div id="chat-dados" class="chat-dados" hidden>
+        <p class="chat-passo">${esc(f.chatQuase)}</p>
+        <div id="membro-box" class="membro" hidden>
+          <p class="membro-titulo">${esc(f.membroTitulo)}</p>
+          <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
+          <label class="radio"><input type="radio" name="identificado" value="nao"> ${esc(f.membroNao)}</label>
+          <p class="ajuda">${esc(f.membroAjuda)}</p>
+        </div>
+        <div class="so-publico">
+          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <small class="ajuda">${esc(f.emailAjuda)}</small></label>
+        </div>
+        <details class="chat-mais"><summary>${esc(f.opcionalTitulo)}</summary>
+          <label class="campo"><span>${esc(f.tema)}</span><select name="tema"><option value="conversar">${esc(f.naoInformar)}</option>${opcoes(t.temasForm)}</select></label>
+          <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+          <div class="so-publico">
+            <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
+            <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
+        <p class="ajuda">${esc(f.chatSalvo)}</p>
+        <div id="help-turnstile" class="turnstile so-publico"></div>
+        <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.enviar)}</button>
+      </div>
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <div class="chat-barra">
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="${esc(f.mensagem)}" placeholder="${esc(f.chatEscreva)}"></textarea>
+        <button id="chat-continuar" class="chat-enviar" type="button" aria-label="${esc(f.enviar)}" disabled>➤</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="conversa" class="chat-area" hidden></div>
 </section>
 ` + rodape(lang);
 }
@@ -260,15 +338,17 @@ function acompanhar(lang) {
   <div class="pagina-in">
     <h1>${esc(A.h1)}</h1>
     <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+    ${urgente(lang)}
+    ${loginBox(lang)}
     <div id="conversa" class="conversa" hidden></div>
     <div id="lista-membro" class="cartao" hidden><h2>${esc(f.meusCasos)}</h2><ul class="casos"></ul></div>
     <div id="lista-salvos" class="cartao" hidden><h2>${esc(f.salvos)}</h2><ul class="casos"></ul></div>
-    <form id="form-abrir" class="form cartao" novalidate>
+    <form id="form-abrir" class="form cartao" method="post" novalidate>
       <h2>${esc(f.ou)}</h2>
       <label class="campo"><span>${esc(f.protocolo)}</span><input name="protocolo" placeholder="HELP-XXXXXX" autocapitalize="characters" autocomplete="off" required></label>
       <label class="campo"><span>${esc(f.chave)}</span><input name="chave" autocomplete="off" spellcheck="false" required></label>
       <p id="abrir-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.abrir)}</button>
+      <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.abrir)}</button>
     </form>
   </div>
 </section>
@@ -295,8 +375,8 @@ function gravar(rel, conteudo) {
   console.log("ok", rel);
 }
 
-for (const lang of ["ja", "pt"]) {
-  const pasta = lang === "ja" ? "help" : "help/pt";
+for (const lang of LINGUAS) {
+  const pasta = lang === "ja" ? "help" : `help/${lang}`;
   gravar(`${pasta}/index.html`, landing(lang));
   gravar(`${pasta}/consulta/index.html`, consulta(lang));
   gravar(`${pasta}/acompanhar/index.html`, acompanhar(lang));
@@ -304,13 +384,13 @@ for (const lang of ["ja", "pt"]) {
 }
 
 // Sitemap: início do FJU Connect + páginas indexáveis do HELP (acompanhar fica de fora: é pessoal).
-const hoje = "2026-12-17";
+const hoje = "2026-12-25";
 const paginas = ["", "consulta", "privacidade"];
 const entradas = [`  <url><loc>${DOMINIO}/</loc><lastmod>${hoje}</lastmod></url>`];
 for (const p of paginas) {
-  const alt = ["ja", "pt"].map((l) => `    <xhtml:link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, p)}"/>`).join("\n") +
+  const alt = LINGUAS.map((l) => `    <xhtml:link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, p)}"/>`).join("\n") +
     `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url("ja", p)}"/>`;
-  for (const l of ["ja", "pt"]) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
+  for (const l of LINGUAS) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
 }
 gravar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

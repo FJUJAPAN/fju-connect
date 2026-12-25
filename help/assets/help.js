@@ -1,17 +1,17 @@
-// HELP – FJU JAPAN — formulário, acompanhamento e integração com a conta do FJU Connect.
+// HELP — formulário, acompanhamento e integração com a conta do FJU Connect.
 // Visitante sem login: tudo passa pela Edge Function help-publico (nunca acessa o banco direto).
 // Membro logado: usa as RPCs help_membro_* com a sessão do FJU Connect (mesmo navegador).
 const SUPA = "https://hmacroktklgwkofxsygv.supabase.co";
 const CHAVE_PUB = "sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ";
 const FUNCAO = SUPA + "/functions/v1/help-publico";
-const LANG = document.documentElement.lang === "pt-BR" ? "pt" : "ja";
-const BASE = LANG === "pt" ? "/help/pt/" : "/help/";
+const LANG = { "pt-BR": "pt", en: "en" }[document.documentElement.lang] || "ja";
+const BASE = LANG === "ja" ? "/help/" : `/help/${LANG}/`;
 const PAGINA = document.body.dataset.helpPagina;
 const SALVOS = "help-fju-casos";
 
 const T = {
   ja: {
-    obrigatorio: "相談の種類とメッセージを入力してください。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
+    obrigatorio: "相談の種類とメッセージを入力してください。", login: "メールアドレスまたはパスワードが正しくありません。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
     turnstile: "確認が終わるまで少し待ってから、もう一度送信してください。", enviando: "送信中…",
     limite: "短い時間に送信が多すぎます。しばらくしてからもう一度お試しください。",
     turnstile_invalido: "確認に失敗しました。ページを再読み込みして、もう一度お試しください。",
@@ -29,8 +29,27 @@ const T = {
     encerrado: "この相談は終了しています。メッセージを送ると、また相談を続けられます。", novas: "件の新しい返信",
     vazio: "まだ返信はありません。返信が届くとここに表示されます。", outro: "別の相談を開く",
   },
+  en: {
+    obrigatorio: "Choose a topic and write your message.", login: "Wrong e-mail or password.", email_obrigatorio: "Enter your e-mail. That is how you get the conversation link and reply notices.", consentimento: "You need to agree to the privacy policy.",
+    turnstile: "Wait for the check to finish and send again.", enviando: "Sending…",
+    limite: "Too many messages in a short time. Please try again later.",
+    turnstile_invalido: "The check failed. Reload the page and try again.",
+    turnstile_nao_configurado: "We cannot receive messages right now. Please try later.",
+    dados_invalidos: "Please check what you typed.", nao_encontrado: "Wrong reference number or key.",
+    falha: "Could not send. Please try again later.", rede: "No connection. Try again where the signal is better.",
+    recebido: "We received your message", recebidoTxt: "HELP will read it and reply. It may take some time.",
+    guarde: "You need these two codes to see the reply. Take a screenshot or write them down.",
+    protocolo: "Reference number", chave: "Key", link: "Link to the conversation", copiar: "Copy link", copiado: "Copied",
+    salvar: "Save on this device", salvo: "Saved on this device", verConversa: "Open conversation",
+    emailEnviado: "We sent the reference number and link to your e-mail. Check your spam folder if you can't find it.",
+    membroEnviado: "Your conversation is saved in your FJU Connect account.",
+    estados: { novo: "Received", em_atendimento: "In progress", aguardando_pessoa: "Replied", encerrado: "Closed" },
+    voce: "You", responder: "Send a message", enviar: "Send", carregando: "Loading…",
+    encerrado: "This conversation was closed. If you send a message, it continues.", novas: "new reply(ies)",
+    vazio: "No reply yet. When HELP answers, it will appear here.", outro: "Open another conversation",
+  },
   pt: {
-    obrigatorio: "Escolha o assunto e escreva sua mensagem.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
+    obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
     turnstile: "Espere a verificação terminar e envie de novo.", enviando: "Enviando…",
     limite: "Muitos envios em pouco tempo. Tente de novo daqui a pouco.",
     turnstile_invalido: "A verificação falhou. Recarregue a página e tente de novo.",
@@ -60,9 +79,19 @@ const el = (tag, attrs = {}, ...filhos) => {
   for (const f of filhos) if (f != null) n.append(f);
   return n;
 };
-const dataHora = (iso) => new Date(iso).toLocaleString(LANG === "pt" ? "pt-BR" : "ja-JP", { dateStyle: "short", timeStyle: "short" });
+const dataHora = (iso) => new Date(iso).toLocaleString({ pt: "pt-BR", en: "en-GB", ja: "ja-JP" }[LANG], { dateStyle: "short", timeStyle: "short" });
 
-function lerSalvos() { try { return JSON.parse(localStorage.getItem(SALVOS) || "[]").filter((c) => c && c.p && c.k); } catch { return []; } }
+// A conversa fica neste aparelho por 7 dias, contados do último acesso.
+const PRAZO = 7 * 24 * 3600 * 1000;
+function lerSalvos() {
+  try {
+    const todos = JSON.parse(localStorage.getItem(SALVOS) || "[]");
+    const validos = todos.filter((c) => c && c.p && c.k && Date.now() - c.d < PRAZO);
+    if (validos.length !== todos.length) localStorage.setItem(SALVOS, JSON.stringify(validos));
+    return validos;
+  } catch { return []; }
+}
+function esquecer(p) { try { localStorage.setItem(SALVOS, JSON.stringify(lerSalvos().filter((c) => c.p !== p))); } catch { /* sem armazenamento */ } }
 function salvar(p, k) {
   try { const l = lerSalvos().filter((c) => c.p !== p); l.unshift({ p, k, d: Date.now() }); localStorage.setItem(SALVOS, JSON.stringify(l.slice(0, 10))); return true; }
   catch { return false; }
@@ -112,40 +141,134 @@ if (PAGINA === "inicio") {
 // ───────────── Formulário ─────────────
 if (PAGINA === "consulta") iniciarConsulta();
 async function iniciarConsulta() {
-  const form = $("#form-help"), erro = $("#form-erro"), resultado = $("#resultado");
-  const texto = form.elements.texto, contador = $("#contador");
-  texto.addEventListener("input", () => { contador.textContent = texto.value.length; });
+  const form = $("#form-help"), erro = $("#form-erro"), inicio = $("#chat-inicio"), apagar = $("#chat-apagar");
+  const texto = form.elements.texto, continuar = $("#chat-continuar"), dados = $("#chat-dados"), previa = $("#chat-previa");
+  const enviarBotao = form.querySelector('button[type="submit"]');
+  let membro = false, tokenTs = "", widget, pedido = false, escolha = "";
+  const resposta = $("#chat-resposta"), menu = $("#chat-menu");
+  // A opção escolhida vai na primeira linha da mensagem, para quem atende ver.
+  const mensagem = () => [escolha ? `【${escolha}】` : "", texto.value.trim()].filter(Boolean).join("\n");
+  // Registrado antes de qualquer espera: o texto nunca segue pelo envio nativo do navegador.
+  form.addEventListener("submit", enviarMensagem);
+  texto.addEventListener("input", () => {
+    crescer(texto);
+    if (!dados.hidden) mostrarPrevia();
+  });
 
-  const s = await sessao();
-  const membro = !!s;
-  if (membro) {
+  const virarMembro = async () => {
+    membro = true;
     $("#membro-box").hidden = false;
+    $("#login-box").hidden = true;
     form.querySelectorAll(".so-publico").forEach((n) => { n.hidden = true; });
+    await retomarMembro();
+  };
+
+  const abrirChat = () => { $("#antes").hidden = true; $(".chat").hidden = false; window.scrollTo(0, 0); };
+  // Conversa guardada neste aparelho: volta direto para ela.
+  const salvo = lerSalvos()[0];
+  if (salvo) await retomar(salvo);
+  if (await sessao()) await virarMembro();
+  else prepararLogin(virarMembro);
+  continuar.disabled = false;
+  enviarBotao.disabled = false;
+
+  const pular = $("#chat-pular");
+  pular.disabled = false;
+  pular.addEventListener("click", () => { abrirChat(); texto.focus(); });
+
+  function mostrarConversa(conv, enviar, recarregar) {
+    abrirChat();
+    inicio.hidden = true;
+    $("#conversa").hidden = false;
+    desenharConversa(conv, enviar, recarregar);
   }
 
-  // Turnstile só para quem não está logado.
-  let tokenTs = "", widget;
-  if (!membro) {
-    const render = () => {
-      if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
-      widget = window.turnstile.render("#help-turnstile", {
-        sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : "ja", theme: "light",
-        callback: (t) => { tokenTs = t; }, "expired-callback": () => { tokenTs = ""; }, "error-callback": () => { tokenTs = ""; },
-      });
-    };
-    render();
+  async function retomar({ p, k }) {
+    const acesso = { protocolo: p, chave: k };
+    try {
+      const conv = await publico({ acao: "conversa", ...acesso });
+      salvar(p, k);
+      mostrarConversa(conv, (txt) => publico({ acao: "responder", ...acesso, texto: txt }), () => publico({ acao: "conversa", ...acesso }));
+      apagar.hidden = false;
+      apagar.onclick = () => { esquecer(p); location.reload(); };
+    } catch (e) {
+      if (e.message === "nao_encontrado") esquecer(p);
+      else mostrarErro(erro, e.message);
+    }
   }
 
-  form.addEventListener("submit", async (ev) => {
+  async function retomarMembro(id) {
+    if (!inicio.hidden) {
+      const c = await db();
+      if (!id) {
+        const { data } = await c.rpc("help_meus_atendimentos");
+        id = data?.find((a) => a.status !== "encerrado" && Date.now() - new Date(a.ultima_msg_em) < PRAZO)?.id;
+      }
+      if (!id) return;
+      const ler = async (nome, args) => { const r = await c.rpc(nome, args); if (r.error) throw new Error("falha"); return r.data; };
+      try {
+        mostrarConversa(await ler("help_membro_conversa", { p_atendimento: id }),
+          (txt) => ler("help_membro_responder", { p_atendimento: id, p_texto: txt }),
+          () => ler("help_membro_conversa", { p_atendimento: id }));
+      } catch (e) { mostrarErro(erro, e.message); }
+    }
+  }
+
+  function mostrarPrevia() {
+    previa.textContent = mensagem();
+    previa.hidden = !previa.textContent;
+  }
+  menu.querySelectorAll("[data-opcao]").forEach((b) => b.addEventListener("click", () => escolher(b)));
+  function escolher(botao) {
+    abrirChat();
+    escolha = botao.textContent;
+    menu.querySelectorAll("[data-opcao]").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
+    resposta.textContent = botao.dataset.resposta;
+    resposta.hidden = false;
+    pedirDados();
+    resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // Veio do menu da página inicial (?o=...).
+  const pedida = new URLSearchParams(location.search).get("o");
+  const botaoPedido = [...menu.querySelectorAll("[data-opcao]")].find((b) => b.dataset.opcao === pedida);
+  if (botaoPedido && !inicio.hidden) escolher(botaoPedido);
+
+  // Passo 2: a mensagem aparece como balão e pedimos o que falta.
+  continuar.addEventListener("click", () => {
+    if (!mensagem()) return texto.focus();
+    pedirDados();
+    dados.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  function pedirDados() {
+    erro.hidden = true;
+    mostrarPrevia();
+    dados.hidden = false;
+    continuar.hidden = true;
+    if (!membro && !pedido) {
+      pedido = true;
+      const render = () => {
+        if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
+        widget = window.turnstile.render("#help-turnstile", {
+          sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : LANG, theme: "light",
+          callback: (t) => { tokenTs = t; }, "expired-callback": () => { tokenTs = ""; }, "error-callback": () => { tokenTs = ""; },
+        });
+      };
+      render();
+    }
+  }
+
+  async function enviarMensagem(ev) {
     ev.preventDefault();
+    if (enviarBotao.disabled) return;
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
-    if (!d.tema || !String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
+    d.texto = mensagem();
+    if (!d.texto) return mostrarErro(erro, "obrigatorio");
     if (!membro && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || "").trim())) return mostrarErro(erro, "email_obrigatorio");
     if (!form.elements.consentimento.checked) return mostrarErro(erro, "consentimento");
     if (!membro && !tokenTs) return mostrarErro(erro, "turnstile");
-    const botao = form.querySelector('button[type="submit"]'), rotulo = botao.textContent;
-    botao.disabled = true; botao.textContent = T.enviando;
+    const rotulo = enviarBotao.textContent;
+    enviarBotao.disabled = true; enviarBotao.textContent = T.enviando;
     try {
       if (membro) {
         const c = await db();
@@ -154,43 +277,88 @@ async function iniciarConsulta() {
           p_apelido: d.apelido?.trim() || null, p_idioma: LANG,
         });
         if (error) throw new Error(String(error.message).includes("HELP_LIMITE") ? "limite" : "falha");
-        form.hidden = true;
-        resultado.replaceChildren(
-          el("h2", { text: T.recebido }), el("p", { text: T.recebidoTxt }), el("p", { text: T.membroEnviado }),
-          el("p", { text: T.protocolo }), el("span", { class: "codigo", text: data.protocolo }),
-          el("a", { class: "btn btn-escuro btn-largo", href: `${BASE}acompanhar/?caso=${encodeURIComponent(data.id)}`, text: T.verConversa }));
+        await retomarMembro(data.id);
       } else {
         const r = await publico({
           acao: "abrir", turnstile: tokenTs, tema: d.tema, texto: d.texto.trim(), idioma: LANG,
           apelido: d.apelido || null, faixa_etaria: d.faixa_etaria || null, provincia: d.provincia || null, email: d.email?.trim() || null,
         });
-        form.hidden = true;
-        mostrarRecebido(resultado, r.protocolo, r.chave, !!d.email?.trim());
+        salvar(r.protocolo, r.chave);
+        await retomar({ p: r.protocolo, k: r.chave });
+        // Se a leitura falhar logo após o envio, a pessoa ainda recebe o link.
+        if (!inicio.hidden) location.href = `${BASE}acompanhar/#p=${r.protocolo}&k=${r.chave}`;
       }
-      resultado.hidden = false; resultado.focus(); resultado.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       mostrarErro(erro, e.message);
       if (widget !== undefined && window.turnstile) { window.turnstile.reset(widget); tokenTs = ""; }
-    } finally { botao.disabled = false; botao.textContent = rotulo; }
-  });
+    } finally { enviarBotao.disabled = false; enviarBotao.textContent = rotulo; }
+  }
 }
 
-function mostrarRecebido(alvo, protocolo, chave, comEmail) {
-  const link = `${location.origin}${BASE}acompanhar/#p=${protocolo}&k=${chave}`;
-  const btnCopiar = el("button", { class: "btn btn-secundario btn-pequeno", type: "button", text: T.copiar });
-  btnCopiar.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(link); btnCopiar.textContent = T.copiado; } catch { /* sem permissão */ }
+// ───────────── Na hora de sair, um convite (uma vez por visita) ─────────────
+// O navegador não deixa trocar o texto ao fechar a aba; por isso o convite aparece no botão
+// "voltar", no logotipo e quando o mouse sai pelo alto. Nunca impede a pessoa de sair.
+if (PAGINA === "inicio" || PAGINA === "consulta") prepararSaida();
+function prepararSaida() {
+  const janela = $("#saida"), marca = $(".marca");
+  if (!janela?.showModal) return;
+  const MOSTRADO = "help-saida";
+  const jaFalou = () => lerSalvos().length > 0 || $("#conversa")?.hidden === false;
+  const pode = () => { try { return !sessionStorage.getItem(MOSTRADO) && !jaFalou(); } catch { return false; } };
+  let destino = null, armado = false;
+  const mostrar = (aoSair) => {
+    sessionStorage.setItem(MOSTRADO, "1");
+    destino = aoSair;
+    janela.showModal();
+  };
+  $("#saida-sair").addEventListener("click", () => { janela.close(); destino?.(); });
+  // Só depois de um toque: o navegador ignora entradas de histórico criadas sem a pessoa agir.
+  document.addEventListener("click", (ev) => {
+    if (armado || !pode() || ev.target.closest("a")) return;
+    armado = true;
+    history.pushState({ helpSaida: true }, "");
   });
-  const btnSalvar = el("button", { class: "btn btn-secundario btn-pequeno", type: "button", text: T.salvar });
-  btnSalvar.addEventListener("click", () => { if (salvar(protocolo, chave)) { btnSalvar.textContent = T.salvo; btnSalvar.disabled = true; } });
-  alvo.replaceChildren(...[
-    el("h2", { text: T.recebido }), el("p", { text: T.recebidoTxt }),
-    el("p", { class: "aviso", text: T.guarde }),
-    el("p", { text: T.protocolo }), el("span", { class: "codigo", text: protocolo }),
-    el("p", { text: T.chave }), el("span", { class: "codigo pequeno", text: chave }),
-    comEmail ? el("p", { class: "ajuda", text: T.emailEnviado }) : null,
-    el("div", { class: "linha-botoes" }, btnCopiar, btnSalvar),
-    el("a", { class: "btn btn-escuro btn-largo", href: link, text: T.verConversa })].filter(Boolean));
+  window.addEventListener("popstate", () => {
+    if (!armado || location.hash) return;
+    armado = false;
+    if (pode()) mostrar(() => history.back());
+    else history.back();
+  });
+  marca?.addEventListener("click", (ev) => {
+    if (PAGINA !== "consulta" || !pode()) return;
+    ev.preventDefault();
+    mostrar(() => { location.href = marca.href; });
+  });
+  document.documentElement.addEventListener("mouseleave", (ev) => { if (ev.clientY <= 0 && pode()) mostrar(null); });
+}
+
+const crescer = (area) => { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 4, 140) + "px"; };
+
+// ───────────── Entrar com a conta do FJU Connect ─────────────
+function prepararLogin(aoEntrar) {
+  const box = $("#login-box"), abrir = $("#login-botao"), form = $("#form-login"), erro = $("#login-erro");
+  box.hidden = false;
+  abrir.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    abrir.setAttribute("aria-expanded", String(!form.hidden));
+    if (!form.hidden) form.elements.email.focus();
+  });
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    erro.hidden = true;
+    const botao = form.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    try {
+      const c = await db();
+      if (!c) return mostrarErro(erro, "rede");
+      const { error } = await c.auth.signInWithPassword({ email: form.elements.email.value.trim(), password: form.elements.senha.value });
+      if (error) return mostrarErro(erro, "login");
+      form.elements.senha.value = "";
+      box.hidden = true;
+      await aoEntrar();
+    } catch { mostrarErro(erro, "rede"); }
+    finally { botao.disabled = false; }
+  });
 }
 
 // ───────────── Acompanhamento ─────────────
@@ -204,10 +372,11 @@ async function iniciarAcompanhar() {
     location.hash = `p=${p}&k=${k}`;
   });
   window.addEventListener("hashchange", () => abrirPeloHash(erro));
+  form.querySelector('button[type="submit"]').disabled = false;
 
   const caso = new URLSearchParams(location.search).get("caso");
-  const s = await sessao();
-  if (s) await listarMembro(caso);
+  if (await sessao()) await listarMembro(caso);
+  else prepararLogin(() => listarMembro(caso));
   listarSalvos();
   if (location.hash.includes("p=")) abrirPeloHash(erro);
 }
@@ -221,7 +390,9 @@ async function abrirPeloHash(erro) {
   alvo.hidden = false; alvo.replaceChildren(el("p", { text: T.carregando }));
   try {
     const conv = await publico({ acao: "conversa", protocolo: p, chave: k });
-    desenharConversa(conv, async (txt) => publico({ acao: "responder", protocolo: p, chave: k, texto: txt }));
+    salvar(p, k);
+    desenharConversa(conv, (txt) => publico({ acao: "responder", protocolo: p, chave: k, texto: txt }),
+      () => publico({ acao: "conversa", protocolo: p, chave: k }));
     $("#form-abrir").hidden = true;
   } catch (e) {
     alvo.hidden = true;
@@ -251,6 +422,10 @@ async function abrirMembro(id) {
     const r = await c.rpc("help_membro_responder", { p_atendimento: id, p_texto: txt });
     if (r.error) throw new Error("falha");
     return r.data;
+  }, async () => {
+    const r = await c.rpc("help_membro_conversa", { p_atendimento: id });
+    if (r.error) throw new Error("falha");
+    return r.data;
   });
   alvo.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -264,36 +439,52 @@ function listarSalvos() {
   box.hidden = false;
 }
 
-function desenharConversa(conv, enviar) {
+let relogio;
+function desenharConversa(conv, enviar, recarregar) {
   const alvo = $("#conversa");
-  const msgs = el("div", { class: "msgs", "aria-live": "polite" });
+  const msgs = el("div", { class: "msgs chat-corpo", "aria-live": "polite" });
+  let assinatura = "";
   const preencher = (c) => {
+    const nova = JSON.stringify([c.status, (c.mensagens || []).length]);
+    if (nova === assinatura) return;
+    assinatura = nova;
     msgs.replaceChildren(...(c.mensagens || []).map((m) => {
       const ehEquipe = m.autor_tipo === "equipe";
       return el("div", { class: "msg " + (ehEquipe ? "equipe" : "voce") },
-        ehEquipe ? el("span", { class: "autor", text: "HELP – FJU JAPAN" }) : null,
+        ehEquipe ? el("span", { class: "autor", text: "HELP" }) : null,
         m.texto, el("small", { text: dataHora(m.criado_em) }));
     }));
     if (!(c.mensagens || []).some((m) => m.autor_tipo === "equipe")) msgs.append(el("p", { class: "ajuda", text: T.vazio }));
-    estado.textContent = T.estados[c.status] || c.status;
     avisoFim.hidden = c.status !== "encerrado";
+    msgs.scrollTop = msgs.scrollHeight;
   };
-  const estado = el("span", { class: "estado" });
   const avisoFim = el("p", { class: "aviso", text: T.encerrado, hidden: true });
-  const area = el("textarea", { rows: 4, maxlength: 4000, "aria-label": T.responder });
+  const area = el("textarea", { rows: 1, maxlength: 4000, "aria-label": T.responder, placeholder: T.responder });
+  area.addEventListener("input", () => crescer(area));
   const erro = el("p", { class: "erro", role: "alert", hidden: true });
-  const botao = el("button", { class: "btn btn-escuro btn-largo", type: "submit", text: T.enviar });
-  const form = el("form", { class: "form" }, el("label", { class: "campo" }, el("span", { text: T.responder }), area), erro, botao);
+  const botao = el("button", { class: "chat-enviar", type: "submit", "aria-label": T.enviar, text: "➤" });
+  const form = el("form", { class: "chat-form", method: "post" }, erro, el("div", { class: "chat-barra" }, area, botao));
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const txt = area.value.trim();
-    if (!txt) return;
+    if (!txt || botao.disabled) return;
     botao.disabled = true; erro.hidden = true;
-    try { const c = await enviar(txt); area.value = ""; preencher(c); }
+    try { const c = await enviar(txt); area.value = ""; crescer(area); preencher(c); }
     catch (e) { mostrarErro(erro, e.message); }
     finally { botao.disabled = false; }
   });
-  const outro = el("a", { href: BASE + "acompanhar/", class: "ajuda", text: T.outro });
-  alvo.replaceChildren(el("div", { class: "conversa-topo" }, el("b", { text: conv.protocolo }), estado), avisoFim, msgs, form, outro);
+  alvo.replaceChildren(msgs, avisoFim, form);
   preencher(conv);
+
+  // Busca respostas novas com a tela aberta (45s respeita o limite de leituras por hora).
+  clearInterval(relogio);
+  document.removeEventListener("visibilitychange", desenharConversa.aoVoltar);
+  if (!recarregar) return;
+  const atualizar = async () => {
+    if (document.hidden || !alvo.contains(msgs)) return;
+    try { preencher(await recarregar()); } catch { /* tenta de novo no próximo ciclo */ }
+  };
+  desenharConversa.aoVoltar = atualizar;
+  document.addEventListener("visibilitychange", atualizar);
+  relogio = setInterval(atualizar, 45000);
 }

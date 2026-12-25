@@ -5,19 +5,20 @@
   <script src="/novo-endereco.js?v=20261205-github"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFC400">
-  <title>相談する｜HELP – FJU JAPAN（無料・匿名）</title>
-  <meta name="description" content="HELP – FJU JAPANの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。">
+  <title>相談する｜HELP（無料・匿名）</title>
+  <meta name="description" content="HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。">
   
   <link rel="canonical" href="https://www.fju.jp/help/consulta/">
   <link rel="alternate" hreflang="ja" href="https://www.fju.jp/help/consulta/">
   <link rel="alternate" hreflang="pt-BR" href="https://www.fju.jp/help/pt/consulta/">
+  <link rel="alternate" hreflang="en" href="https://www.fju.jp/help/en/consulta/">
   <link rel="alternate" hreflang="x-default" href="https://www.fju.jp/help/consulta/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="HELP – FJU JAPAN">
-  <meta property="og:title" content="相談する｜HELP – FJU JAPAN（無料・匿名）">
-  <meta property="og:description" content="HELP – FJU JAPANの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。">
+  <meta property="og:site_name" content="HELP">
+  <meta property="og:title" content="相談する｜HELP（無料・匿名）">
+  <meta property="og:description" content="HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。">
   <meta property="og:url" content="https://www.fju.jp/help/consulta/">
-  <meta property="og:image" content="https://www.fju.jp/help/assets/og-help-ja.jpg">
+  <meta property="og:image" content="https://www.fju.jp/help/assets/og-help-ja.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP">
@@ -27,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261217-2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP – FJU JAPAN（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELP – FJU JAPANの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <body data-help-pagina="consulta">
@@ -37,7 +38,7 @@
   <div class="topo-in">
     <a class="marca" href="/help/" aria-label="HELPトップ">
       <img src="/help/assets/carta.svg" alt="" width="30" height="40">
-      <span class="marca-txt"><b>HELP</b><small>FJU JAPAN</small></span>
+      <span class="marca-txt"><b>HELP</b></span>
     </a>
     <nav class="topo-nav" aria-label="HELP">
       <a href="/help/acompanhar/" class="link">返信を確認</a>
@@ -46,62 +47,95 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="pagina">
+<section id="antes" class="pagina">
   <div class="pagina-in">
-    <h1>相談する</h1>
-    <p class="intro">思っていることを、そのまま書いてください。名前は書かなくても大丈夫です。</p>
-    <noscript><p class="aviso">このページを使うにはJavaScriptを有効にしてください。</p></noscript>
-
-    <form id="form-help" class="form" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
-      <div id="membro-box" class="membro" hidden>
-        <p class="membro-titulo">FJU Connectにログイン中です</p>
-        <label class="radio"><input type="radio" name="identificado" value="sim" checked> 名前を出して相談する</label>
-        <label class="radio"><input type="radio" name="identificado" value="nao"> 名前を出さずに相談する</label>
-        <p class="ajuda">名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。</p>
-      </div>
-
-      <label class="campo"><span>相談の種類</span>
-        <select name="tema" required><option value="">選んでください</option><option value="relacionamentos">人間関係（友だち・恋人）</option><option value="familia">家族</option><option value="escola_trabalho">学校・仕事</option><option value="vida_no_japao">日本での生活</option><option value="futuro">将来・進路</option><option value="fe">信仰・生き方</option><option value="conversar">話を聞いてほしい</option><option value="outro">その他</option></select>
-      </label>
-
-      <label class="campo"><span>メッセージ</span>
-        <textarea name="texto" rows="8" maxlength="4000" required></textarea>
-        <small class="ajuda"><span id="contador">0</span> / 4000</small>
-      </label>
-
-      <div class="so-publico">
-        <label class="campo"><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
-          <small class="ajuda">相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。</small></label>
-      </div>
-
-      <fieldset class="opcionais">
-        <legend>任意の項目（書かなくても大丈夫です）</legend>
-        <label class="campo"><span>ニックネーム</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
-        <div class="so-publico">
-          <label class="campo"><span>年代</span><select name="faixa_etaria"><option value="">答えない</option><option value="ate_17">17歳以下</option><option value="18_24">18〜24歳</option><option value="25_30">25〜30歳</option><option value="31_mais">31歳以上</option></select></label>
-          <label class="campo"><span>お住まいの都道府県</span><select name="provincia"><option value="">答えない</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></label>
-        </div>
-      </fieldset>
-
-      <label class="check"><input type="checkbox" name="consentimento" required> <span><a href="/help/privacidade/">プライバシーポリシー</a>に同意します</span></label>
-      <div id="help-turnstile" class="turnstile so-publico"></div>
-      <p id="form-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">送信する</button>
-    </form>
-
-    <div id="resultado" class="resultado" hidden tabindex="-1"></div>
+    <h1>今の気持ちに近いものは？</h1>
+    <p class="aviso urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>すぐに出られないこともあります。</small></p>
+    <div id="chat-menu" class="menu">
+      <button type="button" class="opcao" data-opcao="conversar" data-resposta="はい、気軽に話してください。">ただ話したい</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="話してくれてありがとうございます。今つらくて危ないと感じたら、090-9947-1661 に電話してください。すぐに出られないこともあります。">死にたい気持ちについて聞きたい</button><button type="button" class="opcao" data-opcao="entender" data-resposta="あなたの言葉で大丈夫です。ゆっくり聞かせてください。">わかってくれる人と話したい</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="まとまっていなくて大丈夫です。そのまま書いてください。">気持ちを吐き出したい</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="わかりました。今のようすを少しだけ教えてもらえると、あなたに合う言葉を届けられます。">ひとこと言葉がほしい</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="わかりました。何があったか、書ける範囲で教えてください。">元気が出る言葉がほしい</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="理由がわからなくても大丈夫です。その感じを聞かせてください。">心にぽっかり穴があいたようだ</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="ここに来てくれてよかったです。何が起きているか、少しずつで大丈夫です。">助けてほしい</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="わからないままで大丈夫です。一緒に考えましょう。">何がほしいかわからない、でも助けが必要</button>
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>選ばずに書く</button></p>
+    <div id="login-box" class="login-box" hidden>
+      <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">FJU Connectの会員はログイン</button>
+      <form id="form-login" class="form cartao" method="post" novalidate hidden>
+        <label class="campo"><span>メールアドレス</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>パスワード</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="btn btn-escuro btn-largo" type="submit">ログインする</button>
+      </form>
+    </div>
   </div>
 </section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>返信まで時間がかかることがあります</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>この端末から消す</button>
+  </div>
+  <p class="chat-urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a>　すぐに出られないこともあります。</p>
+  <noscript><p class="aviso">このページを使うにはJavaScriptを有効にしてください。</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。</div>
+      <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
+    </div>
+
+    <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
+      <div id="chat-dados" class="chat-dados" hidden>
+        <p class="chat-passo">あと少しです。返信を届けるために教えてください。</p>
+        <div id="membro-box" class="membro" hidden>
+          <p class="membro-titulo">FJU Connectにログイン中です</p>
+          <label class="radio"><input type="radio" name="identificado" value="sim" checked> 名前を出して相談する</label>
+          <label class="radio"><input type="radio" name="identificado" value="nao"> 名前を出さずに相談する</label>
+          <p class="ajuda">名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。</p>
+        </div>
+        <div class="so-publico">
+          <label class="campo"><span>メールアドレス（必須）</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <small class="ajuda">相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。</small></label>
+        </div>
+        <details class="chat-mais"><summary>任意の項目（書かなくても大丈夫です）</summary>
+          <label class="campo"><span>相談の種類</span><select name="tema"><option value="conversar">答えない</option><option value="relacionamentos">人間関係（友だち・恋人）</option><option value="familia">家族</option><option value="escola_trabalho">学校・仕事</option><option value="vida_no_japao">日本での生活</option><option value="futuro">将来・進路</option><option value="fe">信仰・生き方</option><option value="conversar">話を聞いてほしい</option><option value="outro">その他</option></select></label>
+          <label class="campo"><span>ニックネーム</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+          <div class="so-publico">
+            <label class="campo"><span>年代</span><select name="faixa_etaria"><option value="">答えない</option><option value="ate_17">17歳以下</option><option value="18_24">18〜24歳</option><option value="25_30">25〜30歳</option><option value="31_mais">31歳以上</option></select></label>
+            <label class="campo"><span>お住まいの都道府県</span><select name="provincia"><option value="">答えない</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consentimento" required> <span><a href="/help/privacidade/">プライバシーポリシー</a>に同意します（健康や信仰など、書いた内容を相談のために取り扱うことを含みます）</span></label>
+        <p class="ajuda">この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。</p>
+        <div id="help-turnstile" class="turnstile so-publico"></div>
+        <button class="btn btn-escuro btn-largo" type="submit" disabled>送信する</button>
+      </div>
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <div class="chat-barra">
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="メッセージ" placeholder="メッセージを入力"></textarea>
+        <button id="chat-continuar" class="chat-enviar" type="button" aria-label="送信する" disabled>➤</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="conversa" class="chat-area" hidden></div>
+</section>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">本当に話さなくて大丈夫ですか？</h2>
+  <p>一言だけでも大丈夫です。いつでも戻ってきてください。</p>
+  <a class="btn btn-escuro btn-largo" href="/help/consulta/?o=conversar">話してみる</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">今はやめておく</button>
+  <p class="ajuda">急ぎのときは、お電話ください： <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
-    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP – FJU JAPAN</b></div>
-    <p>運営：FJU JAPAN（全国23拠点の若者プロジェクト）</p>
+    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
+    <p>運営：HELP相談窓口</p>
     <p>連絡先：<a href="tel:+819099471661">090-9947-1661</a></p>
-    <p class="rodape-links"><a href="/help/privacidade/">プライバシーポリシー</a><a href="/">FJU Connect</a></p>
-    <p class="copy">© 2026 FJU JAPAN</p>
+    <p class="rodape-links"><a href="/help/pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/help/en/" hreflang="en" lang="en">English</a></p>
+    <p class="rodape-links"><a href="/help/privacidade/">プライバシーポリシー</a></p>
+    <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261217-2"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

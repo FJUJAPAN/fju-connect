@@ -3,22 +3,22 @@
   "htmlLang": "pt-BR",
   "ogLocale": "pt_BR",
   "base": "/help/pt/",
-  "marca": "HELP – FJU JAPAN",
+  "marca": "HELP",
   "nav": {
     "consulta": "Quero conversar",
     "acompanhar": "Ver resposta",
     "inicio": "Início do HELP"
   },
   "landing": {
-    "title": "Atendimento gratuito em português no Japão | HELP – FJU JAPAN",
-    "description": "Passando por algo difícil e sem ter com quem conversar? O HELP – FJU JAPAN é um atendimento gratuito para jovens que vivem no Japão. Envie sua mensagem sem precisar se identificar.",
+    "title": "Atendimento gratuito em português no Japão | HELP",
+    "description": "Passando por algo difícil e sem ter com quem conversar? O HELP é um atendimento gratuito para jovens que vivem no Japão. Envie sua mensagem sem precisar se identificar.",
     "h1": "Você não precisa passar por isso sozinho.<br>O HELP ouve você.",
     "h1Texto": "Você não precisa passar por isso sozinho. O HELP ouve você.",
     "subtitulo": "Atendimento gratuito e anônimo para jovens que vivem no Japão.",
     "botao": "Quero conversar (grátis)",
     "botao2": "Ver minha resposta",
     "sobreTitulo": "O que é o HELP",
-    "sobre": "O HELP – FJU JAPAN é um espaço para conversar sobre o que pesa no seu dia a dia: escola, trabalho, família, amizades e a vida no Japão. Jovens japoneses e estrangeiros podem usar. Não precisa de cadastro nem login.",
+    "sobre": "O HELP é um espaço para conversar sobre o que pesa no seu dia a dia: escola, trabalho, família, amizades e a vida no Japão. Jovens japoneses e estrangeiros podem usar. Não precisa de cadastro nem login.",
     "temasTitulo": "Sobre o que você pode falar",
     "temas": [
       "Amizades, namoro e relacionamentos",
@@ -82,27 +82,27 @@
     "chamada": "O que você está sentindo importa.<br>Comece com uma frase só."
   },
   "rodape": {
-    "operador": "Organização: FJU JAPAN (projeto jovem com 23 polos no Japão)",
+    "operador": "Atendimento HELP",
     "contato": "Contato",
     "privacidade": "Política de privacidade",
     "connect": "FJU Connect"
   },
   "consulta": {
-    "title": "Quero conversar | HELP – FJU JAPAN (gratuito e anônimo)",
-    "description": "Formulário do HELP – FJU JAPAN. Envie sua mensagem sem cadastro e sem se identificar. É gratuito.",
+    "title": "Quero conversar | HELP (gratuito e anônimo)",
+    "description": "Formulário do HELP. Envie sua mensagem sem cadastro e sem se identificar. É gratuito.",
     "h1": "Quero conversar",
     "intro": "Escreva do seu jeito o que você está passando. Não precisa colocar seu nome."
   },
   "acompanhar": {
-    "title": "Ver resposta | HELP – FJU JAPAN",
-    "description": "Confira a resposta do HELP – FJU JAPAN com o seu protocolo e a sua chave.",
+    "title": "Ver resposta | HELP",
+    "description": "Confira a resposta do HELP com o seu protocolo e a sua chave.",
     "h1": "Ver resposta"
   },
   "privacidade": {
-    "title": "Política de privacidade | HELP – FJU JAPAN",
-    "description": "Quais informações o HELP – FJU JAPAN recebe e como elas são tratadas.",
+    "title": "Política de privacidade | HELP",
+    "description": "Quais informações o HELP recebe e como elas são tratadas.",
     "h1": "Política de privacidade",
-    "atualizado": "Em vigor desde 17/12/2026",
+    "atualizado": "Em vigor desde 17/12/2026, atualizada em 25/12/2026",
     "secoes": [
       [
         "O que recebemos",
@@ -136,7 +136,8 @@
       [
         "Por quanto tempo guardamos",
         [
-          "Seis meses depois que o atendimento é encerrado, todo o registro, incluindo as mensagens, é apagado automaticamente."
+          "Seis meses depois que o atendimento é encerrado, todo o registro, incluindo as mensagens, é apagado automaticamente.",
+          "Neste aparelho guardamos, por 7 dias desde o último acesso, o necessário para reabrir a conversa. Você pode apagar a qualquer momento."
         ]
       ],
       [
@@ -145,6 +146,43 @@
           "Usamos o Turnstile, da Cloudflare, para bloquear spam. A Cloudflare processa dados técnicos para confirmar o envio.",
           "Não guardamos o seu endereço IP. Para evitar envios em massa, guardamos só uma versão irreversível (hash) por no máximo 2 dias.",
           "Os dados viajam criptografados e ficam em um banco de dados com acesso restrito."
+        ]
+      ],
+      [
+        "Quem é o responsável",
+        [
+          "O atendimento é mantido pela pessoa responsável pelo HELP.",
+          "O nome e o endereço do responsável são informados sem demora a quem pedir."
+        ]
+      ],
+      [
+        "Saúde, fé e outros dados sensíveis",
+        [
+          "O que você escrever sobre saúde física ou emocional, fé e assuntos parecidos é usado, com o seu consentimento, só para atender você."
+        ]
+      ],
+      [
+        "Menores de idade",
+        [
+          "Quem tem até a idade do chugakko (cerca de 15 anos) deve enviar com o consentimento do responsável. Se você não puder falar com ele, escreva isso na mensagem."
+        ]
+      ],
+      [
+        "Quando há risco de vida",
+        [
+          "Se entendermos que há risco para a sua vida ou a de outra pessoa, podemos, dentro da lei, passar as informações necessárias às autoridades (polícia, bombeiros), mesmo sem o seu consentimento."
+        ]
+      ],
+      [
+        "Empresas de fora do Japão",
+        [
+          "Usamos Google (Gmail) para os e-mails, Cloudflare contra envios abusivos, Vercel para publicar o site e Supabase para guardar os dados (em Tóquio). São empresas dos Estados Unidos."
+        ]
+      ],
+      [
+        "Ver, corrigir ou apagar seus dados",
+        [
+          "Para pedir acesso, correção, exclusão ou interrupção do uso, escreva para fjujapao@gmail.com ou ligue para 090-9947-1661. Confirmamos que é você pelo protocolo."
         ]
       ],
       [
@@ -256,5 +294,55 @@
     "Miyazaki",
     "Kagoshima",
     "Okinawa"
-  ]
+  ],
+  "menu": {
+    "titulo": "O que chega mais perto do que você sente?",
+    "opcoes": [
+      [
+        "conversar",
+        "Só quero conversar",
+        "Claro. Pode falar à vontade."
+      ],
+      [
+        "morrer",
+        "Tenho dúvidas sobre a vontade de morrer",
+        "Obrigado por dizer isso. Se você sentir que está em perigo agora, ligue 090-9947-1661. Pode acontecer de a ligação não ser atendida na hora."
+      ],
+      [
+        "entender",
+        "Quero conversar com alguém que me entenda",
+        "Do seu jeito está bom. Conte com calma."
+      ],
+      [
+        "desabafar",
+        "Quero desabafar",
+        "Não precisa estar organizado. Escreva como vier."
+      ],
+      [
+        "palavra",
+        "Preciso de uma palavra",
+        "Certo. Se contar um pouco de como você está, a palavra será para você."
+      ],
+      [
+        "motivacao",
+        "Quero uma palavra de motivação",
+        "Certo. Conte o que aconteceu, até onde conseguir."
+      ],
+      [
+        "vazio",
+        "Sinto um vazio por dentro",
+        "Não precisa saber o motivo. Conte como é esse vazio."
+      ],
+      [
+        "ajuda",
+        "Quero ajuda",
+        "Que bom que você veio. Pode contar aos poucos o que está acontecendo."
+      ],
+      [
+        "naosei",
+        "Não sei o que quero, mas preciso de ajuda",
+        "Tudo bem não saber. A gente descobre junto."
+      ]
+    ]
+  }
 }

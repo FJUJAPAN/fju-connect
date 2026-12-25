@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="help">
+<head>
+  <meta charset="utf-8">
+  <script src="/novo-endereco.js?v=20261205-github"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFC400">
+  <title>Talk to us | HELP (free and anonymous)</title>
+  <meta name="description" content="HELP message form. Write without signing up or giving your name. It is free.">
+  
+  <link rel="canonical" href="https://www.fju.jp/help/en/consulta/">
+  <link rel="alternate" hreflang="ja" href="https://www.fju.jp/help/consulta/">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.fju.jp/help/pt/consulta/">
+  <link rel="alternate" hreflang="en" href="https://www.fju.jp/help/en/consulta/">
+  <link rel="alternate" hreflang="x-default" href="https://www.fju.jp/help/consulta/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HELP">
+  <meta property="og:title" content="Talk to us | HELP (free and anonymous)">
+  <meta property="og:description" content="HELP message form. Write without signing up or giving your name. It is free.">
+  <meta property="og:url" content="https://www.fju.jp/help/en/consulta/">
+  <meta property="og:image" content="https://www.fju.jp/help/assets/og-help-en.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/help/assets/carta.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/help/assets/icone-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Talk to us | HELP (free and anonymous)","url":"https://www.fju.jp/help/en/consulta/","inLanguage":"en","description":"HELP message form. Write without signing up or giving your name. It is free."}</script>
+</head>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<body data-help-pagina="consulta">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="/help/en/" aria-label="HELP home">
+      <img src="/help/assets/carta.svg" alt="" width="30" height="40">
+      <span class="marca-txt"><b>HELP</b></span>
+    </a>
+    <nav class="topo-nav" aria-label="HELP">
+      <a href="/help/en/acompanhar/" class="link">See reply</a>
+      <a href="/help/en/consulta/" class="botao-topo ativo" aria-current="page">Talk to us</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section id="antes" class="pagina">
+  <div class="pagina-in">
+    <h1>Which is closest to how you feel?</h1>
+    <p class="aviso urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>The call may not be answered right away.</small></p>
+    <div id="chat-menu" class="menu">
+      <button type="button" class="opcao" data-opcao="conversar" data-resposta="Sure. Say whatever you like.">I just want to talk</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Thank you for saying it. If you feel in danger right now, call 090-9947-1661. The call may not be answered right away.">I have questions about wanting to die</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Your own words are fine. Take your time.">I want to talk with someone who understands me</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="It doesn't need to be tidy. Write it as it comes.">I need to let it out</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="All right. If you tell me a little about how you are, the word will be for you.">I need a word</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="All right. Tell me what happened, as much as you can.">I want some words of encouragement</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="You don't need to know why. Tell me what it feels like.">I feel empty inside</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="I'm glad you came. Tell it little by little.">I want help</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="It's okay not to know. We can work it out together.">I don't know what I want, but I need help</button>
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>Write without choosing</button></p>
+    <div id="login-box" class="login-box" hidden>
+      <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">FJU Connect member? Log in</button>
+      <form id="form-login" class="form cartao" method="post" novalidate hidden>
+        <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>Password</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="btn btn-escuro btn-largo" type="submit">Log in</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>A reply may take some time</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>Erase from this device</button>
+  </div>
+  <p class="chat-urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　The call may not be answered right away.</p>
+  <noscript><p class="aviso">Please enable JavaScript to use this page.</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.</div>
+      <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
+    </div>
+
+    <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
+      <div id="chat-dados" class="chat-dados" hidden>
+        <p class="chat-passo">Almost there. So the reply can reach you:</p>
+        <div id="membro-box" class="membro" hidden>
+          <p class="membro-titulo">You are logged in to FJU Connect</p>
+          <label class="radio"><input type="radio" name="identificado" value="sim" checked> Send with my name</label>
+          <label class="radio"><input type="radio" name="identificado" value="nao"> Send without identifying myself</label>
+          <p class="ajuda">If you send without identifying yourself, staff will not see your name.</p>
+        </div>
+        <div class="so-publico">
+          <label class="campo"><span>E-mail (required)</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <small class="ajuda">We send your conversation link to this address and let you know when there is a reply. Your name is not needed.</small></label>
+        </div>
+        <details class="chat-mais"><summary>Optional (you can leave this empty)</summary>
+          <label class="campo"><span>Topic</span><select name="tema"><option value="conversar">Prefer not to say</option><option value="relacionamentos">Relationships (friends, dating)</option><option value="familia">Family</option><option value="escola_trabalho">School or work</option><option value="vida_no_japao">Life in Japan</option><option value="futuro">Future and career</option><option value="fe">Faith and meaning</option><option value="conversar">I just want to talk</option><option value="outro">Something else</option></select></label>
+          <label class="campo"><span>Nickname</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+          <div class="so-publico">
+            <label class="campo"><span>Age</span><select name="faixa_etaria"><option value="">Prefer not to say</option><option value="ate_17">17 or under</option><option value="18_24">18 to 24</option><option value="25_30">25 to 30</option><option value="31_mais">31 or older</option></select></label>
+            <label class="campo"><span>Prefecture</span><select name="provincia"><option value="">Prefer not to say</option><option>Hokkaido</option><option>Aomori</option><option>Iwate</option><option>Miyagi</option><option>Akita</option><option>Yamagata</option><option>Fukushima</option><option>Ibaraki</option><option>Tochigi</option><option>Gunma</option><option>Saitama</option><option>Chiba</option><option>Tokyo</option><option>Kanagawa</option><option>Niigata</option><option>Toyama</option><option>Ishikawa</option><option>Fukui</option><option>Yamanashi</option><option>Nagano</option><option>Gifu</option><option>Shizuoka</option><option>Aichi</option><option>Mie</option><option>Shiga</option><option>Kyoto</option><option>Osaka</option><option>Hyogo</option><option>Nara</option><option>Wakayama</option><option>Tottori</option><option>Shimane</option><option>Okayama</option><option>Hiroshima</option><option>Yamaguchi</option><option>Tokushima</option><option>Kagawa</option><option>Ehime</option><option>Kochi</option><option>Fukuoka</option><option>Saga</option><option>Nagasaki</option><option>Kumamoto</option><option>Oita</option><option>Miyazaki</option><option>Kagoshima</option><option>Okinawa</option></select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consentimento" required> <span>I agree to the <a href="/help/en/privacidade/">privacy policy</a>, including the use of what I write about health or faith to support me</span></label>
+        <p class="ajuda">This conversation stays on this device for 7 days. On someone else's device, tap &quot;Erase from this device&quot;.</p>
+        <div id="help-turnstile" class="turnstile so-publico"></div>
+        <button class="btn btn-escuro btn-largo" type="submit" disabled>Send</button>
+      </div>
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <div class="chat-barra">
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="Message" placeholder="Write your message"></textarea>
+        <button id="chat-continuar" class="chat-enviar" type="button" aria-label="Send" disabled>➤</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="conversa" class="chat-area" hidden></div>
+</section>
+</main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">Are you sure you don't want to talk?</h2>
+  <p>One sentence is enough. You can come back any time.</p>
+  <a class="btn btn-escuro btn-largo" href="/help/en/consulta/?o=conversar">I want to talk</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">Not now</button>
+  <p class="ajuda">If it is urgent, call: <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
+<footer class="rodape">
+  <div class="rodape-in">
+    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
+    <p>HELP support service</p>
+    <p>Contact：<a href="tel:+819099471661">090-9947-1661</a></p>
+    <p class="rodape-links"><a href="/help/" hreflang="ja" lang="ja">日本語</a><a href="/help/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+    <p class="rodape-links"><a href="/help/en/privacidade/">Privacy policy</a></p>
+    <p class="copy">© 2026 HELP</p>
+  </div>
+</footer>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
+</body>
+</html>
