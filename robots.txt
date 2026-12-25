@@ -8,3 +8,4 @@ Disallow: /help/pt/acompanhar/
 Disallow: /help/en/acompanhar/
 
 Sitemap: https://www.fju.jp/sitemap.xml
+Sitemap: https://www.fju.jp/help/mensagens/sitemap.xml

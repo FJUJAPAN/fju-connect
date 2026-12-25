@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR" class="help">
+<head>
+  <meta charset="utf-8">
+  <script src="/novo-endereco.js?v=20261205-github"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFC400">
+  <title>Escrever | HELP</title>
+  <meta name="description" content="Área de quem cuida do HELP.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HELP">
+  <meta property="og:title" content="Escrever | HELP">
+  <meta property="og:description" content="Área de quem cuida do HELP.">
+  <meta property="og:url" content="https://www.fju.jp/help/pt/escrever/">
+  <meta property="og:image" content="https://www.fju.jp/help/assets/og-help-pt.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/help/assets/carta.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/help/assets/icone-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-12">
+
+</head>
+<body>
+<main class="pagina">
+  <div class="pagina-in">
+    <h1>Escrever uma mensagem</h1>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <section id="entrar" hidden>
+      <form id="form-entrar" class="form cartao" method="post">
+        <label class="campo"><span>E-mail da conta Nacional</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>Senha</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-escuro btn-largo" type="submit">Entrar</button>
+      </form>
+    </section>
+    <section id="editor" hidden>
+      <form id="form-texto" class="form cartao" method="post">
+        <label class="campo"><span>Idioma do texto</span><select name="idioma"><option value="ja">日本語</option><option value="pt">Português</option><option value="en">English</option></select></label>
+        <label class="campo"><span>Título</span><input name="titulo" maxlength="120" required></label>
+        <label class="campo"><span>Texto</span><textarea name="texto" rows="12" maxlength="8000" required></textarea>
+          <small class="ajuda">Deixe uma linha em branco entre os parágrafos. Não cite método, local ou caso de suicídio, e não conte nada que identifique alguém que pediu ajuda.</small></label>
+        <button class="btn btn-escuro btn-largo" type="submit">Publicar</button>
+        <button id="rascunho" class="btn btn-secundario btn-largo" type="button">Salvar rascunho</button>
+        <button id="tirar" class="btn btn-secundario btn-largo" type="button" hidden>Tirar do site</button>
+      </form>
+      <p><a id="postar-x" class="btn btn-principal btn-largo" target="_blank" rel="noopener" hidden>Postar no X</a></p>
+      <p><a id="ver" hidden>Ver a página publicada</a></p>
+      <p><button id="novo" class="btn btn-secundario btn-largo" type="button">Escrever outro</button></p>
+      <h2>Seus textos</h2>
+      <div id="lista" class="menu"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="/help/assets/escrever.js?v=20261225-12"></script>
+</body>
+</html>
