@@ -216,3 +216,4 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"]
 .chat-enviar{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#2B3544;color:#fff;font-size:18px;cursor:pointer}
 .chat-enviar:disabled{opacity:.4}
 .chat-corpo .msg small{color:#3d4a3a}
+.idiomas{display:flex;gap:14px;margin:0 0 14px;font-size:14px}.idiomas a{color:inherit}

@@ -8,16 +8,20 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-4";
+const VERSAO = "20261225-5";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
 const T = {
   ja: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.ja.json"), "utf8")),
   pt: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.pt.json"), "utf8")),
+  en: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.en.json"), "utf8")),
 };
 
 // Rótulos do formulário e da página de acompanhamento (texto fixo do HTML).
+const LINGUAS = ["ja", "pt", "en"];
+const NOMES = { ja: "日本語", pt: "Português", en: "English" };
+
 const F = {
   ja: {
     tema: "相談の種類", escolha: "選んでください", mensagem: "メッセージ", mensagemAjuda: "4000文字まで",
@@ -34,6 +38,22 @@ const F = {
     chatOla: "こんにちは。ここで書いたことは、HELPの担当者が読んで返信します。自動の返事ではないので、少し待ってください。", chatEscreva: "メッセージを入力",
     chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
     loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
+  },
+  en: {
+    tema: "Topic", escolha: "Choose one", mensagem: "Message", mensagemAjuda: "Up to 4000 characters",
+    opcionalTitulo: "Optional (you can leave this empty)", apelido: "Nickname", faixa: "Age", provincia: "Prefecture",
+    naoInformar: "Prefer not to say", email: "E-mail (required)",
+    emailAjuda: "We send your conversation link to this address and let you know when there is a reply. Your name is not needed.",
+    consentimento: "I agree to the <a href=\"{priv}\">privacy policy</a>, including the use of what I write about health or faith to support me", enviar: "Send",
+    membroTitulo: "You are logged in to FJU Connect", membroSim: "Send with my name", membroNao: "Send without identifying myself",
+    membroAjuda: "If you send without identifying yourself, staff will not see your name.",
+    protocolo: "Reference number", chave: "Key", abrir: "See reply", meusCasos: "Your conversations",
+    salvos: "Conversations saved on this device", ou: "Enter your reference number and key",
+    semJs: "Please enable JavaScript to use this page.",
+    urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
+    chatOla: "Hi. What you write here is read and answered by a person at HELP. It is not a robot, so the reply is not instant.", chatEscreva: "Write your message",
+    chatQuase: "Almost there. So the reply can reach you:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
+    loginBotao: "FJU Connect member? Log in", loginEmail: "E-mail", loginSenha: "Password", loginEntrar: "Log in",
   },
   pt: {
     tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
@@ -59,7 +79,7 @@ const url = (lang, pagina = "") => `${DOMINIO}${T[lang].base}${pagina ? pagina +
 function cabeca(lang, pagina, { title, description, indexar = true, jsonld = [] }) {
   const t = T[lang];
   const alternos = indexar
-    ? ["ja", "pt"].map((l) => `<link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, pagina)}">`).join("\n  ") +
+    ? LINGUAS.map((l) => `<link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, pagina)}">`).join("\n  ") +
       `\n  <link rel="alternate" hreflang="x-default" href="${url("ja", pagina)}">`
     : "";
   return `<!doctype html>
@@ -99,7 +119,7 @@ function topo(lang, atual) {
   const item = (p, rotulo, cls = "") =>
     `<a href="${t.base}${p}/" class="${cls}${atual === p ? " ativo" : ""}"${atual === p ? ' aria-current="page"' : ""}>${esc(rotulo)}</a>`;
   return `<body data-help-pagina="${atual || "inicio"}">
-<a class="pular" href="#conteudo">${lang === "ja" ? "本文へ移動" : "Ir para o conteúdo"}</a>
+<a class="pular" href="#conteudo">${{ ja: "本文へ移動", pt: "Ir para o conteúdo", en: "Skip to content" }[lang]}</a>
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="${t.base}" aria-label="${esc(t.nav.inicio)}">
@@ -123,6 +143,7 @@ function rodape(lang) {
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
     <p>${esc(t.rodape.operador)}</p>
     <p>${esc(t.rodape.contato)}：<a href="${TEL_LINK}">${TEL}</a></p>
+    <p class="rodape-links">${LINGUAS.filter((l) => l !== lang).map((l) => `<a href="${T[l].base}" hreflang="${T[l].htmlLang}" lang="${T[l].htmlLang}">${NOMES[l]}</a>`).join("")}</p>
     <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a></p>
     <p class="copy">© 2026 HELP</p>
   </div>
@@ -173,6 +194,7 @@ function landing(lang) {
 <section class="heroi">
   <div class="heroi-in">
     <div class="heroi-txt">
+      <p class="idiomas">${LINGUAS.map((l) => l === lang ? `<b aria-current="true">${NOMES[l]}</b>` : `<a href="${T[l].base}" lang="${T[l].htmlLang}">${NOMES[l]}</a>`).join("")}</p>
       <p class="selo">HELP</p>
       <h1>${L.h1}</h1>
       <p class="sub">${esc(L.subtitulo)}</p>
@@ -332,8 +354,8 @@ function gravar(rel, conteudo) {
   console.log("ok", rel);
 }
 
-for (const lang of ["ja", "pt"]) {
-  const pasta = lang === "ja" ? "help" : "help/pt";
+for (const lang of LINGUAS) {
+  const pasta = lang === "ja" ? "help" : `help/${lang}`;
   gravar(`${pasta}/index.html`, landing(lang));
   gravar(`${pasta}/consulta/index.html`, consulta(lang));
   gravar(`${pasta}/acompanhar/index.html`, acompanhar(lang));
@@ -345,9 +367,9 @@ const hoje = "2026-12-25";
 const paginas = ["", "consulta", "privacidade"];
 const entradas = [`  <url><loc>${DOMINIO}/</loc><lastmod>${hoje}</lastmod></url>`];
 for (const p of paginas) {
-  const alt = ["ja", "pt"].map((l) => `    <xhtml:link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, p)}"/>`).join("\n") +
+  const alt = LINGUAS.map((l) => `    <xhtml:link rel="alternate" hreflang="${T[l].htmlLang}" href="${url(l, p)}"/>`).join("\n") +
     `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url("ja", p)}"/>`;
-  for (const l of ["ja", "pt"]) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
+  for (const l of LINGUAS) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
 }
 gravar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

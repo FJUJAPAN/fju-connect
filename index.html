@@ -1600,6 +1600,6 @@ try{const{data,error}=await db.from('fju_materias').select('id,categoria,data_ma
 <link rel="stylesheet" href="./fju-tema-neon.css?v=20261206-1">
 <!-- Identidade visual da home: tem que vir DEPOIS do tema neon, senão é sobreposta (ver docs/design-do-site.md). -->
 <link rel="stylesheet" href="/assets/fju-home-redesign.css?v=20261219">
-<script id="fju-help-links">(function(){function aplicar(){const l=(document.documentElement.lang||'pt').slice(0,2),ja=l==='ja';document.querySelectorAll('[data-help-link]').forEach(function(a){a.href=ja?'help/':'help/pt/';const r=a.querySelector('[data-help-rotulo]');if(!r)return;const t=ja?'相談する':l==='en'?'I need to talk':'Preciso conversar';r.textContent=a.classList.contains('pv2-link')?t.toUpperCase():t})}aplicar();new MutationObserver(aplicar).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
+<script id="fju-help-links">(function(){function aplicar(){const l=(document.documentElement.lang||'pt').slice(0,2),ja=l==='ja';document.querySelectorAll('[data-help-link]').forEach(function(a){a.href=ja?'help/':l==='en'?'help/en/':'help/pt/';const r=a.querySelector('[data-help-rotulo]');if(!r)return;const t=ja?'相談する':l==='en'?'I need to talk':'Preciso conversar';r.textContent=a.classList.contains('pv2-link')?t.toUpperCase():t})}aplicar();new MutationObserver(aplicar).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 </body>
 </html>

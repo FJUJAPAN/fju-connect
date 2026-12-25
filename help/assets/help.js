@@ -4,8 +4,8 @@
 const SUPA = "https://hmacroktklgwkofxsygv.supabase.co";
 const CHAVE_PUB = "sb_publishable_mdkfafhpqtthwzU8Hf7u9A_rErx3MFJ";
 const FUNCAO = SUPA + "/functions/v1/help-publico";
-const LANG = document.documentElement.lang === "pt-BR" ? "pt" : "ja";
-const BASE = LANG === "pt" ? "/help/pt/" : "/help/";
+const LANG = { "pt-BR": "pt", en: "en" }[document.documentElement.lang] || "ja";
+const BASE = LANG === "ja" ? "/help/" : `/help/${LANG}/`;
 const PAGINA = document.body.dataset.helpPagina;
 const SALVOS = "help-fju-casos";
 
@@ -28,6 +28,25 @@ const T = {
     voce: "あなた", responder: "メッセージを送る", enviar: "送信", carregando: "読み込み中…",
     encerrado: "この相談は終了しています。メッセージを送ると、また相談を続けられます。", novas: "件の新しい返信",
     vazio: "まだ返信はありません。返信が届くとここに表示されます。", outro: "別の相談を開く",
+  },
+  en: {
+    obrigatorio: "Choose a topic and write your message.", login: "Wrong e-mail or password.", email_obrigatorio: "Enter your e-mail. That is how you get the conversation link and reply notices.", consentimento: "You need to agree to the privacy policy.",
+    turnstile: "Wait for the check to finish and send again.", enviando: "Sending…",
+    limite: "Too many messages in a short time. Please try again later.",
+    turnstile_invalido: "The check failed. Reload the page and try again.",
+    turnstile_nao_configurado: "We cannot receive messages right now. Please try later.",
+    dados_invalidos: "Please check what you typed.", nao_encontrado: "Wrong reference number or key.",
+    falha: "Could not send. Please try again later.", rede: "No connection. Try again where the signal is better.",
+    recebido: "We received your message", recebidoTxt: "HELP will read it and reply. It may take some time.",
+    guarde: "You need these two codes to see the reply. Take a screenshot or write them down.",
+    protocolo: "Reference number", chave: "Key", link: "Link to the conversation", copiar: "Copy link", copiado: "Copied",
+    salvar: "Save on this device", salvo: "Saved on this device", verConversa: "Open conversation",
+    emailEnviado: "We sent the reference number and link to your e-mail. Check your spam folder if you can't find it.",
+    membroEnviado: "Your conversation is saved in your FJU Connect account.",
+    estados: { novo: "Received", em_atendimento: "In progress", aguardando_pessoa: "Replied", encerrado: "Closed" },
+    voce: "You", responder: "Send a message", enviar: "Send", carregando: "Loading…",
+    encerrado: "This conversation was closed. If you send a message, it continues.", novas: "new reply(ies)",
+    vazio: "No reply yet. When HELP answers, it will appear here.", outro: "Open another conversation",
   },
   pt: {
     obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
@@ -60,7 +79,7 @@ const el = (tag, attrs = {}, ...filhos) => {
   for (const f of filhos) if (f != null) n.append(f);
   return n;
 };
-const dataHora = (iso) => new Date(iso).toLocaleString(LANG === "pt" ? "pt-BR" : "ja-JP", { dateStyle: "short", timeStyle: "short" });
+const dataHora = (iso) => new Date(iso).toLocaleString({ pt: "pt-BR", en: "en-GB", ja: "ja-JP" }[LANG], { dateStyle: "short", timeStyle: "short" });
 
 // A conversa fica neste aparelho por 7 dias, contados do último acesso.
 const PRAZO = 7 * 24 * 3600 * 1000;
@@ -199,7 +218,7 @@ async function iniciarConsulta() {
       const render = () => {
         if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
         widget = window.turnstile.render("#help-turnstile", {
-          sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : "ja", theme: "light",
+          sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : LANG, theme: "light",
           callback: (t) => { tokenTs = t; }, "expired-callback": () => { tokenTs = ""; }, "error-callback": () => { tokenTs = ""; },
         });
       };

@@ -111,7 +111,7 @@ function resumoEquipe(c: Caso) {
   const linhas = [
     ["Protocolo", c.protocolo],
     ["Tema", TEMAS[c.tema] ?? c.tema],
-    ["Idioma", c.idioma === "pt" ? "Português" : "Japonês"],
+    ["Idioma", c.idioma === "pt" ? "Português" : c.idioma === "en" ? "Inglês" : "Japonês"],
     ["Origem", c.origem === "membro" ? "Membro do FJU Connect" : "Site público"],
   ].map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8a7a3c">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("");
   return `<table style="border-collapse:collapse;font-size:15px">${linhas}</table>
@@ -186,17 +186,18 @@ Deno.serve(async (req) => {
     }
 
     // resposta → pessoa (sem o texto)
-    const pt = caso.idioma === "pt";
-    const titulo = pt ? "A equipe HELP respondeu sua mensagem" : "HELPから返信が届きました";
-    const rodape = pt ? "Este e-mail é automático." : "このメールは自動送信です。";
+    const pt = caso.idioma === "pt", en = caso.idioma === "en";
+    const pasta = pt ? "pt/" : en ? "en/" : "";
+    const titulo = pt ? "A equipe HELP respondeu sua mensagem" : en ? "HELP replied to your message" : "HELPから返信が届きました";
+    const rodape = pt ? "Este e-mail é automático." : en ? "This is an automatic e-mail." : "このメールは自動送信です。";
     const { data: vinculo } = await admin.from("help_vinculos_membro").select("usuario_id").eq("atendimento_id", caso.id).maybeSingle();
     if (vinculo?.usuario_id) {
-      const link = `${SITE}/${pt ? "pt/" : ""}acompanhar/?caso=${caso.id}`;
+      const link = `${SITE}/${pasta}acompanhar/?caso=${caso.id}`;
       const emails = await enviarEmail(await emailsDe(admin, [vinculo.usuario_id]), titulo,
-        layout(titulo, pt ? "<p>Entre no FJU Connect para ler a resposta.</p>" : "<p>FJU Connectにログインして返信を確認してください。</p>",
-          link, pt ? "Ler a resposta" : "返信を見る", rodape),
+        layout(titulo, pt ? "<p>Entre no FJU Connect para ler a resposta.</p>" : en ? "<p>Log in to FJU Connect to read the reply.</p>" : "<p>FJU Connectにログインして返信を確認してください。</p>",
+          link, pt ? "Ler a resposta" : en ? "Read the reply" : "返信を見る", rodape),
         `${titulo}: ${link}`);
-      const pushes = await push(admin, [vinculo.usuario_id], titulo + (pt ? "." : "。"), link, "help-" + caso.id);
+      const pushes = await push(admin, [vinculo.usuario_id], titulo + (pt || en ? "." : "。"), link, "help-" + caso.id);
       return Response.json({ sucesso: true, emails, pushes });
     }
     const { data: acesso } = await admin.from("help_acessos").select("contato_email").eq("atendimento_id", caso.id).maybeSingle();
@@ -204,14 +205,16 @@ Deno.serve(async (req) => {
     // Link pessoal direto para a conversa (a chave é decifrada só aqui, pela função de avisos).
     const { data: chave } = await admin.rpc("help_chave_para_aviso", { p_atendimento: caso.id });
     const link = chave
-      ? `${SITE}/${pt ? "pt/" : ""}acompanhar/#p=${caso.protocolo}&k=${chave}`
-      : `${SITE}/${pt ? "pt/" : ""}acompanhar/`;
+      ? `${SITE}/${pasta}acompanhar/#p=${caso.protocolo}&k=${chave}`
+      : `${SITE}/${pasta}acompanhar/`;
     const corpoPessoa = pt
       ? `<p>Seu protocolo: <b>${esc(caso.protocolo)}</b></p><p>Toque no botão abaixo para ler a resposta e continuar a conversa.</p>`
+      : en
+      ? `<p>Your reference number: <b>${esc(caso.protocolo)}</b></p><p>Tap the button below to read the reply and continue.</p>`
       : `<p>受付番号：<b>${esc(caso.protocolo)}</b></p><p>下のボタンから返信を確認して、そのまま相談を続けられます。</p>`;
     const emails = await enviarEmail([acesso.contato_email], titulo,
-      layout(titulo, corpoPessoa + (pt ? "<p>Se for urgente, ligue: <b>090-9947-1661</b></p>" : "<p>急ぎのときは、お電話ください：<b>090-9947-1661</b></p>"),
-        link, pt ? "Abrir minha conversa" : "相談の画面を開く", rodape),
+      layout(titulo, corpoPessoa + (pt ? "<p>Se for urgente, ligue: <b>090-9947-1661</b></p>" : en ? "<p>If it is urgent, call: <b>090-9947-1661</b></p>" : "<p>急ぎのときは、お電話ください：<b>090-9947-1661</b></p>"),
+        link, pt ? "Abrir minha conversa" : en ? "Open my conversation" : "相談の画面を開く", rodape),
       `${titulo} (${caso.protocolo}): ${link}`);
     return Response.json({ sucesso: true, emails });
   } catch (erro) {

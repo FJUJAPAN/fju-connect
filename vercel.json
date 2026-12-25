@@ -177,6 +177,11 @@
       "permanent": true
     },
     {
+      "source": "/help/en",
+      "destination": "/help/en/",
+      "permanent": true
+    },
+    {
       "source": "/help/pt",
       "destination": "/help/pt/",
       "permanent": true

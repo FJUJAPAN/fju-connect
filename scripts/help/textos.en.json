@@ -1,0 +1,291 @@
+{
+  "lang": "en",
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "base": "/help/en/",
+  "marca": "HELP",
+  "nav": {
+    "consulta": "Talk to us",
+    "acompanhar": "See reply",
+    "inicio": "HELP home"
+  },
+  "landing": {
+    "title": "Free support in English in Japan | HELP",
+    "description": "Going through something hard with no one to talk to? HELP is a free support service for young people living in Japan. Send a message without giving your name.",
+    "h1": "You don't have to go through this alone.<br>HELP will listen.",
+    "h1Texto": "You don't have to go through this alone. HELP will listen.",
+    "subtitulo": "Free and anonymous support for young people living in Japan.",
+    "botao": "Talk to us (free)",
+    "botao2": "See my reply",
+    "sobreTitulo": "What is HELP",
+    "sobre": "HELP is a place to talk about what weighs on your daily life: school, work, family, friends and life in Japan. Japanese and foreign young people can use it. No sign-up or login needed.",
+    "temasTitulo": "What you can talk about",
+    "temas": [
+      "Friends, dating and relationships",
+      "Family",
+      "Stress at school or work",
+      "Life in Japan, language and cultural differences",
+      "Worries about your future",
+      "Faith and the meaning of life",
+      "When you just need someone to listen"
+    ],
+    "passosTitulo": "How it works",
+    "passos": [
+      "Tap \"Talk to us\", write your message and add your e-mail. You don't need to give your name.",
+      "You get a confirmation e-mail. Its button opens your conversation whenever you like.",
+      "When HELP replies, you get an e-mail and can continue the conversation."
+    ],
+    "confiancaTitulo": "Why you can trust us",
+    "confianca": [
+      "It is free.",
+      "You don't have to identify yourself.",
+      "Only HELP staff read your messages.",
+      "Nothing you write is made public."
+    ],
+    "respostasTitulo": "About replies",
+    "respostas": "HELP works by message. Messages are read and answered in order, so a reply may take some time.",
+    "faqTitulo": "Frequently asked questions",
+    "faq": [
+      [
+        "Is it really free?",
+        "Yes. It costs nothing."
+      ],
+      [
+        "Can I talk without giving my name?",
+        "Yes. Use a nickname or no name at all."
+      ],
+      [
+        "Do I need to sign up or log in?",
+        "No. An e-mail address is enough. FJU Connect members can also log in."
+      ],
+      [
+        "I'm not Japanese. Can I use it?",
+        "Yes. Any young person living in Japan can."
+      ],
+      [
+        "When will I get a reply?",
+        "Messages are answered in order, so it may take some time. You get an e-mail when there is a reply."
+      ],
+      [
+        "Who reads my messages?",
+        "Only HELP staff. Nothing is made public."
+      ],
+      [
+        "I lost my reference number.",
+        "No problem. The button in your e-mail opens the conversation at any time."
+      ],
+      [
+        "Will you try to convert me to a religion?",
+        "No. If you want to talk about faith, you can, whenever you wish."
+      ]
+    ],
+    "chamada": "What you are feeling matters.<br>Start with a single sentence."
+  },
+  "rodape": {
+    "operador": "HELP support service",
+    "contato": "Contact",
+    "privacidade": "Privacy policy",
+    "connect": "FJU Connect"
+  },
+  "consulta": {
+    "title": "Talk to us | HELP (free and anonymous)",
+    "description": "HELP message form. Write without signing up or giving your name. It is free.",
+    "h1": "Talk to us",
+    "intro": "Write what you are going through, in your own words. You don't need to give your name."
+  },
+  "acompanhar": {
+    "title": "See reply | HELP",
+    "description": "Check the reply from HELP with your reference number and key.",
+    "h1": "See reply"
+  },
+  "privacidade": {
+    "title": "Privacy policy | HELP",
+    "description": "What information HELP receives and how it is handled.",
+    "h1": "Privacy policy",
+    "atualizado": "In effect since 17 December 2026, updated 25 December 2026",
+    "secoes": [
+      [
+        "What we receive",
+        [
+          "Your message and its topic.",
+          "E-mail address (required without login): used to send your conversation link and reply notices.",
+          "Anything you choose to add: nickname, age range and prefecture.",
+          "If you send while logged in to FJU Connect: the link to your account. If you choose not to identify yourself, staff do not see your name."
+        ]
+      ],
+      [
+        "Why we use it",
+        [
+          "Only to reply to you and to notify you of replies.",
+          "Never for advertising or to convert you to a religion."
+        ]
+      ],
+      [
+        "Who reads it",
+        [
+          "Only HELP staff read messages.",
+          "The e-mail address is used only for automatic notices and is not shown to staff."
+        ]
+      ],
+      [
+        "Sharing",
+        [
+          "We do not give your information to third parties without your consent, except where the law requires or allows it."
+        ]
+      ],
+      [
+        "How long we keep it",
+        [
+          "Six months after a case is closed, the whole record, including messages, is deleted automatically.",
+          "On this device we keep, for 7 days from your last visit, what is needed to reopen the conversation. You can erase it at any time."
+        ]
+      ],
+      [
+        "Security",
+        [
+          "We use Cloudflare Turnstile to block spam. Cloudflare processes technical data to check each submission.",
+          "We do not store your IP address. To prevent mass sending we keep only an irreversible hash for up to 2 days.",
+          "Data travels encrypted and is stored in a database with restricted access."
+        ]
+      ],
+      [
+        "Who is responsible",
+        [
+          "The service is run by the person responsible for HELP.",
+          "Their name and address are provided without delay to anyone who asks."
+        ]
+      ],
+      [
+        "Health, faith and other sensitive information",
+        [
+          "What you write about your physical or mental health, faith and similar matters is used, with your consent, only to support you."
+        ]
+      ],
+      [
+        "Under 16s",
+        [
+          "If you are of junior high school age or younger (about 15), please send with your parent or guardian's consent. If you cannot tell them, say so in your message."
+        ]
+      ],
+      [
+        "When a life is at risk",
+        [
+          "If we believe your life or someone else's is at risk, we may, within the law, give necessary information to the authorities (police, fire and ambulance services) even without your consent."
+        ]
+      ],
+      [
+        "Companies outside Japan",
+        [
+          "We use Google (Gmail) for e-mail, Cloudflare against abuse, Vercel to host the site and Supabase to store data (in Tokyo). These are United States companies."
+        ]
+      ],
+      [
+        "Access, correction and deletion",
+        [
+          "To ask for access, correction, deletion or for us to stop using your data, write to fjujapao@gmail.com or call 090-9947-1661. We confirm it is you by your reference number."
+        ]
+      ]
+    ]
+  },
+  "temasForm": [
+    [
+      "relacionamentos",
+      "Relationships (friends, dating)"
+    ],
+    [
+      "familia",
+      "Family"
+    ],
+    [
+      "escola_trabalho",
+      "School or work"
+    ],
+    [
+      "vida_no_japao",
+      "Life in Japan"
+    ],
+    [
+      "futuro",
+      "Future and career"
+    ],
+    [
+      "fe",
+      "Faith and meaning"
+    ],
+    [
+      "conversar",
+      "I just want to talk"
+    ],
+    [
+      "outro",
+      "Something else"
+    ]
+  ],
+  "faixas": [
+    [
+      "ate_17",
+      "17 or under"
+    ],
+    [
+      "18_24",
+      "18 to 24"
+    ],
+    [
+      "25_30",
+      "25 to 30"
+    ],
+    [
+      "31_mais",
+      "31 or older"
+    ]
+  ],
+  "provincias": [
+    "Hokkaido",
+    "Aomori",
+    "Iwate",
+    "Miyagi",
+    "Akita",
+    "Yamagata",
+    "Fukushima",
+    "Ibaraki",
+    "Tochigi",
+    "Gunma",
+    "Saitama",
+    "Chiba",
+    "Tokyo",
+    "Kanagawa",
+    "Niigata",
+    "Toyama",
+    "Ishikawa",
+    "Fukui",
+    "Yamanashi",
+    "Nagano",
+    "Gifu",
+    "Shizuoka",
+    "Aichi",
+    "Mie",
+    "Shiga",
+    "Kyoto",
+    "Osaka",
+    "Hyogo",
+    "Nara",
+    "Wakayama",
+    "Tottori",
+    "Shimane",
+    "Okayama",
+    "Hiroshima",
+    "Yamaguchi",
+    "Tokushima",
+    "Kagawa",
+    "Ehime",
+    "Kochi",
+    "Fukuoka",
+    "Saga",
+    "Nagasaki",
+    "Kumamoto",
+    "Oita",
+    "Miyazaki",
+    "Kagoshima",
+    "Okinawa"
+  ]
+}
