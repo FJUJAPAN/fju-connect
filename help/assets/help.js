@@ -27,7 +27,7 @@ const T = {
     estados: { novo: "受付済み", em_atendimento: "対応中", aguardando_pessoa: "返信あり", encerrado: "終了" },
     voce: "あなた", responder: "メッセージを送る", enviar: "送信", carregando: "読み込み中…",
     encerrado: "この相談は終了しています。メッセージを送ると、また相談を続けられます。", novas: "件の新しい返信",
-    vazio: "まだ返信はありません。返信が届くとここに表示されます。", outro: "別の相談を開く",
+    vazio: "まだ返信はありません。返信が届くとここに表示されます。お知らせメールが届かないときは、迷惑メールフォルダを確認するか、この端末でもう一度この画面を開いてください。", outro: "別の相談を開く",
   },
   en: {
     obrigatorio: "Choose a topic and write your message.", login: "Wrong e-mail or password.", email_obrigatorio: "Enter your e-mail. That is how you get the conversation link and reply notices.", consentimento: "You need to agree to the privacy policy.",
@@ -46,7 +46,7 @@ const T = {
     estados: { novo: "Received", em_atendimento: "In progress", aguardando_pessoa: "Replied", encerrado: "Closed" },
     voce: "You", responder: "Send a message", enviar: "Send", carregando: "Loading…",
     encerrado: "This conversation was closed. If you send a message, it continues.", novas: "new reply(ies)",
-    vazio: "No reply yet. When HELP answers, it will appear here.", outro: "Open another conversation",
+    vazio: "No reply yet. When HELP answers, it will appear here. If you do not see our e-mail, check your spam folder or open this page again on this device.", outro: "Open another conversation",
   },
   pt: {
     obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
@@ -65,7 +65,7 @@ const T = {
     estados: { novo: "Recebida", em_atendimento: "Em atendimento", aguardando_pessoa: "Respondida", encerrado: "Encerrada" },
     voce: "Você", responder: "Enviar mensagem", enviar: "Enviar", carregando: "Carregando…",
     encerrado: "Esta conversa foi encerrada. Se você enviar uma mensagem, ela continua.", novas: "resposta(s) nova(s)",
-    vazio: "Ainda não há resposta. Quando a equipe responder, ela aparece aqui.", outro: "Abrir outra conversa",
+    vazio: "Ainda não há resposta. Quando a equipe responder, ela aparece aqui. Se o e-mail de aviso não chegar, olhe a caixa de spam ou abra esta página de novo neste aparelho.", outro: "Abrir outra conversa",
   },
 }[LANG];
 
