@@ -1,4 +1,4 @@
-// Gera as páginas estáticas do HELP – FJU JAPAN a partir de textos.ja.json e textos.pt.json.
+// Gera as páginas estáticas do HELP a partir de textos.ja.json e textos.pt.json.
 // Uso: node scripts/help/gerar-help.mjs   (rodar na raiz do repositório e commitar o resultado)
 // Cada idioma tem a sua própria URL com HTML pronto (bom para o Google); as versões se ligam só por hreflang.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-1";
+const VERSAO = "20261225-2";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -71,11 +71,11 @@ function cabeca(lang, pagina, { title, description, indexar = true, jsonld = [] 
   <link rel="canonical" href="${url(lang, pagina)}">
   ${alternos}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="HELP – FJU JAPAN">
+  <meta property="og:site_name" content="HELP">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url(lang, pagina)}">
-  <meta property="og:image" content="${DOMINIO}/help/assets/og-help-${lang}.jpg">
+  <meta property="og:image" content="${DOMINIO}/help/assets/og-help-${lang}.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="${t.ogLocale}">
@@ -100,7 +100,7 @@ function topo(lang, atual) {
   <div class="topo-in">
     <a class="marca" href="${t.base}" aria-label="${esc(t.nav.inicio)}">
       <img src="/help/assets/carta.svg" alt="" width="30" height="40">
-      <span class="marca-txt"><b>HELP</b><small>FJU JAPAN</small></span>
+      <span class="marca-txt"><b>HELP</b></span>
     </a>
     <nav class="topo-nav" aria-label="HELP">
       ${item("acompanhar", t.nav.acompanhar, "link")}
@@ -116,11 +116,11 @@ function rodape(lang) {
   return `</main>
 <footer class="rodape">
   <div class="rodape-in">
-    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP – FJU JAPAN</b></div>
+    <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
     <p>${esc(t.rodape.operador)}</p>
     <p>${esc(t.rodape.contato)}：<a href="${TEL_LINK}">${TEL}</a></p>
-    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a><a href="/">${esc(t.rodape.connect)}</a></p>
-    <p class="copy">© 2026 FJU JAPAN</p>
+    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a></p>
+    <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
 <script type="module" src="/help/assets/help.js?v=${VERSAO}"></script>
@@ -149,9 +149,8 @@ function loginBox(lang) {
 }
 
 function organizacao() {
-  return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "FJU JAPAN", url: `${DOMINIO}/`,
-    logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661", email: "fjujapao@gmail.com",
-    address: { "@type": "PostalAddress", addressLocality: "Hamamatsu", addressRegion: "Shizuoka", addressCountry: "JP" } };
+  return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "HELP", url: `${DOMINIO}/help/`,
+    logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661" };
 }
 
 function landing(lang) {
@@ -159,7 +158,7 @@ function landing(lang) {
   const jsonld = [
     { "@context": "https://schema.org", "@graph": [
       organizacao(),
-      { "@type": "WebSite", "@id": `${DOMINIO}/help/#site`, name: "HELP – FJU JAPAN", url: url(lang), inLanguage: t.htmlLang, publisher: { "@id": `${DOMINIO}/help/#org` } },
+      { "@type": "WebSite", "@id": `${DOMINIO}/help/#site`, name: "HELP", url: url(lang), inLanguage: t.htmlLang, publisher: { "@id": `${DOMINIO}/help/#org` } },
       { "@type": "WebPage", name: L.title, url: url(lang), description: L.description, inLanguage: t.htmlLang,
         isPartOf: { "@id": `${DOMINIO}/help/#site` }, about: { "@id": `${DOMINIO}/help/#org` } },
       { "@type": "FAQPage", mainEntity: L.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
@@ -170,7 +169,7 @@ function landing(lang) {
 <section class="heroi">
   <div class="heroi-in">
     <div class="heroi-txt">
-      <p class="selo">HELP – FJU JAPAN</p>
+      <p class="selo">HELP</p>
       <h1>${L.h1}</h1>
       <p class="sub">${esc(L.subtitulo)}</p>
       <div class="acoes">
@@ -179,7 +178,7 @@ function landing(lang) {
       </div>
       ${urgente(lang)}
     </div>
-    <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span><small>FJU JAPAN</small></div></div>
+    <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span></div></div>
   </div>
 </section>
 

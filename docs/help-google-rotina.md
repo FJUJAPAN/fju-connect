@@ -7,8 +7,8 @@ próprio site conte: não faça isso como estratégia.
 ## Uma vez só
 1. Publicar as correções (site, banco e funções).
 2. Google Search Console: adicionar `www.fju.jp`, enviar `https://www.fju.jp/sitemap.xml` e pedir a indexação de `/help/` e `/help/pt/`.
-3. Perfil da Empresa no Google (se a FJU tiver endereço que atenda o público): incluir o link do HELP.
-4. Link para `https://www.fju.jp/help/` nas bios do Instagram, X e TikTok e nos sites da Igreja no Japão.
+3. Perfil da Empresa no Google (se o HELP tiver endereço que atenda o público): incluir o link do HELP.
+4. Link para `https://www.fju.jp/help/` nas bios do Instagram, X e TikTok.
 
 ## Semana (cerca de 15 minutos por dia)
 | Dia | Tarefa |
@@ -18,14 +18,14 @@ próprio site conte: não faça isso como estratégia.
 | Quarta | Escrever o texto da semana (300 a 600 palavras, da sua experiência) e mandar para o Claude revisar |
 | Quinta | Post curto em português com o link |
 | Sexta | Publicar o texto da semana como página do HELP |
-| Sábado | Pedir 1 link a um parceiro (polo, igreja, escola, comunidade brasileira) |
-| Domingo | Falar do HELP no encontro e mostrar o QR code |
+| Sábado | Pedir 1 link a um parceiro (escola, comunidade brasileira, associação local) |
+| Domingo | Mostrar o QR code do HELP a quem possa precisar |
 
 Todo dia: abrir o painel HELP e responder. Isso vem antes de qualquer post.
 
 ## Tags
 `#相談窓口 #ひとりで悩まないで #こころの相談 #匿名相談 #悩み相談 #在日ブラジル人 #浜松`
-`#apoioemocional #brasileirosnojapão #nãoestásozinho #HELPFJUJapan`
+`#apoioemocional #brasileirosnojapão #nãoestásozinho`
 
 Não usar: `#病み垢 #死にたい #消えたい #自殺募集 #リスカ #OD`. Não mandar mensagem a quem posta sobre isso.
 
@@ -43,3 +43,5 @@ Não usar: `#病み垢 #死にたい #消えたい #自殺募集 #リスカ #OD`
 
 Regras dos textos: não citar método, local nem casos de suicídio; não prometer cura; não prometer resposta imediata;
 dizer quem mantém o serviço.
+
+O HELP é apresentado sem vínculo com a FJU ou a Igreja (futura NPO): não citar nenhuma das duas nos posts e textos.

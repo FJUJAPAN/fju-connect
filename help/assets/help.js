@@ -1,4 +1,4 @@
-// HELP – FJU JAPAN — formulário, acompanhamento e integração com a conta do FJU Connect.
+// HELP — formulário, acompanhamento e integração com a conta do FJU Connect.
 // Visitante sem login: tudo passa pela Edge Function help-publico (nunca acessa o banco direto).
 // Membro logado: usa as RPCs help_membro_* com a sessão do FJU Connect (mesmo navegador).
 const SUPA = "https://hmacroktklgwkofxsygv.supabase.co";
@@ -307,7 +307,7 @@ function desenharConversa(conv, enviar) {
     msgs.replaceChildren(...(c.mensagens || []).map((m) => {
       const ehEquipe = m.autor_tipo === "equipe";
       return el("div", { class: "msg " + (ehEquipe ? "equipe" : "voce") },
-        ehEquipe ? el("span", { class: "autor", text: "HELP – FJU JAPAN" }) : null,
+        ehEquipe ? el("span", { class: "autor", text: "HELP" }) : null,
         m.texto, el("small", { text: dataHora(m.criado_em) }));
     }));
     if (!(c.mensagens || []).some((m) => m.autor_tipo === "equipe")) msgs.append(el("p", { class: "ajuda", text: T.vazio }));

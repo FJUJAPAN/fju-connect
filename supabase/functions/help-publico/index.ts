@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import nodemailer from "npm:nodemailer@6.9.16";
 
-// HELP – FJU JAPAN — porta de entrada do visitante sem login.
+// HELP — porta de entrada do visitante sem login.
 // O navegador nunca acessa o banco direto: esta função valida tudo e chama as RPCs com service_role.
 // Ações (POST JSON):
 //   { acao: "abrir", turnstile, tema, texto, email, apelido?, idioma?, faixa_etaria?, provincia? }  (e-mail obrigatório)
@@ -86,14 +86,14 @@ async function emailConfirmacao(para: string, idioma: string, protocolo: string,
   if (!senha) return;
   const pt = idioma === "pt";
   const link = `${SITE}/${pt ? "pt/" : ""}acompanhar/#p=${protocolo}&k=${chave}`;
-  const assunto = pt ? "HELP – FJU JAPAN · Recebemos sua mensagem" : "HELP – FJU JAPAN｜メッセージを受け付けました";
+  const assunto = pt ? "HELP · Recebemos sua mensagem" : "HELP｜メッセージを受け付けました";
   const corpo = pt
     ? `<p>Recebemos sua mensagem. A equipe HELP vai ler e responder por aqui.</p><p>Seu protocolo: <b>${esc(protocolo)}</b></p><p>Guarde este e-mail: o botão abaixo abre a sua conversa.</p>`
     : `<p>メッセージを受け付けました。HELPのスタッフが読んで、ここから返信します。</p><p>受付番号：<b>${esc(protocolo)}</b></p><p>このメールは保存してください。下のボタンから相談の画面を開けます。</p>`;
   const botao = pt ? "Abrir minha conversa" : "相談の画面を開く";
   const html = `<!doctype html><html><body style="margin:0;background:#fffbea;font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;color:#1d1d1f">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px">
-<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP – FJU JAPAN</div>
+<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP</div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:22px 20px;border:1px solid #f1e3a8;border-top:0">${corpo}
 <p style="margin:22px 0 4px"><a href="${esc(link)}" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700">${esc(botao)}</a></p>
 <p style="margin:18px 0 0;font-size:14px">${pt ? "Se for urgente, ligue" : "急ぎのときは、お電話ください"}：<a href="tel:+819099471661"><b>090-9947-1661</b></a></p>
@@ -103,7 +103,7 @@ async function emailConfirmacao(para: string, idioma: string, protocolo: string,
     auth: { user: REMETENTE, pass: senha.replace(/\s+/g, "") },
   });
   await transporte.sendMail({
-    from: `"HELP – FJU JAPAN" <${REMETENTE}>`, to: para, subject: assunto, html,
+    from: `"HELP" <${REMETENTE}>`, to: para, subject: assunto, html,
     text: `${assunto}\n${pt ? "Protocolo" : "受付番号"}: ${protocolo}\n${link}`,
   });
 }

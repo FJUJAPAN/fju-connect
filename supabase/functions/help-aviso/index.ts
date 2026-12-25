@@ -2,7 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 import nodemailer from "npm:nodemailer@6.9.16";
 
-// HELP – FJU JAPAN — avisos por e-mail (Gmail SMTP) e notificação push.
+// HELP — avisos por e-mail (Gmail SMTP) e notificação push.
 // Chamado só pelo banco (triggers das RPCs e pg_cron), com o segredo do agendador.
 // Nenhum aviso leva o texto da conversa.
 // Eventos:
@@ -34,7 +34,7 @@ function esc(s: unknown) {
 function layout(titulo: string, corpo: string, link: string, botao: string, rodape: string) {
   return `<!doctype html><html><body style="margin:0;background:#fffbea;font-family:system-ui,-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;color:#1d1d1f">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px">
-<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP – FJU JAPAN</div>
+<div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP</div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:22px 20px;border:1px solid #f1e3a8;border-top:0">
 <h2 style="margin:0 0 12px;font-size:19px">${esc(titulo)}</h2>${corpo}
 <p style="margin:22px 0 4px"><a href="${esc(link)}" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700">${esc(botao)}</a></p>
@@ -51,7 +51,7 @@ async function enviarEmailOuFalhar(para: string[], assunto: string, html: string
   });
   let n = 0;
   for (const destino of [...new Set(para)]) {
-    await transporte.sendMail({ from: `"HELP – FJU JAPAN" <${REMETENTE}>`, to: destino, subject: assunto, html, text: texto });
+    await transporte.sendMail({ from: `"HELP" <${REMETENTE}>`, to: destino, subject: assunto, html, text: texto });
     n++;
   }
   return n;
@@ -68,7 +68,7 @@ async function push(admin: Admin, ids: string[], corpo: string, url: string, tag
   const { data: aparelhos } = await admin.from("fju_push_inscricoes").select("endpoint, p256dh, auth_key").eq("ativo", true).in("usuario_id", ids);
   if (!aparelhos?.length) return 0;
   webpush.setVapidDetails("mailto:" + REMETENTE, pub, priv);
-  const payload = JSON.stringify({ title: "HELP – FJU JAPAN", body: corpo, url, tag });
+  const payload = JSON.stringify({ title: "HELP", body: corpo, url, tag });
   let n = 0;
   for (const a of aparelhos) {
     try {
@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
 
     if (evento === "teste_email") {
       try {
-        const n = await enviarEmailOuFalhar([REMETENTE], "HELP – FJU JAPAN · Teste de envio",
+        const n = await enviarEmailOuFalhar([REMETENTE], "HELP · Teste de envio",
           layout("Teste de envio", "<p>Os avisos do HELP estão funcionando.</p>", PAINEL, "Abrir painel HELP", "Este e-mail é automático."),
           "Os avisos do HELP estão funcionando.");
         return Response.json({ sucesso: true, enviados: n });

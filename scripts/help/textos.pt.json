@@ -3,22 +3,22 @@
   "htmlLang": "pt-BR",
   "ogLocale": "pt_BR",
   "base": "/help/pt/",
-  "marca": "HELP – FJU JAPAN",
+  "marca": "HELP",
   "nav": {
     "consulta": "Quero conversar",
     "acompanhar": "Ver resposta",
     "inicio": "Início do HELP"
   },
   "landing": {
-    "title": "Atendimento gratuito em português no Japão | HELP – FJU JAPAN",
-    "description": "Passando por algo difícil e sem ter com quem conversar? O HELP – FJU JAPAN é um atendimento gratuito para jovens que vivem no Japão. Envie sua mensagem sem precisar se identificar.",
+    "title": "Atendimento gratuito em português no Japão | HELP",
+    "description": "Passando por algo difícil e sem ter com quem conversar? O HELP é um atendimento gratuito para jovens que vivem no Japão. Envie sua mensagem sem precisar se identificar.",
     "h1": "Você não precisa passar por isso sozinho.<br>O HELP ouve você.",
     "h1Texto": "Você não precisa passar por isso sozinho. O HELP ouve você.",
     "subtitulo": "Atendimento gratuito e anônimo para jovens que vivem no Japão.",
     "botao": "Quero conversar (grátis)",
     "botao2": "Ver minha resposta",
     "sobreTitulo": "O que é o HELP",
-    "sobre": "O HELP – FJU JAPAN é um espaço para conversar sobre o que pesa no seu dia a dia: escola, trabalho, família, amizades e a vida no Japão. Jovens japoneses e estrangeiros podem usar. Não precisa de cadastro nem login.",
+    "sobre": "O HELP é um espaço para conversar sobre o que pesa no seu dia a dia: escola, trabalho, família, amizades e a vida no Japão. Jovens japoneses e estrangeiros podem usar. Não precisa de cadastro nem login.",
     "temasTitulo": "Sobre o que você pode falar",
     "temas": [
       "Amizades, namoro e relacionamentos",
@@ -82,25 +82,25 @@
     "chamada": "O que você está sentindo importa.<br>Comece com uma frase só."
   },
   "rodape": {
-    "operador": "Organização: FJU JAPAN (projeto jovem com 23 polos no Japão)",
+    "operador": "Atendimento HELP",
     "contato": "Contato",
     "privacidade": "Política de privacidade",
     "connect": "FJU Connect"
   },
   "consulta": {
-    "title": "Quero conversar | HELP – FJU JAPAN (gratuito e anônimo)",
-    "description": "Formulário do HELP – FJU JAPAN. Envie sua mensagem sem cadastro e sem se identificar. É gratuito.",
+    "title": "Quero conversar | HELP (gratuito e anônimo)",
+    "description": "Formulário do HELP. Envie sua mensagem sem cadastro e sem se identificar. É gratuito.",
     "h1": "Quero conversar",
     "intro": "Escreva do seu jeito o que você está passando. Não precisa colocar seu nome."
   },
   "acompanhar": {
-    "title": "Ver resposta | HELP – FJU JAPAN",
-    "description": "Confira a resposta do HELP – FJU JAPAN com o seu protocolo e a sua chave.",
+    "title": "Ver resposta | HELP",
+    "description": "Confira a resposta do HELP com o seu protocolo e a sua chave.",
     "h1": "Ver resposta"
   },
   "privacidade": {
-    "title": "Política de privacidade | HELP – FJU JAPAN",
-    "description": "Quais informações o HELP – FJU JAPAN recebe e como elas são tratadas.",
+    "title": "Política de privacidade | HELP",
+    "description": "Quais informações o HELP recebe e como elas são tratadas.",
     "h1": "Política de privacidade",
     "atualizado": "Em vigor desde 17/12/2026, atualizada em 25/12/2026",
     "secoes": [
@@ -150,8 +150,8 @@
       [
         "Quem é o responsável",
         [
-          "O atendimento é mantido pela FJU JAPAN, grupo jovem da Igreja Universal.",
-          "O endereço e o nome do representante são informados sem demora a quem pedir."
+          "O atendimento é mantido pela pessoa responsável pelo HELP.",
+          "O nome e o endereço do responsável são informados sem demora a quem pedir."
         ]
       ],
       [
