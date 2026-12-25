@@ -234,3 +234,4 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"]
 .saida{border:3px solid #1d1d1f;border-radius:22px;padding:24px 20px;width:min(92vw,420px);text-align:center}
 .saida::backdrop{background:#0008}.saida .btn{margin-top:10px}.saida h2{margin:0 0 8px;font-size:20px}.saida h2::before{display:none}
 .publicacao{margin:14px 0}.publicacao h2{margin:0;font-size:19px}article p{overflow-wrap:anywhere}
+.digitando{display:inline-flex;gap:5px;padding:6px 2px}.digitando i{width:8px;height:8px;border-radius:50%;background:#8b94a3;animation:digitar 1.2s infinite ease-in-out}.digitando i:nth-child(2){animation-delay:.2s}.digitando i:nth-child(3){animation-delay:.4s}@keyframes digitar{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.digitando i{animation:none}}
