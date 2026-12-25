@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-12";
+const VERSAO = "20261225-13";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 

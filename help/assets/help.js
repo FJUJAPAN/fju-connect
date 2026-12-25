@@ -25,7 +25,7 @@ const T = {
     emailEnviado: "入力したメールアドレスに、受付番号と相談の画面を開くリンクを送りました。メールが見つからない場合は、迷惑メールフォルダも確認してください。",
     membroEnviado: "あなたの相談はFJU Connectのアカウントに保存されました。",
     estados: { novo: "受付済み", em_atendimento: "対応中", aguardando_pessoa: "返信あり", encerrado: "終了" },
-    voce: "あなた", responder: "メッセージを送る", enviar: "送信", carregando: "読み込み中…",
+    voce: "あなた", escrevendo: "入力中…", responder: "メッセージを送る", enviar: "送信", carregando: "読み込み中…",
     encerrado: "この相談は終了しています。メッセージを送ると、また相談を続けられます。", novas: "件の新しい返信",
     vazio: "まだ返信はありません。返信が届くとここに表示されます。お知らせメールが届かないときは、迷惑メールフォルダを確認するか、この端末でもう一度この画面を開いてください。", outro: "別の相談を開く",
   },
@@ -44,7 +44,7 @@ const T = {
     emailEnviado: "We sent the reference number and link to your e-mail. Check your spam folder if you can't find it.",
     membroEnviado: "Your conversation is saved in your FJU Connect account.",
     estados: { novo: "Received", em_atendimento: "In progress", aguardando_pessoa: "Replied", encerrado: "Closed" },
-    voce: "You", responder: "Send a message", enviar: "Send", carregando: "Loading…",
+    voce: "You", escrevendo: "Typing…", responder: "Send a message", enviar: "Send", carregando: "Loading…",
     encerrado: "This conversation was closed. If you send a message, it continues.", novas: "new reply(ies)",
     vazio: "No reply yet. When HELP answers, it will appear here. If you do not see our e-mail, check your spam folder or open this page again on this device.", outro: "Open another conversation",
   },
@@ -63,7 +63,7 @@ const T = {
     emailEnviado: "Enviamos o protocolo e o link da conversa para o seu e-mail. Se não encontrar, confira a caixa de spam.",
     membroEnviado: "Sua conversa ficou salva na sua conta do FJU Connect.",
     estados: { novo: "Recebida", em_atendimento: "Em atendimento", aguardando_pessoa: "Respondida", encerrado: "Encerrada" },
-    voce: "Você", responder: "Enviar mensagem", enviar: "Enviar", carregando: "Carregando…",
+    voce: "Você", escrevendo: "Escrevendo…", responder: "Enviar mensagem", enviar: "Enviar", carregando: "Carregando…",
     encerrado: "Esta conversa foi encerrada. Se você enviar uma mensagem, ela continua.", novas: "resposta(s) nova(s)",
     vazio: "Ainda não há resposta. Quando a equipe responder, ela aparece aqui. Se o e-mail de aviso não chegar, olhe a caixa de spam ou abra esta página de novo neste aparelho.", outro: "Abrir outra conversa",
   },
@@ -144,7 +144,7 @@ async function iniciarConsulta() {
   const form = $("#form-help"), erro = $("#form-erro"), inicio = $("#chat-inicio"), apagar = $("#chat-apagar");
   const texto = form.elements.texto, continuar = $("#chat-continuar"), dados = $("#chat-dados"), previa = $("#chat-previa");
   const enviarBotao = form.querySelector('button[type="submit"]');
-  let membro = false, tokenTs = "", widget, pedido = false, escolha = "";
+  let membro = false, tokenTs = "", widget, pedido = false, escolha = "", digitacao;
   const resposta = $("#chat-resposta"), menu = $("#chat-menu");
   // A opção escolhida vai na primeira linha da mensagem, para quem atende ver.
   const mensagem = () => [escolha ? `【${escolha}】` : "", texto.value.trim()].filter(Boolean).join("\n");
@@ -227,10 +227,18 @@ async function iniciarConsulta() {
     abrirChat();
     escolha = botao.textContent;
     menu.querySelectorAll("[data-opcao]").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
-    resposta.textContent = botao.dataset.resposta;
+    // A resposta automática chega como numa conversa: "escrevendo…" por 4 segundos.
+    clearTimeout(digitacao);
+    dados.hidden = true;
+    mostrarPrevia();
+    resposta.replaceChildren(el("span", { class: "digitando", role: "img", "aria-label": T.escrevendo }, el("i"), el("i"), el("i")));
     resposta.hidden = false;
-    pedirDados();
     resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    digitacao = setTimeout(() => {
+      resposta.textContent = botao.dataset.resposta;
+      pedirDados();
+      resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 4000);
   }
   // Veio do menu da página inicial (?o=...).
   const pedida = new URLSearchParams(location.search).get("o");
