@@ -31,9 +31,9 @@
     ],
     "passosTitulo": "How it works",
     "passos": [
-      "Tap \"Talk to us\", write your message and add your e-mail. You don't need to give your name.",
-      "You get a confirmation e-mail. Its button opens your conversation whenever you like.",
-      "When HELP replies, you get an e-mail and can continue the conversation."
+      "Tap \"Talk to us\", write your message. You don't need to give your name or e-mail.",
+      "On the same device the conversation opens for 7 days. If you add an e-mail you also get a confirmation.",
+      "The reply from HELP appears in the conversation. With an e-mail you also get a notice."
     ],
     "confiancaTitulo": "Why you can trust us",
     "confianca": [
@@ -56,7 +56,7 @@
       ],
       [
         "Do I need to sign up or log in?",
-        "No. An e-mail address is enough. FJU Connect members can also log in."
+        "No. You can write without an account or an e-mail. FJU Connect members can also log in."
       ],
       [
         "I'm not Japanese. Can I use it?",
@@ -64,7 +64,7 @@
       ],
       [
         "When will I get a reply?",
-        "Messages are answered in order, so it may take some time. You get an e-mail when there is a reply."
+        "Messages are answered in order, so it may take some time. If you add an e-mail, you are told when there is a reply."
       ],
       [
         "Who reads my messages?",
@@ -72,7 +72,7 @@
       ],
       [
         "I lost my reference number.",
-        "No problem. The button in your e-mail opens the conversation at any time."
+        "No problem. It opens on the same device for 7 days, or from the button in our e-mail if you gave one."
       ],
       [
         "Will you try to convert me to a religion?",
@@ -108,7 +108,7 @@
         "What we receive",
         [
           "Your message and its topic.",
-          "E-mail address (required without login): used to send your conversation link and reply notices.",
+          "E-mail address (optional): used to send your conversation link and reply notices.",
           "Anything you choose to add: nickname, age range and prefecture.",
           "If you send while logged in to FJU Connect: the link to your account. If you choose not to identify yourself, staff do not see your name."
         ]

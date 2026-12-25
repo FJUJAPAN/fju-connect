@@ -31,9 +31,9 @@
     ],
     "passosTitulo": "Como funciona",
     "passos": [
-      "Toque em \"Quero conversar\", informe seu e-mail e escreva sua mensagem. Não precisa colocar seu nome.",
-      "Você recebe um e-mail de confirmação. O botão desse e-mail abre a sua conversa quando quiser.",
-      "Quando a equipe HELP responder, você recebe um aviso por e-mail e continua a conversa por ali."
+      "Toque em \"Quero conversar\", escreva sua mensagem. Não precisa colocar nome nem e-mail.",
+      "No mesmo aparelho, a conversa abre por 7 dias. Quem informar e-mail também recebe uma confirmação.",
+      "A resposta do HELP aparece na conversa. Com e-mail, você também recebe um aviso."
     ],
     "confiancaTitulo": "Por que você pode confiar",
     "confianca": [
@@ -56,7 +56,7 @@
       ],
       [
         "Preciso de cadastro ou login?",
-        "Não. Basta informar um e-mail. Quem é membro do FJU Connect também pode entrar e enviar pela My Page."
+        "Não. Dá para escrever sem cadastro e sem e-mail. Quem é membro do FJU Connect também pode entrar e enviar pela My Page."
       ],
       [
         "Sou estrangeiro. Posso usar?",
@@ -64,7 +64,7 @@
       ],
       [
         "Quando recebo a resposta?",
-        "A equipe responde por ordem de chegada. Dependendo do caso, pode levar algum tempo. Quando houver resposta, você recebe um aviso por e-mail."
+        "A equipe responde por ordem de chegada. Dependendo do caso, pode levar algum tempo. Quem informar e-mail recebe um aviso quando houver resposta."
       ],
       [
         "Quem lê minhas mensagens?",
@@ -72,7 +72,7 @@
       ],
       [
         "Perdi meu protocolo. E agora?",
-        "Sem problema. O botão do e-mail de confirmação ou do aviso de resposta abre a sua conversa a qualquer momento."
+        "Sem problema. No mesmo aparelho ela abre por 7 dias; quem informou e-mail também pode abrir pelo botão do e-mail."
       ],
       [
         "Vão tentar me converter a alguma religião?",
@@ -108,7 +108,7 @@
         "O que recebemos",
         [
           "O texto da sua mensagem e o tipo de assunto.",
-          "E-mail (obrigatório): usado para enviar o link da sua conversa e avisar quando houver resposta.",
+          "E-mail (opcional): usado para enviar o link da sua conversa e avisar quando houver resposta.",
           "O que você quiser informar: apelido, faixa de idade e província onde mora.",
           "Se você enviar logado no FJU Connect: a ligação com a sua conta. Se escolher \"não me identificar\", a equipe não vê o seu nome."
         ]

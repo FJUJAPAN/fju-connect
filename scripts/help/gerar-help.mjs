@@ -8,9 +8,12 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-14";
+const VERSAO = "20261227-1";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
+const HORARIO = ""; // horário em que as respostas costumam sair, no Japão. Vazio = não mostra.
+const QUANDO = { ja: (h) => `返信はおもに${h}（日本時間）です`, pt: (h) => `Costumo responder das ${h} (Japão)`, en: (h) => `Replies usually go out ${h} (Japan time)` };
+const horario = (lang) => HORARIO ? QUANDO[lang](HORARIO) : "";
 
 const T = {
   ja: JSON.parse(readFileSync(join(RAIZ, "scripts/help/textos.ja.json"), "utf8")),
@@ -26,8 +29,8 @@ const F = {
   ja: {
     tema: "相談の種類", escolha: "選んでください", mensagem: "メッセージ", mensagemAjuda: "4000文字まで",
     opcionalTitulo: "任意の項目（書かなくても大丈夫です）", apelido: "ニックネーム", faixa: "年代", provincia: "お住まいの都道府県",
-    naoInformar: "答えない", email: "メールアドレス（必須）",
-    emailAjuda: "相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。",
+    naoInformar: "答えない", email: "メールアドレス（任意）",
+    emailAjuda: "入力すると、返信が届いたときにお知らせします。空欄でも送れます。名前は必要ありません。",
     consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します（健康や信仰など、書いた内容を相談のために取り扱うことを含みます）", enviar: "送信する",
     membroTitulo: "FJU Connectにログイン中です", membroSim: "名前を出して相談する", membroNao: "名前を出さずに相談する",
     membroAjuda: "名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。",
@@ -36,14 +39,14 @@ const F = {
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
     pular: "選ばずに書く", anterior: "前の会話を開く", saidaTitulo: "本当に話さなくて大丈夫ですか？", saidaTexto: "一言だけでも大丈夫です。いつでも戻ってきてください。", saidaConversar: "話してみる", saidaSair: "今はやめておく", urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
     chatOla: "こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。", chatEscreva: "メッセージを入力",
-    chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
+    chatQuase: "あと少しです。内容を確認して送ってください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
     loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
   },
   en: {
     tema: "Topic", escolha: "Choose one", mensagem: "Message", mensagemAjuda: "Up to 4000 characters",
     opcionalTitulo: "Optional (you can leave this empty)", apelido: "Nickname", faixa: "Age", provincia: "Prefecture",
-    naoInformar: "Prefer not to say", email: "E-mail (required)",
-    emailAjuda: "We send your conversation link to this address and let you know when there is a reply. Your name is not needed.",
+    naoInformar: "Prefer not to say", email: "E-mail (optional)",
+    emailAjuda: "If you add it, we tell you when there is a reply. You can leave it empty. Your name is not needed.",
     consentimento: "I agree to the <a href=\"{priv}\">privacy policy</a>, including the use of what I write about health or faith to support me", enviar: "Send",
     membroTitulo: "You are logged in to FJU Connect", membroSim: "Send with my name", membroNao: "Send without identifying myself",
     membroAjuda: "If you send without identifying yourself, staff will not see your name.",
@@ -52,14 +55,14 @@ const F = {
     semJs: "Please enable JavaScript to use this page.",
     pular: "Write without choosing", anterior: "Open my previous conversation", saidaTitulo: "Are you sure you don't want to talk?", saidaTexto: "One sentence is enough. You can come back any time.", saidaConversar: "I want to talk", saidaSair: "Not now", urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
     chatOla: "Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.", chatEscreva: "Write your message",
-    chatQuase: "Almost there. So the reply can reach you:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
+    chatQuase: "Almost there. Check and send:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
     loginBotao: "FJU Connect member? Log in", loginEmail: "E-mail", loginSenha: "Password", loginEntrar: "Log in",
   },
   pt: {
     tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
     opcionalTitulo: "Opcional (não precisa preencher)", apelido: "Apelido", faixa: "Idade", provincia: "Província onde mora",
-    naoInformar: "Prefiro não dizer", email: "E-mail (obrigatório)",
-    emailAjuda: "Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.",
+    naoInformar: "Prefiro não dizer", email: "E-mail (opcional)",
+    emailAjuda: "Se informar, avisamos quando houver resposta. Pode deixar em branco. Seu nome não é necessário.",
     consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>, inclusive com o uso do que eu escrever sobre saúde ou fé para me atender", enviar: "Enviar",
     membroTitulo: "Você está logado no FJU Connect", membroSim: "Enviar com meu nome", membroNao: "Enviar sem me identificar",
     membroAjuda: "Se você enviar sem se identificar, a equipe não vê o seu nome.",
@@ -68,7 +71,7 @@ const F = {
     semJs: "Para usar esta página, ative o JavaScript.",
     pular: "Escrever sem escolher", anterior: "Abrir minha conversa anterior", saidaTitulo: "Você tem certeza que não quer conversar?", saidaTexto: "Pode ser só uma frase. E você pode voltar quando quiser.", saidaConversar: "Quero conversar", saidaSair: "Agora não", urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
     chatOla: "Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.", chatEscreva: "Escreva sua mensagem",
-    chatQuase: "Falta pouco. Para a resposta chegar até você:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
+    chatQuase: "Falta pouco. Confira e envie:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
     loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
   },
 };
@@ -213,6 +216,7 @@ function landing(lang) {
         <a class="btn btn-principal" href="${t.base}consulta/">${esc(L.botao)}</a>
         <a class="btn btn-secundario" href="${t.base}acompanhar/">${esc(L.botao2)}</a>
       </div>
+      ${horario(lang) ? `<p class="sub">${esc(horario(lang))}</p>` : ""}
       ${urgente(lang)}
     </div>
     <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span></div></div>
@@ -281,7 +285,7 @@ function consulta(lang) {
 <section class="chat" hidden>
   <div class="chat-topo">
     <span class="chat-avatar" aria-hidden="true">H</span>
-    <div class="chat-nome"><b>HELP</b><small>${esc(f.chatSub)}</small></div>
+    <div class="chat-nome"><b>HELP</b><small>${esc(horario(lang) || f.chatSub)}</small></div>
     <button id="chat-apagar" class="chat-link" type="button" hidden>${esc(f.chatApagar)}</button>
   </div>
   <p class="chat-urgente">${esc(f.urgente)} <a href="${TEL_LINK}"><b>${TEL}</b></a>　${esc(f.urgenteNota)}</p>
@@ -304,7 +308,7 @@ function consulta(lang) {
           <p class="ajuda">${esc(f.membroAjuda)}</p>
         </div>
         <div class="so-publico">
-          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email">
             <small class="ajuda">${esc(f.emailAjuda)}</small></label>
         </div>
         <details class="chat-mais"><summary>${esc(f.opcionalTitulo)}</summary>

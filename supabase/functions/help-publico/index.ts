@@ -4,7 +4,7 @@ import nodemailer from "npm:nodemailer@6.9.16";
 // HELP — porta de entrada do visitante sem login.
 // O navegador nunca acessa o banco direto: esta função valida tudo e chama as RPCs com service_role.
 // Ações (POST JSON):
-//   { acao: "abrir", turnstile, tema, texto, email, apelido?, idioma?, faixa_etaria?, provincia? }  (e-mail obrigatório)
+//   { acao: "abrir", turnstile, tema, texto, email?, apelido?, idioma?, faixa_etaria?, provincia? }
 //       → { protocolo, chave }   (a chave só existe nesta resposta; o banco guarda apenas o hash)
 //   { acao: "conversa",  protocolo, chave }          → conversa (sem notas internas)
 //   { acao: "responder", protocolo, chave, texto }   → conversa atualizada
@@ -147,8 +147,7 @@ Deno.serve(async (req) => {
       const apelido = opcional(c.apelido, 40);
       const provincia = opcional(c.provincia, 20);
       const email = opcional(c.email, 254);
-      if (!email) return resposta(origem, { erro: "email_obrigatorio" }, 400);
-      if (!msg || apelido === undefined || provincia === undefined || email === undefined || !EMAIL_RE.test(email)) {
+      if (!msg || apelido === undefined || provincia === undefined || email === undefined || (email !== null && !EMAIL_RE.test(email))) {
         return resposta(origem, { erro: "dados_invalidos" }, 400);
       }
       const { data, error } = await admin.rpc("help_publico_abrir", {

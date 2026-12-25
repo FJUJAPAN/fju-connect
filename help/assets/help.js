@@ -11,7 +11,8 @@ const SALVOS = "help-fju-casos";
 
 const T = {
   ja: {
-    obrigatorio: "相談の種類とメッセージを入力してください。", login: "メールアドレスまたはパスワードが正しくありません。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
+    obrigatorio: "相談の種類とメッセージを入力してください。", login: "メールアドレスまたはパスワードが正しくありません。", email_invalido: "メールアドレスの形を確認してください。空欄のままでも送れます。",
+    semEmail: "返信はこの画面に表示されます。この端末で7日以内に開いてください。別の端末で見るには、リンクを保存してください。", consentimento: "プライバシーポリシーへの同意が必要です。",
     turnstile: "確認が終わるまで少し待ってから、もう一度送信してください。", enviando: "送信中…",
     limite: "短い時間に送信が多すぎます。しばらくしてからもう一度お試しください。",
     turnstile_invalido: "確認に失敗しました。ページを再読み込みして、もう一度お試しください。",
@@ -30,7 +31,8 @@ const T = {
     vazio: "まだ返信はありません。返信が届くとここに表示されます。お知らせメールが届かないときは、迷惑メールフォルダを確認するか、この端末でもう一度この画面を開いてください。", outro: "別の相談を開く",
   },
   en: {
-    obrigatorio: "Choose a topic and write your message.", login: "Wrong e-mail or password.", email_obrigatorio: "Enter your e-mail. That is how you get the conversation link and reply notices.", consentimento: "You need to agree to the privacy policy.",
+    obrigatorio: "Choose a topic and write your message.", login: "Wrong e-mail or password.", email_invalido: "Please check the e-mail address. You can also leave it empty.",
+    semEmail: "The reply will appear here. Open this page on this device within 7 days. To read it on another device, save the link.", consentimento: "You need to agree to the privacy policy.",
     turnstile: "Wait for the check to finish and send again.", enviando: "Sending…",
     limite: "Too many messages in a short time. Please try again later.",
     turnstile_invalido: "The check failed. Reload the page and try again.",
@@ -49,7 +51,8 @@ const T = {
     vazio: "No reply yet. When HELP answers, it will appear here. If you do not see our e-mail, check your spam folder or open this page again on this device.", outro: "Open another conversation",
   },
   pt: {
-    obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
+    obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_invalido: "Confira o e-mail digitado. Você também pode deixar em branco.",
+    semEmail: "A resposta aparece aqui. Volte neste aparelho em até 7 dias. Para ver em outro aparelho, guarde o link.", consentimento: "É preciso concordar com a política de privacidade.",
     turnstile: "Espere a verificação terminar e envie de novo.", enviando: "Enviando…",
     limite: "Muitos envios em pouco tempo. Tente de novo daqui a pouco.",
     turnstile_invalido: "A verificação falhou. Recarregue a página e tente de novo.",
@@ -218,6 +221,16 @@ async function iniciarConsulta() {
     } catch (e) { mostrarErro($("#antes").hidden ? erro : anteriorErro, e.message); }
   }
 
+  // Sem e-mail, o link é a única forma de abrir a conversa em outro aparelho.
+  function avisarSemEmail(link) {
+    const botao = el("button", { type: "button", class: "btn btn-secundario", text: T.copiar });
+    botao.onclick = async () => {
+      try { await navigator.clipboard.writeText(link); botao.textContent = T.copiado; }
+      catch { window.prompt(T.link, link); }
+    };
+    $("#conversa").prepend(el("div", { class: "aviso sem-email" }, el("p", { text: T.semEmail }), botao));
+  }
+
   function mostrarPrevia() {
     previa.textContent = mensagem();
     previa.hidden = !previa.textContent;
@@ -280,7 +293,7 @@ async function iniciarConsulta() {
     const d = Object.fromEntries(new FormData(form));
     d.texto = mensagem();
     if (!d.texto) return mostrarErro(erro, "obrigatorio");
-    if (!membro && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || "").trim())) return mostrarErro(erro, "email_obrigatorio");
+    if (!membro && d.email?.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) return mostrarErro(erro, "email_invalido");
     if (!form.elements.consentimento.checked) return mostrarErro(erro, "consentimento");
     if (!membro && !tokenTs) return mostrarErro(erro, "turnstile");
     const rotulo = enviarBotao.textContent;
@@ -301,6 +314,7 @@ async function iniciarConsulta() {
         });
         salvar(r.protocolo, r.chave);
         await retomar({ p: r.protocolo, k: r.chave });
+        if (!d.email?.trim()) avisarSemEmail(`${location.origin}${BASE}acompanhar/#p=${r.protocolo}&k=${r.chave}`);
         // Se a leitura falhar logo após o envio, a pessoa ainda recebe o link.
         if (!inicio.hidden) location.href = `${BASE}acompanhar/#p=${r.protocolo}&k=${r.chave}`;
       }
