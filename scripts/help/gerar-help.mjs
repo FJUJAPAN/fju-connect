@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-11";
+const VERSAO = "20261225-12";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -151,7 +151,7 @@ function rodape(lang) {
     <p>${esc(t.rodape.operador)}</p>
     <p>${esc(t.rodape.contato)}：<a href="${TEL_LINK}">${TEL}</a></p>
     <p class="rodape-links">${LINGUAS.filter((l) => l !== lang).map((l) => `<a href="${T[l].base}" hreflang="${T[l].htmlLang}" lang="${T[l].htmlLang}">${NOMES[l]}</a>`).join("")}</p>
-    <p class="rodape-links"><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a></p>
+    <p class="rodape-links"><a href="/help/mensagens/">${{ ja: "メッセージ", pt: "Mensagens", en: "Messages" }[lang]}</a><a href="${t.base}privacidade/">${esc(t.rodape.privacidade)}</a></p>
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
@@ -377,6 +377,53 @@ function gravar(rel, conteudo) {
   console.log("ok", rel);
 }
 
+// Molde das páginas de mensagens: mesmo cabeçalho e rodapé, preenchidos no servidor (api/help-mensagens.js).
+const molde = cabeca("ja", "mensagens", { title: "{{TITULO}}", description: "{{DESCRICAO}}" })
+  .replace(/<link rel="alternate"[^>]*>\s*/g, "")
+  .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="{{URL}}">\n  {{ROBOTS}}')
+  .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="{{URL}}">')
+  .replace("</head>", "{{JSONLD}}\n</head>") + "\n" + topo("ja", "mensagens") +
+  `\n<section class="pagina">\n  <div class="pagina-in">\n{{CORPO}}\n    ${urgente("ja")}\n  </div>\n</section>\n` + rodape("ja");
+gravar("api/_help-molde.js", `// Gerado por scripts/help/gerar-help.mjs — não editar à mão.\nexport const MOLDE = ${JSON.stringify(molde)};\n`);
+
+// Tela privada de escrita (fora do Google).
+gravar("help/escrever/index.html", cabeca("pt", "escrever", { title: "Escrever | HELP", description: "Área de quem cuida do HELP.", indexar: false })
+  .replace(/<link rel="canonical"[^>]*>\s*/, "") + `
+<body>
+<main class="pagina">
+  <div class="pagina-in">
+    <h1>Escrever uma mensagem</h1>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <section id="entrar" hidden>
+      <form id="form-entrar" class="form cartao" method="post">
+        <label class="campo"><span>E-mail da conta Nacional</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>Senha</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-escuro btn-largo" type="submit">Entrar</button>
+      </form>
+    </section>
+    <section id="editor" hidden>
+      <form id="form-texto" class="form cartao" method="post">
+        <label class="campo"><span>Idioma do texto</span><select name="idioma"><option value="ja">日本語</option><option value="pt">Português</option><option value="en">English</option></select></label>
+        <label class="campo"><span>Título</span><input name="titulo" maxlength="120" required></label>
+        <label class="campo"><span>Texto</span><textarea name="texto" rows="12" maxlength="8000" required></textarea>
+          <small class="ajuda">Deixe uma linha em branco entre os parágrafos. Não cite método, local ou caso de suicídio, e não conte nada que identifique alguém que pediu ajuda.</small></label>
+        <button class="btn btn-escuro btn-largo" type="submit">Publicar</button>
+        <button id="rascunho" class="btn btn-secundario btn-largo" type="button">Salvar rascunho</button>
+        <button id="tirar" class="btn btn-secundario btn-largo" type="button" hidden>Tirar do site</button>
+      </form>
+      <p><a id="postar-x" class="btn btn-principal btn-largo" target="_blank" rel="noopener" hidden>Postar no X</a></p>
+      <p><a id="ver" hidden>Ver a página publicada</a></p>
+      <p><button id="novo" class="btn btn-secundario btn-largo" type="button">Escrever outro</button></p>
+      <h2>Seus textos</h2>
+      <div id="lista" class="menu"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="/help/assets/escrever.js?v=${VERSAO}"></script>
+</body>
+</html>
+`);
+
 for (const lang of LINGUAS) {
   const pasta = lang === "ja" ? "help" : `help/${lang}`;
   gravar(`${pasta}/index.html`, landing(lang));
@@ -394,6 +441,7 @@ for (const p of paginas) {
     `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url("ja", p)}"/>`;
   for (const l of LINGUAS) entradas.push(`  <url><loc>${url(l, p)}</loc><lastmod>${hoje}</lastmod>\n${alt}\n  </url>`);
 }
+entradas.push(`  <url><loc>${DOMINIO}/help/mensagens/</loc></url>`);
 gravar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entradas.join("\n")}

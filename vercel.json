@@ -186,5 +186,12 @@
       "destination": "/help/pt/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/help/mensagens", "destination": "/api/help-mensagens" },
+    { "source": "/help/mensagens/", "destination": "/api/help-mensagens" },
+    { "source": "/help/mensagens/sitemap.xml", "destination": "/api/help-mensagens?sitemap=1" },
+    { "source": "/help/mensagens/:n(\\d+)", "destination": "/api/help-mensagens?n=:n" },
+    { "source": "/help/mensagens/:n(\\d+)/", "destination": "/api/help-mensagens?n=:n" }
   ]
 }
