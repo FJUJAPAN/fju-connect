@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-10">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-11">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Talk to us | HELP (free and anonymous)","url":"https://www.fju.jp/help/en/consulta/","inLanguage":"en","description":"HELP message form. Write without signing up or giving your name. It is free."}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -51,6 +51,8 @@
   <div class="pagina-in">
     <h1>Which is closest to how you feel?</h1>
     <p class="aviso urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>The call may not be answered right away.</small></p>
+    <p><button id="anterior" type="button" class="btn btn-escuro btn-largo" hidden>Open my previous conversation</button></p>
+    <p id="anterior-erro" class="erro" role="alert" hidden></p>
     <div id="chat-menu" class="menu">
       <button type="button" class="opcao" data-opcao="conversar" data-resposta="Sure. Say whatever you like.">I just want to talk</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Thank you for saying it. If you feel in danger right now, call 090-9947-1661. The call may not be answered right away.">I have questions about wanting to die</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Your own words are fine. Take your time.">I want to talk with someone who understands me</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="It doesn't need to be tidy. Write it as it comes.">I need to let it out</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="All right. If you tell me a little about how you are, the word will be for you.">I need a word</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="All right. Tell me what happened, as much as you can.">I want some words of encouragement</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="You don't need to know why. Tell me what it feels like.">I feel empty inside</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="I'm glad you came. Tell it little by little.">I want help</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="It's okay not to know. We can work it out together.">I don't know what I want, but I need help</button>
     </div>
@@ -136,6 +138,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-10"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-11"></script>
 </body>
 </html>
