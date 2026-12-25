@@ -227,18 +227,22 @@ async function iniciarConsulta() {
     abrirChat();
     escolha = botao.textContent;
     menu.querySelectorAll("[data-opcao]").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
-    // A resposta automática chega como numa conversa: "escrevendo…" por 4 segundos.
+    // Como numa conversa: 2 segundos de pausa, "escrevendo…" por 4 segundos e então a resposta.
     clearTimeout(digitacao);
     dados.hidden = true;
+    resposta.hidden = true;
     mostrarPrevia();
-    resposta.replaceChildren(el("span", { class: "digitando", role: "img", "aria-label": T.escrevendo }, el("i"), el("i"), el("i")));
-    resposta.hidden = false;
-    resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    previa.scrollIntoView({ behavior: "smooth", block: "nearest" });
     digitacao = setTimeout(() => {
-      resposta.textContent = botao.dataset.resposta;
-      pedirDados();
+      resposta.replaceChildren(el("span", { class: "digitando", role: "img", "aria-label": T.escrevendo }, el("i"), el("i"), el("i")));
+      resposta.hidden = false;
       resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, 4000);
+      digitacao = setTimeout(() => {
+        resposta.textContent = botao.dataset.resposta;
+        pedirDados();
+        resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 4000);
+    }, 2000);
   }
   // Veio do menu da página inicial (?o=...).
   const pedida = new URLSearchParams(location.search).get("o");
