@@ -144,12 +144,15 @@ async function iniciarConsulta() {
   const form = $("#form-help"), erro = $("#form-erro"), inicio = $("#chat-inicio"), apagar = $("#chat-apagar");
   const texto = form.elements.texto, continuar = $("#chat-continuar"), dados = $("#chat-dados"), previa = $("#chat-previa");
   const enviarBotao = form.querySelector('button[type="submit"]');
-  let membro = false, tokenTs = "", widget, pedido = false;
+  let membro = false, tokenTs = "", widget, pedido = false, escolha = "";
+  const resposta = $("#chat-resposta"), menu = $("#chat-menu");
+  // A opção escolhida vai na primeira linha da mensagem, para quem atende ver.
+  const mensagem = () => [escolha ? `【${escolha}】` : "", texto.value.trim()].filter(Boolean).join("\n");
   // Registrado antes de qualquer espera: o texto nunca segue pelo envio nativo do navegador.
   form.addEventListener("submit", enviarMensagem);
   texto.addEventListener("input", () => {
     crescer(texto);
-    if (!dados.hidden) previa.textContent = texto.value;
+    if (!dados.hidden) mostrarPrevia();
   });
 
   const virarMembro = async () => {
@@ -205,12 +208,33 @@ async function iniciarConsulta() {
     }
   }
 
+  function mostrarPrevia() {
+    previa.textContent = mensagem();
+    previa.hidden = !previa.textContent;
+  }
+  menu.querySelectorAll("[data-opcao]").forEach((b) => b.addEventListener("click", () => escolher(b)));
+  function escolher(botao) {
+    escolha = botao.textContent;
+    menu.querySelectorAll("[data-opcao]").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
+    resposta.textContent = botao.dataset.resposta;
+    resposta.hidden = false;
+    pedirDados();
+    resposta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // Veio do menu da página inicial (?o=...).
+  const pedida = new URLSearchParams(location.search).get("o");
+  const botaoPedido = [...menu.querySelectorAll("[data-opcao]")].find((b) => b.dataset.opcao === pedida);
+  if (botaoPedido && !inicio.hidden) escolher(botaoPedido);
+
   // Passo 2: a mensagem aparece como balão e pedimos o que falta.
   continuar.addEventListener("click", () => {
+    if (!mensagem()) return texto.focus();
+    pedirDados();
+    dados.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  function pedirDados() {
     erro.hidden = true;
-    if (!texto.value.trim()) return texto.focus();
-    previa.textContent = texto.value;
-    previa.hidden = false;
+    mostrarPrevia();
     dados.hidden = false;
     continuar.hidden = true;
     if (!membro && !pedido) {
@@ -224,15 +248,15 @@ async function iniciarConsulta() {
       };
       render();
     }
-    dados.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
+  }
 
   async function enviarMensagem(ev) {
     ev.preventDefault();
     if (enviarBotao.disabled) return;
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
-    if (!String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
+    d.texto = mensagem();
+    if (!d.texto) return mostrarErro(erro, "obrigatorio");
     if (!membro && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || "").trim())) return mostrarErro(erro, "email_obrigatorio");
     if (!form.elements.consentimento.checked) return mostrarErro(erro, "consentimento");
     if (!membro && !tokenTs) return mostrarErro(erro, "turnstile");

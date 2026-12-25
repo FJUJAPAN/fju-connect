@@ -294,5 +294,55 @@
     "Miyazaki",
     "Kagoshima",
     "Okinawa"
-  ]
+  ],
+  "menu": {
+    "titulo": "O que chega mais perto do que você sente?",
+    "opcoes": [
+      [
+        "conversar",
+        "Só quero conversar",
+        "Claro. Pode falar à vontade."
+      ],
+      [
+        "morrer",
+        "Tenho dúvidas sobre a vontade de morrer",
+        "Obrigado por dizer isso. Se você sentir que está em perigo agora, ligue 090-9947-1661. Pode acontecer de a ligação não ser atendida na hora."
+      ],
+      [
+        "entender",
+        "Quero conversar com alguém que me entenda",
+        "Do seu jeito está bom. Conte com calma."
+      ],
+      [
+        "desabafar",
+        "Quero desabafar",
+        "Não precisa estar organizado. Escreva como vier."
+      ],
+      [
+        "palavra",
+        "Preciso de uma palavra",
+        "Certo. Se contar um pouco de como você está, a palavra será para você."
+      ],
+      [
+        "motivacao",
+        "Quero uma palavra de motivação",
+        "Certo. Conte o que aconteceu, até onde conseguir."
+      ],
+      [
+        "vazio",
+        "Sinto um vazio por dentro",
+        "Não precisa saber o motivo. Conte como é esse vazio."
+      ],
+      [
+        "ajuda",
+        "Quero ajuda",
+        "Que bom que você veio. Pode contar aos poucos o que está acontecendo."
+      ],
+      [
+        "naosei",
+        "Não sei o que quero, mas preciso de ajuda",
+        "Tudo bem não saber. A gente descobre junto."
+      ]
+    ]
+  }
 }

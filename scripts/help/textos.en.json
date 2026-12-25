@@ -287,5 +287,55 @@
     "Miyazaki",
     "Kagoshima",
     "Okinawa"
-  ]
+  ],
+  "menu": {
+    "titulo": "Which is closest to how you feel?",
+    "opcoes": [
+      [
+        "conversar",
+        "I just want to talk",
+        "Sure. Say whatever you like."
+      ],
+      [
+        "morrer",
+        "I have questions about wanting to die",
+        "Thank you for saying it. If you feel in danger right now, call 090-9947-1661. The call may not be answered right away."
+      ],
+      [
+        "entender",
+        "I want to talk with someone who understands me",
+        "Your own words are fine. Take your time."
+      ],
+      [
+        "desabafar",
+        "I need to let it out",
+        "It doesn't need to be tidy. Write it as it comes."
+      ],
+      [
+        "palavra",
+        "I need a word",
+        "All right. If you tell me a little about how you are, the word will be for you."
+      ],
+      [
+        "motivacao",
+        "I want some words of encouragement",
+        "All right. Tell me what happened, as much as you can."
+      ],
+      [
+        "vazio",
+        "I feel empty inside",
+        "You don't need to know why. Tell me what it feels like."
+      ],
+      [
+        "ajuda",
+        "I want help",
+        "I'm glad you came. Tell it little by little."
+      ],
+      [
+        "naosei",
+        "I don't know what I want, but I need help",
+        "It's okay not to know. We can work it out together."
+      ]
+    ]
+  }
 }

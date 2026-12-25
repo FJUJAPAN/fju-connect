@@ -217,3 +217,12 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"]
 .chat-enviar:disabled{opacity:.4}
 .chat-corpo .msg small{color:#3d4a3a}
 .idiomas{display:flex;gap:14px;margin:0 0 14px;font-size:14px}.idiomas a{color:inherit}
+
+/* Menu de opções */
+.menu{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.chat-corpo .menu{align-self:stretch;grid-template-columns:1fr;flex:none}
+.menu-titulo{margin:4px 0 0;font-weight:800;font-size:14px}
+.opcao{font:inherit;font-weight:700;text-align:left;text-decoration:none;color:#1d1d1f;background:#fff;border:2px solid #D9CFA8;border-radius:16px;padding:12px 16px;cursor:pointer}
+.opcao:hover,.opcao:focus-visible,.opcao[aria-pressed="true"]{border-color:#1d1d1f;background:#FFF3C4}
+.chat-corpo>.msg{flex:none}
+.chat-corpo .opcao{padding:9px 14px;font-size:14px}.chat-corpo .menu{gap:6px}

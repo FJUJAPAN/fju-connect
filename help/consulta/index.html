@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-5">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -58,8 +58,11 @@
 
   <div id="chat-inicio" class="chat-area">
     <div class="chat-corpo">
-      <div class="msg equipe">こんにちは。ここで書いたことは、HELPの担当者が読んで返信します。自動の返事ではないので、少し待ってください。</div>
-      <div class="msg equipe">思っていることを、そのまま書いてください。名前は書かなくても大丈夫です。</div>
+      <div class="msg equipe">こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。</div>
+      <div id="chat-menu" class="menu">
+        <p class="menu-titulo">今の気持ちに近いものは？</p>
+        <button type="button" class="opcao" data-opcao="conversar" data-resposta="はい、気軽に話してください。">ただ話したい</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="話してくれてありがとうございます。今つらくて危ないと感じたら、090-9947-1661 に電話してください。すぐに出られないこともあります。">死にたい気持ちについて聞きたい</button><button type="button" class="opcao" data-opcao="entender" data-resposta="あなたの言葉で大丈夫です。ゆっくり聞かせてください。">わかってくれる人と話したい</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="まとまっていなくて大丈夫です。そのまま書いてください。">気持ちを吐き出したい</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="わかりました。今のようすを少しだけ教えてもらえると、あなたに合う言葉を届けられます。">ひとこと言葉がほしい</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="わかりました。何があったか、書ける範囲で教えてください。">元気が出る言葉がほしい</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="理由がわからなくても大丈夫です。その感じを聞かせてください。">心にぽっかり穴があいたようだ</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="ここに来てくれてよかったです。何が起きているか、少しずつで大丈夫です。">助けてほしい</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="わからないままで大丈夫です。一緒に考えましょう。">何がほしいかわからない、でも助けが必要</button>
+      </div>
       <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">FJU Connectの会員はログイン</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
@@ -70,6 +73,7 @@
       </form>
     </div>
       <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
 
     <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
@@ -100,7 +104,7 @@
       </div>
       <p id="form-erro" class="erro" role="alert" hidden></p>
       <div class="chat-barra">
-        <textarea name="texto" rows="1" maxlength="4000" required aria-label="メッセージ" placeholder="メッセージを入力"></textarea>
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="メッセージ" placeholder="メッセージを入力"></textarea>
         <button id="chat-continuar" class="chat-enviar" type="button" aria-label="送信する" disabled>➤</button>
       </div>
     </form>
@@ -119,6 +123,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-5"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-5";
+const VERSAO = "20261225-7";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -35,7 +35,7 @@ const F = {
     salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
     urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
-    chatOla: "こんにちは。ここで書いたことは、HELPの担当者が読んで返信します。自動の返事ではないので、少し待ってください。", chatEscreva: "メッセージを入力",
+    chatOla: "こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。", chatEscreva: "メッセージを入力",
     chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
     loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
   },
@@ -51,7 +51,7 @@ const F = {
     salvos: "Conversations saved on this device", ou: "Enter your reference number and key",
     semJs: "Please enable JavaScript to use this page.",
     urgente: "If it is urgent, call:", urgenteNota: "The call may not be answered right away.", chatSub: "A reply may take some time", chatApagar: "Erase from this device",
-    chatOla: "Hi. What you write here is read and answered by a person at HELP. It is not a robot, so the reply is not instant.", chatEscreva: "Write your message",
+    chatOla: "Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.", chatEscreva: "Write your message",
     chatQuase: "Almost there. So the reply can reach you:", chatSalvo: "This conversation stays on this device for 7 days. On someone else's device, tap \"Erase from this device\".",
     loginBotao: "FJU Connect member? Log in", loginEmail: "E-mail", loginSenha: "Password", loginEntrar: "Log in",
   },
@@ -67,7 +67,7 @@ const F = {
     salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
     semJs: "Para usar esta página, ative o JavaScript.",
     urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
-    chatOla: "Oi. O que você escrever aqui é lido e respondido por uma pessoa do HELP. Não é robô, então a resposta não é na hora.", chatEscreva: "Escreva sua mensagem",
+    chatOla: "Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.", chatEscreva: "Escreva sua mensagem",
     chatQuase: "Falta pouco. Para a resposta chegar até você:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
     loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
   },
@@ -208,6 +208,13 @@ function landing(lang) {
   </div>
 </section>
 
+<section class="bloco" id="opcoes">
+  <div class="bloco-in">
+    <h2>${esc(t.menu.titulo)}</h2>
+    <div class="menu">${t.menu.opcoes.map(([k, rotulo]) => `<a class="opcao" href="${t.base}consulta/?o=${k}">${esc(rotulo)}</a>`).join("")}</div>
+  </div>
+</section>
+
 <section class="bloco">
   <div class="bloco-in duas">
     <div><h2>${esc(L.sobreTitulo)}</h2><p>${esc(L.sobre)}</p></div>
@@ -266,9 +273,13 @@ function consulta(lang) {
   <div id="chat-inicio" class="chat-area">
     <div class="chat-corpo">
       <div class="msg equipe">${esc(f.chatOla)}</div>
-      <div class="msg equipe">${esc(C.intro)}</div>
+      <div id="chat-menu" class="menu">
+        <p class="menu-titulo">${esc(t.menu.titulo)}</p>
+        ${t.menu.opcoes.map(([k, rotulo, resposta]) => `<button type="button" class="opcao" data-opcao="${k}" data-resposta="${esc(resposta)}">${esc(rotulo)}</button>`).join("")}
+      </div>
       ${loginBox(lang)}
       <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
 
     <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="${SITE_KEY}">
@@ -299,7 +310,7 @@ function consulta(lang) {
       </div>
       <p id="form-erro" class="erro" role="alert" hidden></p>
       <div class="chat-barra">
-        <textarea name="texto" rows="1" maxlength="4000" required aria-label="${esc(f.mensagem)}" placeholder="${esc(f.chatEscreva)}"></textarea>
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="${esc(f.mensagem)}" placeholder="${esc(f.chatEscreva)}"></textarea>
         <button id="chat-continuar" class="chat-enviar" type="button" aria-label="${esc(f.enviar)}" disabled>➤</button>
       </div>
     </form>

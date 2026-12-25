@@ -6,7 +6,7 @@ returns boolean language sql immutable set search_path = '' as $$
   select coalesce(p_texto,'') ~* ('(死にた|死にたく|しにたい|死のう|消えたい|消えてしまいたい|きえたい|自殺|じさつ|生きていたくない|生きたくない|'
     || '生きるのが(つら|辛)|リスカ|自傷|首を(吊|つ)|飛び降り|楽になりたい|shinitai|kietai|jisatsu|'
     || 'quero (muito )?morrer|queria morrer|vontade de morrer|me matar|vou me matar|me mato|suic[ií]d|tirar (a )?minha (própria )?vida|'
-    || 'n[aã]o (quero|aguento) mais viver|me cortar|me cortando|kill myself|want to die|wanna die|end my life|suicid|hurt myself|self.?harm)');
+    || 'n[aã]o (quero|aguento) mais viver|me cortar|me cortando|kill myself|want to die|wanting to die|wanna die|end my life|suicid|hurt myself|self.?harm)');
 $$;
 revoke all on function public.help_texto_urgente(text) from public, anon, authenticated;
 

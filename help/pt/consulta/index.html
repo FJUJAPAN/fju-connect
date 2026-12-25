@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-5">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quero conversar | HELP (gratuito e anônimo)","url":"https://www.fju.jp/help/pt/consulta/","inLanguage":"pt-BR","description":"Formulário do HELP. Envie sua mensagem sem cadastro e sem se identificar. É gratuito."}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -58,8 +58,11 @@
 
   <div id="chat-inicio" class="chat-area">
     <div class="chat-corpo">
-      <div class="msg equipe">Oi. O que você escrever aqui é lido e respondido por uma pessoa do HELP. Não é robô, então a resposta não é na hora.</div>
-      <div class="msg equipe">Escreva do seu jeito o que você está passando. Não precisa colocar seu nome.</div>
+      <div class="msg equipe">Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.</div>
+      <div id="chat-menu" class="menu">
+        <p class="menu-titulo">O que chega mais perto do que você sente?</p>
+        <button type="button" class="opcao" data-opcao="conversar" data-resposta="Claro. Pode falar à vontade.">Só quero conversar</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Obrigado por dizer isso. Se você sentir que está em perigo agora, ligue 090-9947-1661. Pode acontecer de a ligação não ser atendida na hora.">Tenho dúvidas sobre a vontade de morrer</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Do seu jeito está bom. Conte com calma.">Quero conversar com alguém que me entenda</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="Não precisa estar organizado. Escreva como vier.">Quero desabafar</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="Certo. Se contar um pouco de como você está, a palavra será para você.">Preciso de uma palavra</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="Certo. Conte o que aconteceu, até onde conseguir.">Quero uma palavra de motivação</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="Não precisa saber o motivo. Conte como é esse vazio.">Sinto um vazio por dentro</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="Que bom que você veio. Pode contar aos poucos o que está acontecendo.">Quero ajuda</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="Tudo bem não saber. A gente descobre junto.">Não sei o que quero, mas preciso de ajuda</button>
+      </div>
       <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">Sou membro do FJU Connect: entrar</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
@@ -70,6 +73,7 @@
       </form>
     </div>
       <div id="chat-previa" class="msg voce" hidden></div>
+      <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
 
     <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
@@ -100,7 +104,7 @@
       </div>
       <p id="form-erro" class="erro" role="alert" hidden></p>
       <div class="chat-barra">
-        <textarea name="texto" rows="1" maxlength="4000" required aria-label="Mensagem" placeholder="Escreva sua mensagem"></textarea>
+        <textarea name="texto" rows="1" maxlength="3800" aria-label="Mensagem" placeholder="Escreva sua mensagem"></textarea>
         <button id="chat-continuar" class="chat-enviar" type="button" aria-label="Enviar" disabled>➤</button>
       </div>
     </form>
@@ -119,6 +123,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-5"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
 </body>
 </html>
