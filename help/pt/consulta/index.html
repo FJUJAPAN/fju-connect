@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-2">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-4">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quero conversar | HELP (gratuito e anônimo)","url":"https://www.fju.jp/help/pt/consulta/","inLanguage":"pt-BR","description":"Formulário do HELP. Envie sua mensagem sem cadastro e sem se identificar. É gratuito."}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -46,14 +46,20 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="pagina">
-  <div class="pagina-in">
-    <h1>Quero conversar</h1>
-    <p class="intro">Escreva do seu jeito o que você está passando. Não precisa colocar seu nome.</p>
-    <noscript><p class="aviso">Para usar esta página, ative o JavaScript.</p></noscript>
+<section class="chat">
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><h1>HELP</h1><small>A resposta pode levar algum tempo</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>Apagar deste aparelho</button>
+  </div>
+  <p class="chat-urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　Pode acontecer de a ligação não ser atendida na hora.</p>
+  <noscript><p class="aviso">Para usar esta página, ative o JavaScript.</p></noscript>
 
-    <p class="aviso urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>Pode acontecer de a ligação não ser atendida na hora.</small></p>
-    <div id="login-box" class="login-box" hidden>
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">Oi. O que você escrever aqui é lido e respondido por uma pessoa do HELP. Não é robô, então a resposta não é na hora.</div>
+      <div class="msg equipe">Escreva do seu jeito o que você está passando. Não precisa colocar seu nome.</div>
+      <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">Sou membro do FJU Connect: entrar</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
         <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
@@ -62,46 +68,44 @@
         <button class="btn btn-escuro btn-largo" type="submit">Entrar</button>
       </form>
     </div>
+      <div id="chat-previa" class="msg voce" hidden></div>
+    </div>
 
-    <form id="form-help" class="form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
-      <div id="membro-box" class="membro" hidden>
-        <p class="membro-titulo">Você está logado no FJU Connect</p>
-        <label class="radio"><input type="radio" name="identificado" value="sim" checked> Enviar com meu nome</label>
-        <label class="radio"><input type="radio" name="identificado" value="nao"> Enviar sem me identificar</label>
-        <p class="ajuda">Se você enviar sem se identificar, a equipe não vê o seu nome.</p>
-      </div>
-
-      <label class="campo"><span>Assunto</span>
-        <select name="tema" required><option value="">Escolha uma opção</option><option value="relacionamentos">Relacionamentos (amizade, namoro)</option><option value="familia">Família</option><option value="escola_trabalho">Escola ou trabalho</option><option value="vida_no_japao">Vida no Japão</option><option value="futuro">Futuro e carreira</option><option value="fe">Fé e sentido da vida</option><option value="conversar">Só quero conversar</option><option value="outro">Outro assunto</option></select>
-      </label>
-
-      <label class="campo"><span>Mensagem</span>
-        <textarea name="texto" rows="8" maxlength="4000" required></textarea>
-        <small class="ajuda"><span id="contador">0</span> / 4000</small>
-      </label>
-
-      <div class="so-publico">
-        <label class="campo"><span>E-mail (obrigatório)</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
-          <small class="ajuda">Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.</small></label>
-      </div>
-
-      <fieldset class="opcionais">
-        <legend>Opcional (não precisa preencher)</legend>
-        <label class="campo"><span>Apelido</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
-        <div class="so-publico">
-          <label class="campo"><span>Idade</span><select name="faixa_etaria"><option value="">Prefiro não dizer</option><option value="ate_17">Até 17 anos</option><option value="18_24">18 a 24 anos</option><option value="25_30">25 a 30 anos</option><option value="31_mais">31 anos ou mais</option></select></label>
-          <label class="campo"><span>Província onde mora</span><select name="provincia"><option value="">Prefiro não dizer</option><option>Hokkaido</option><option>Aomori</option><option>Iwate</option><option>Miyagi</option><option>Akita</option><option>Yamagata</option><option>Fukushima</option><option>Ibaraki</option><option>Tochigi</option><option>Gunma</option><option>Saitama</option><option>Chiba</option><option>Tóquio</option><option>Kanagawa</option><option>Niigata</option><option>Toyama</option><option>Ishikawa</option><option>Fukui</option><option>Yamanashi</option><option>Nagano</option><option>Gifu</option><option>Shizuoka</option><option>Aichi</option><option>Mie</option><option>Shiga</option><option>Quioto</option><option>Osaka</option><option>Hyogo</option><option>Nara</option><option>Wakayama</option><option>Tottori</option><option>Shimane</option><option>Okayama</option><option>Hiroshima</option><option>Yamaguchi</option><option>Tokushima</option><option>Kagawa</option><option>Ehime</option><option>Kochi</option><option>Fukuoka</option><option>Saga</option><option>Nagasaki</option><option>Kumamoto</option><option>Oita</option><option>Miyazaki</option><option>Kagoshima</option><option>Okinawa</option></select></label>
+    <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="0x4AAAAAAGymBMrKSfo-iEe5">
+      <div id="chat-dados" class="chat-dados" hidden>
+        <p class="chat-passo">Falta pouco. Para a resposta chegar até você:</p>
+        <div id="membro-box" class="membro" hidden>
+          <p class="membro-titulo">Você está logado no FJU Connect</p>
+          <label class="radio"><input type="radio" name="identificado" value="sim" checked> Enviar com meu nome</label>
+          <label class="radio"><input type="radio" name="identificado" value="nao"> Enviar sem me identificar</label>
+          <p class="ajuda">Se você enviar sem se identificar, a equipe não vê o seu nome.</p>
         </div>
-      </fieldset>
-
-      <label class="check"><input type="checkbox" name="consentimento" required> <span>Concordo com a <a href="/help/pt/privacidade/">política de privacidade</a>, inclusive com o uso do que eu escrever sobre saúde ou fé para me atender</span></label>
-      <div id="help-turnstile" class="turnstile so-publico"></div>
+        <div class="so-publico">
+          <label class="campo"><span>E-mail (obrigatório)</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <small class="ajuda">Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.</small></label>
+        </div>
+        <details class="chat-mais"><summary>Opcional (não precisa preencher)</summary>
+          <label class="campo"><span>Assunto</span><select name="tema"><option value="conversar">Prefiro não dizer</option><option value="relacionamentos">Relacionamentos (amizade, namoro)</option><option value="familia">Família</option><option value="escola_trabalho">Escola ou trabalho</option><option value="vida_no_japao">Vida no Japão</option><option value="futuro">Futuro e carreira</option><option value="fe">Fé e sentido da vida</option><option value="conversar">Só quero conversar</option><option value="outro">Outro assunto</option></select></label>
+          <label class="campo"><span>Apelido</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+          <div class="so-publico">
+            <label class="campo"><span>Idade</span><select name="faixa_etaria"><option value="">Prefiro não dizer</option><option value="ate_17">Até 17 anos</option><option value="18_24">18 a 24 anos</option><option value="25_30">25 a 30 anos</option><option value="31_mais">31 anos ou mais</option></select></label>
+            <label class="campo"><span>Província onde mora</span><select name="provincia"><option value="">Prefiro não dizer</option><option>Hokkaido</option><option>Aomori</option><option>Iwate</option><option>Miyagi</option><option>Akita</option><option>Yamagata</option><option>Fukushima</option><option>Ibaraki</option><option>Tochigi</option><option>Gunma</option><option>Saitama</option><option>Chiba</option><option>Tóquio</option><option>Kanagawa</option><option>Niigata</option><option>Toyama</option><option>Ishikawa</option><option>Fukui</option><option>Yamanashi</option><option>Nagano</option><option>Gifu</option><option>Shizuoka</option><option>Aichi</option><option>Mie</option><option>Shiga</option><option>Quioto</option><option>Osaka</option><option>Hyogo</option><option>Nara</option><option>Wakayama</option><option>Tottori</option><option>Shimane</option><option>Okayama</option><option>Hiroshima</option><option>Yamaguchi</option><option>Tokushima</option><option>Kagawa</option><option>Ehime</option><option>Kochi</option><option>Fukuoka</option><option>Saga</option><option>Nagasaki</option><option>Kumamoto</option><option>Oita</option><option>Miyazaki</option><option>Kagoshima</option><option>Okinawa</option></select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consentimento" required> <span>Concordo com a <a href="/help/pt/privacidade/">política de privacidade</a>, inclusive com o uso do que eu escrever sobre saúde ou fé para me atender</span></label>
+        <p class="ajuda">Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em &quot;Apagar deste aparelho&quot;.</p>
+        <div id="help-turnstile" class="turnstile so-publico"></div>
+        <button class="btn btn-escuro btn-largo" type="submit" disabled>Enviar</button>
+      </div>
       <p id="form-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit" disabled>Enviar</button>
+      <div class="chat-barra">
+        <textarea name="texto" rows="1" maxlength="4000" required aria-label="Mensagem" placeholder="Escreva sua mensagem"></textarea>
+        <button id="chat-continuar" class="chat-enviar" type="button" aria-label="Enviar" disabled>➤</button>
+      </div>
     </form>
-
-    <div id="resultado" class="resultado" hidden tabindex="-1"></div>
   </div>
+
+  <div id="conversa" class="chat-area" hidden></div>
 </section>
 </main>
 <footer class="rodape">
@@ -113,6 +117,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-2"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-4"></script>
 </body>
 </html>

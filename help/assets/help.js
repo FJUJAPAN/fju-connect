@@ -62,7 +62,17 @@ const el = (tag, attrs = {}, ...filhos) => {
 };
 const dataHora = (iso) => new Date(iso).toLocaleString(LANG === "pt" ? "pt-BR" : "ja-JP", { dateStyle: "short", timeStyle: "short" });
 
-function lerSalvos() { try { return JSON.parse(localStorage.getItem(SALVOS) || "[]").filter((c) => c && c.p && c.k); } catch { return []; } }
+// A conversa fica neste aparelho por 7 dias, contados do último acesso.
+const PRAZO = 7 * 24 * 3600 * 1000;
+function lerSalvos() {
+  try {
+    const todos = JSON.parse(localStorage.getItem(SALVOS) || "[]");
+    const validos = todos.filter((c) => c && c.p && c.k && Date.now() - c.d < PRAZO);
+    if (validos.length !== todos.length) localStorage.setItem(SALVOS, JSON.stringify(validos));
+    return validos;
+  } catch { return []; }
+}
+function esquecer(p) { try { localStorage.setItem(SALVOS, JSON.stringify(lerSalvos().filter((c) => c.p !== p))); } catch { /* sem armazenamento */ } }
 function salvar(p, k) {
   try { const l = lerSalvos().filter((c) => c.p !== p); l.unshift({ p, k, d: Date.now() }); localStorage.setItem(SALVOS, JSON.stringify(l.slice(0, 10))); return true; }
   catch { return false; }
@@ -112,48 +122,103 @@ if (PAGINA === "inicio") {
 // ───────────── Formulário ─────────────
 if (PAGINA === "consulta") iniciarConsulta();
 async function iniciarConsulta() {
-  const form = $("#form-help"), erro = $("#form-erro"), resultado = $("#resultado");
-  const texto = form.elements.texto, contador = $("#contador");
-  texto.addEventListener("input", () => { contador.textContent = texto.value.length; });
-
+  const form = $("#form-help"), erro = $("#form-erro"), inicio = $("#chat-inicio"), apagar = $("#chat-apagar");
+  const texto = form.elements.texto, continuar = $("#chat-continuar"), dados = $("#chat-dados"), previa = $("#chat-previa");
   const enviarBotao = form.querySelector('button[type="submit"]');
-  let membro = false, tokenTs = "", widget;
+  let membro = false, tokenTs = "", widget, pedido = false;
   // Registrado antes de qualquer espera: o texto nunca segue pelo envio nativo do navegador.
   form.addEventListener("submit", enviarMensagem);
+  texto.addEventListener("input", () => {
+    crescer(texto);
+    if (!dados.hidden) previa.textContent = texto.value;
+  });
 
-  const virarMembro = () => {
+  const virarMembro = async () => {
     membro = true;
     $("#membro-box").hidden = false;
     $("#login-box").hidden = true;
     form.querySelectorAll(".so-publico").forEach((n) => { n.hidden = true; });
+    await retomarMembro();
   };
-  if (await sessao()) virarMembro();
+
+  // Conversa guardada neste aparelho: volta direto para ela.
+  const salvo = lerSalvos()[0];
+  if (salvo) await retomar(salvo);
+  if (await sessao()) await virarMembro();
   else prepararLogin(virarMembro);
+  continuar.disabled = false;
   enviarBotao.disabled = false;
 
-  // Turnstile só para quem não está logado.
-  if (!membro) {
-    const render = () => {
-      if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
-      widget = window.turnstile.render("#help-turnstile", {
-        sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : "ja", theme: "light",
-        callback: (t) => { tokenTs = t; }, "expired-callback": () => { tokenTs = ""; }, "error-callback": () => { tokenTs = ""; },
-      });
-    };
-    render();
+  function mostrarConversa(conv, enviar, recarregar) {
+    inicio.hidden = true;
+    $("#conversa").hidden = false;
+    desenharConversa(conv, enviar, recarregar);
   }
+
+  async function retomar({ p, k }) {
+    const acesso = { protocolo: p, chave: k };
+    try {
+      const conv = await publico({ acao: "conversa", ...acesso });
+      salvar(p, k);
+      mostrarConversa(conv, (txt) => publico({ acao: "responder", ...acesso, texto: txt }), () => publico({ acao: "conversa", ...acesso }));
+      apagar.hidden = false;
+      apagar.onclick = () => { esquecer(p); location.reload(); };
+    } catch (e) {
+      if (e.message === "nao_encontrado") esquecer(p);
+      else mostrarErro(erro, e.message);
+    }
+  }
+
+  async function retomarMembro(id) {
+    if (!inicio.hidden) {
+      const c = await db();
+      if (!id) {
+        const { data } = await c.rpc("help_meus_atendimentos");
+        id = data?.find((a) => a.status !== "encerrado" && Date.now() - new Date(a.ultima_msg_em) < PRAZO)?.id;
+      }
+      if (!id) return;
+      const ler = async (nome, args) => { const r = await c.rpc(nome, args); if (r.error) throw new Error("falha"); return r.data; };
+      try {
+        mostrarConversa(await ler("help_membro_conversa", { p_atendimento: id }),
+          (txt) => ler("help_membro_responder", { p_atendimento: id, p_texto: txt }),
+          () => ler("help_membro_conversa", { p_atendimento: id }));
+      } catch (e) { mostrarErro(erro, e.message); }
+    }
+  }
+
+  // Passo 2: a mensagem aparece como balão e pedimos o que falta.
+  continuar.addEventListener("click", () => {
+    erro.hidden = true;
+    if (!texto.value.trim()) return texto.focus();
+    previa.textContent = texto.value;
+    previa.hidden = false;
+    dados.hidden = false;
+    continuar.hidden = true;
+    if (!membro && !pedido) {
+      pedido = true;
+      const render = () => {
+        if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
+        widget = window.turnstile.render("#help-turnstile", {
+          sitekey: form.dataset.sitekey, language: LANG === "pt" ? "pt-br" : "ja", theme: "light",
+          callback: (t) => { tokenTs = t; }, "expired-callback": () => { tokenTs = ""; }, "error-callback": () => { tokenTs = ""; },
+        });
+      };
+      render();
+    }
+    dados.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
 
   async function enviarMensagem(ev) {
     ev.preventDefault();
     if (enviarBotao.disabled) return;
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
-    if (!d.tema || !String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
+    if (!String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
     if (!membro && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email || "").trim())) return mostrarErro(erro, "email_obrigatorio");
     if (!form.elements.consentimento.checked) return mostrarErro(erro, "consentimento");
     if (!membro && !tokenTs) return mostrarErro(erro, "turnstile");
-    const botao = form.querySelector('button[type="submit"]'), rotulo = botao.textContent;
-    botao.disabled = true; botao.textContent = T.enviando;
+    const rotulo = enviarBotao.textContent;
+    enviarBotao.disabled = true; enviarBotao.textContent = T.enviando;
     try {
       if (membro) {
         const c = await db();
@@ -162,26 +227,25 @@ async function iniciarConsulta() {
           p_apelido: d.apelido?.trim() || null, p_idioma: LANG,
         });
         if (error) throw new Error(String(error.message).includes("HELP_LIMITE") ? "limite" : "falha");
-        form.hidden = true;
-        resultado.replaceChildren(
-          el("h2", { text: T.recebido }), el("p", { text: T.recebidoTxt }), el("p", { text: T.membroEnviado }),
-          el("p", { text: T.protocolo }), el("span", { class: "codigo", text: data.protocolo }),
-          el("a", { class: "btn btn-escuro btn-largo", href: `${BASE}acompanhar/?caso=${encodeURIComponent(data.id)}`, text: T.verConversa }));
+        await retomarMembro(data.id);
       } else {
         const r = await publico({
           acao: "abrir", turnstile: tokenTs, tema: d.tema, texto: d.texto.trim(), idioma: LANG,
           apelido: d.apelido || null, faixa_etaria: d.faixa_etaria || null, provincia: d.provincia || null, email: d.email?.trim() || null,
         });
-        form.hidden = true;
-        mostrarRecebido(resultado, r.protocolo, r.chave, !!d.email?.trim());
+        salvar(r.protocolo, r.chave);
+        await retomar({ p: r.protocolo, k: r.chave });
+        // Se a leitura falhar logo após o envio, a pessoa ainda recebe o link.
+        if (!inicio.hidden) location.href = `${BASE}acompanhar/#p=${r.protocolo}&k=${r.chave}`;
       }
-      resultado.hidden = false; resultado.focus(); resultado.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       mostrarErro(erro, e.message);
       if (widget !== undefined && window.turnstile) { window.turnstile.reset(widget); tokenTs = ""; }
-    } finally { botao.disabled = false; botao.textContent = rotulo; }
+    } finally { enviarBotao.disabled = false; enviarBotao.textContent = rotulo; }
   }
 }
+
+const crescer = (area) => { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 4, 140) + "px"; };
 
 // ───────────── Entrar com a conta do FJU Connect ─────────────
 function prepararLogin(aoEntrar) {
@@ -208,24 +272,6 @@ function prepararLogin(aoEntrar) {
     } catch { mostrarErro(erro, "rede"); }
     finally { botao.disabled = false; }
   });
-}
-
-function mostrarRecebido(alvo, protocolo, chave, comEmail) {
-  const link = `${location.origin}${BASE}acompanhar/#p=${protocolo}&k=${chave}`;
-  const btnCopiar = el("button", { class: "btn btn-secundario btn-pequeno", type: "button", text: T.copiar });
-  btnCopiar.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(link); btnCopiar.textContent = T.copiado; } catch { /* sem permissão */ }
-  });
-  const btnSalvar = el("button", { class: "btn btn-secundario btn-pequeno", type: "button", text: T.salvar });
-  btnSalvar.addEventListener("click", () => { if (salvar(protocolo, chave)) { btnSalvar.textContent = T.salvo; btnSalvar.disabled = true; } });
-  alvo.replaceChildren(...[
-    el("h2", { text: T.recebido }), el("p", { text: T.recebidoTxt }),
-    el("p", { class: "aviso", text: T.guarde }),
-    el("p", { text: T.protocolo }), el("span", { class: "codigo", text: protocolo }),
-    el("p", { text: T.chave }), el("span", { class: "codigo pequeno", text: chave }),
-    comEmail ? el("p", { class: "ajuda", text: T.emailEnviado }) : null,
-    el("div", { class: "linha-botoes" }, btnCopiar, btnSalvar),
-    el("a", { class: "btn btn-escuro btn-largo", href: link, text: T.verConversa })].filter(Boolean));
 }
 
 // ───────────── Acompanhamento ─────────────
@@ -257,7 +303,9 @@ async function abrirPeloHash(erro) {
   alvo.hidden = false; alvo.replaceChildren(el("p", { text: T.carregando }));
   try {
     const conv = await publico({ acao: "conversa", protocolo: p, chave: k });
-    desenharConversa(conv, async (txt) => publico({ acao: "responder", protocolo: p, chave: k, texto: txt }));
+    salvar(p, k);
+    desenharConversa(conv, (txt) => publico({ acao: "responder", protocolo: p, chave: k, texto: txt }),
+      () => publico({ acao: "conversa", protocolo: p, chave: k }));
     $("#form-abrir").hidden = true;
   } catch (e) {
     alvo.hidden = true;
@@ -287,6 +335,10 @@ async function abrirMembro(id) {
     const r = await c.rpc("help_membro_responder", { p_atendimento: id, p_texto: txt });
     if (r.error) throw new Error("falha");
     return r.data;
+  }, async () => {
+    const r = await c.rpc("help_membro_conversa", { p_atendimento: id });
+    if (r.error) throw new Error("falha");
+    return r.data;
   });
   alvo.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -300,10 +352,15 @@ function listarSalvos() {
   box.hidden = false;
 }
 
-function desenharConversa(conv, enviar) {
+let relogio;
+function desenharConversa(conv, enviar, recarregar) {
   const alvo = $("#conversa");
-  const msgs = el("div", { class: "msgs", "aria-live": "polite" });
+  const msgs = el("div", { class: "msgs chat-corpo", "aria-live": "polite" });
+  let assinatura = "";
   const preencher = (c) => {
+    const nova = JSON.stringify([c.status, (c.mensagens || []).length]);
+    if (nova === assinatura) return;
+    assinatura = nova;
     msgs.replaceChildren(...(c.mensagens || []).map((m) => {
       const ehEquipe = m.autor_tipo === "equipe";
       return el("div", { class: "msg " + (ehEquipe ? "equipe" : "voce") },
@@ -311,25 +368,36 @@ function desenharConversa(conv, enviar) {
         m.texto, el("small", { text: dataHora(m.criado_em) }));
     }));
     if (!(c.mensagens || []).some((m) => m.autor_tipo === "equipe")) msgs.append(el("p", { class: "ajuda", text: T.vazio }));
-    estado.textContent = T.estados[c.status] || c.status;
     avisoFim.hidden = c.status !== "encerrado";
+    msgs.scrollTop = msgs.scrollHeight;
   };
-  const estado = el("span", { class: "estado" });
   const avisoFim = el("p", { class: "aviso", text: T.encerrado, hidden: true });
-  const area = el("textarea", { rows: 4, maxlength: 4000, "aria-label": T.responder });
+  const area = el("textarea", { rows: 1, maxlength: 4000, "aria-label": T.responder, placeholder: T.responder });
+  area.addEventListener("input", () => crescer(area));
   const erro = el("p", { class: "erro", role: "alert", hidden: true });
-  const botao = el("button", { class: "btn btn-escuro btn-largo", type: "submit", text: T.enviar });
-  const form = el("form", { class: "form" }, el("label", { class: "campo" }, el("span", { text: T.responder }), area), erro, botao);
+  const botao = el("button", { class: "chat-enviar", type: "submit", "aria-label": T.enviar, text: "➤" });
+  const form = el("form", { class: "chat-form", method: "post" }, erro, el("div", { class: "chat-barra" }, area, botao));
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const txt = area.value.trim();
-    if (!txt) return;
+    if (!txt || botao.disabled) return;
     botao.disabled = true; erro.hidden = true;
-    try { const c = await enviar(txt); area.value = ""; preencher(c); }
+    try { const c = await enviar(txt); area.value = ""; crescer(area); preencher(c); }
     catch (e) { mostrarErro(erro, e.message); }
     finally { botao.disabled = false; }
   });
-  const outro = el("a", { href: BASE + "acompanhar/", class: "ajuda", text: T.outro });
-  alvo.replaceChildren(el("div", { class: "conversa-topo" }, el("b", { text: conv.protocolo }), estado), avisoFim, msgs, form, outro);
+  alvo.replaceChildren(msgs, avisoFim, form);
   preencher(conv);
+
+  // Busca respostas novas com a tela aberta (45s respeita o limite de leituras por hora).
+  clearInterval(relogio);
+  document.removeEventListener("visibilitychange", desenharConversa.aoVoltar);
+  if (!recarregar) return;
+  const atualizar = async () => {
+    if (document.hidden || !alvo.contains(msgs)) return;
+    try { preencher(await recarregar()); } catch { /* tenta de novo no próximo ciclo */ }
+  };
+  desenharConversa.aoVoltar = atualizar;
+  document.addEventListener("visibilitychange", atualizar);
+  relogio = setInterval(atualizar, 45000);
 }

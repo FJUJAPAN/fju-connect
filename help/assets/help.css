@@ -189,3 +189,30 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"]
 .login-box{display:grid;gap:12px;margin:0 0 18px}
 .login-box[hidden],.login-box form[hidden]{display:none}
 .resultado,.conversa{scroll-margin-top:84px}
+
+/* Chat */
+[data-help-pagina="consulta"] .rodape{display:none}
+.chat{display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;height:calc(100dvh - 66px);min-height:460px;background:#E7EDF3}
+.chat [hidden]{display:none !important}
+.chat-topo{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#2B3544;color:#fff}
+.chat-nome{flex:1}.chat-nome h1{margin:0;font-size:17px;line-height:1.3}.chat-nome small{font-size:12px;opacity:.8}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:#FFC400;color:#1d1d1f;font-weight:900;display:grid;place-items:center}
+.chat-link{font:inherit;font-size:12px;background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:6px 10px;cursor:pointer}
+.chat-urgente{margin:0;padding:6px 14px;font-size:13px;background:#FFF3C4}.chat-urgente a{color:inherit;white-space:nowrap}
+.chat-area{flex:1;min-height:0;display:flex;flex-direction:column}
+#chat-inicio{overflow-y:auto}
+.chat-corpo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;margin:0}
+.msgs.chat-corpo{min-height:0;overflow-y:auto;max-height:none}
+.chat-corpo .msg{max-width:82%;padding:10px 14px;border-radius:18px;border:0;box-shadow:0 1px 1px #0001;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-corpo .msg.equipe{align-self:flex-start;background:#fff;color:#1d1d1f;border-top-left-radius:4px}
+.chat-corpo .msg.voce{align-self:flex-end;background:#A8E87C;color:#1d1d1f;border-top-right-radius:4px}
+.chat-corpo .login-box{align-self:stretch;margin:0}
+.chat-form{display:flex;flex-direction:column;gap:0}
+.chat-dados{background:#fff;padding:14px;display:grid;gap:14px;border-radius:18px 18px 0 0}
+.chat-passo{margin:0;font-weight:800}
+.chat-mais summary{cursor:pointer;font-weight:700;font-size:14px}.chat-mais label{margin-top:12px}
+.chat-barra{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;position:sticky;bottom:0}
+.chat-barra textarea{flex:1;min-height:44px;height:44px;max-height:140px;resize:none;border-radius:22px;padding:9px 16px;line-height:1.5}
+.chat-enviar{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#2B3544;color:#fff;font-size:18px;cursor:pointer}
+.chat-enviar:disabled{opacity:.4}
+.chat-corpo .msg small{color:#3d4a3a}

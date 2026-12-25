@@ -17,7 +17,7 @@ const ORIGENS = new Set([
 ]);
 const TEMAS = new Set(["relacionamentos", "familia", "escola_trabalho", "vida_no_japao", "futuro", "fe", "conversar", "outro"]);
 const FAIXAS = new Set(["ate_17", "18_24", "25_30", "31_mais"]);
-const LIMITES = { abrir: 5, responder: 30, conversa: 120 } as const;
+const LIMITES = { abrir: 5, responder: 90, conversa: 120 } as const;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PROTOCOLO_RE = /^HELP-[A-HJ-NP-Z2-9]{6}$/;
 const CHAVE_RE = /^[0-9a-f]{36}$/;

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261225-2";
+const VERSAO = "20261225-4";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -30,7 +30,9 @@ const F = {
     protocolo: "受付番号", chave: "キー", abrir: "返信を見る", meusCasos: "あなたの相談",
     salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
-    urgente: "急ぎのときは、お電話ください：", urgenteNota: "すぐに出られないこともあります。",
+    urgente: "急ぎのときは、お電話ください：", chatSub: "返信まで時間がかかることがあります", chatApagar: "この端末から消す",
+    chatOla: "こんにちは。ここで書いたことは、HELPの担当者が読んで返信します。自動の返事ではないので、少し待ってください。", chatEscreva: "メッセージを入力",
+    chatQuase: "あと少しです。返信を届けるために教えてください。", chatSalvo: "この会話は、この端末に7日間保存されます。共有の端末では「この端末から消す」を押してください。", urgenteNota: "すぐに出られないこともあります。",
     loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
   },
   pt: {
@@ -44,7 +46,9 @@ const F = {
     protocolo: "Protocolo", chave: "Chave", abrir: "Ver resposta", meusCasos: "Suas conversas",
     salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
     semJs: "Para usar esta página, ative o JavaScript.",
-    urgente: "Se for urgente, ligue:", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
+    urgente: "Se for urgente, ligue:", chatSub: "A resposta pode levar algum tempo", chatApagar: "Apagar deste aparelho",
+    chatOla: "Oi. O que você escrever aqui é lido e respondido por uma pessoa do HELP. Não é robô, então a resposta não é na hora.", chatEscreva: "Escreva sua mensagem",
+    chatQuase: "Falta pouco. Para a resposta chegar até você:", chatSalvo: "Esta conversa fica salva neste aparelho por 7 dias. Em aparelho de outra pessoa, toque em \"Apagar deste aparelho\".", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
     loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
   },
 };
@@ -220,6 +224,7 @@ function landing(lang) {
 ` + rodape(lang);
 }
 
+// Conversa em formato de chat: a pessoa escreve primeiro; e-mail e consentimento vêm depois.
 function consulta(lang) {
   const t = T[lang], C = t.consulta, f = F[lang];
   const opcoes = (pares) => pares.map(([v, r]) => `<option value="${esc(v)}">${esc(r)}</option>`).join("");
@@ -227,54 +232,58 @@ function consulta(lang) {
     jsonld: [{ "@context": "https://schema.org", "@type": "WebPage", name: C.title, url: url(lang, "consulta"), inLanguage: t.htmlLang, description: C.description }] }) +
     `\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>\n` +
     topo(lang, "consulta") + `
-<section class="pagina">
-  <div class="pagina-in">
-    <h1>${esc(C.h1)}</h1>
-    <p class="intro">${esc(C.intro)}</p>
-    <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
-
-    ${urgente(lang)}
-    ${loginBox(lang)}
-
-    <form id="form-help" class="form" method="post" novalidate data-sitekey="${SITE_KEY}">
-      <div id="membro-box" class="membro" hidden>
-        <p class="membro-titulo">${esc(f.membroTitulo)}</p>
-        <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
-        <label class="radio"><input type="radio" name="identificado" value="nao"> ${esc(f.membroNao)}</label>
-        <p class="ajuda">${esc(f.membroAjuda)}</p>
-      </div>
-
-      <label class="campo"><span>${esc(f.tema)}</span>
-        <select name="tema" required><option value="">${esc(f.escolha)}</option>${opcoes(t.temasForm)}</select>
-      </label>
-
-      <label class="campo"><span>${esc(f.mensagem)}</span>
-        <textarea name="texto" rows="8" maxlength="4000" required></textarea>
-        <small class="ajuda"><span id="contador">0</span> / 4000</small>
-      </label>
-
-      <div class="so-publico">
-        <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
-          <small class="ajuda">${esc(f.emailAjuda)}</small></label>
-      </div>
-
-      <fieldset class="opcionais">
-        <legend>${esc(f.opcionalTitulo)}</legend>
-        <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
-        <div class="so-publico">
-          <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
-          <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
-        </div>
-      </fieldset>
-
-      <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
-      <div id="help-turnstile" class="turnstile so-publico"></div>
-      <p id="form-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.enviar)}</button>
-    </form>
-
-    <div id="resultado" class="resultado" hidden tabindex="-1"></div>
+<section class="chat">
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><h1>HELP</h1><small>${esc(f.chatSub)}</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>${esc(f.chatApagar)}</button>
   </div>
+  <p class="chat-urgente">${esc(f.urgente)} <a href="${TEL_LINK}"><b>${TEL}</b></a>　${esc(f.urgenteNota)}</p>
+  <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">${esc(f.chatOla)}</div>
+      <div class="msg equipe">${esc(C.intro)}</div>
+      ${loginBox(lang)}
+      <div id="chat-previa" class="msg voce" hidden></div>
+    </div>
+
+    <form id="form-help" class="chat-form" method="post" novalidate data-sitekey="${SITE_KEY}">
+      <div id="chat-dados" class="chat-dados" hidden>
+        <p class="chat-passo">${esc(f.chatQuase)}</p>
+        <div id="membro-box" class="membro" hidden>
+          <p class="membro-titulo">${esc(f.membroTitulo)}</p>
+          <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
+          <label class="radio"><input type="radio" name="identificado" value="nao"> ${esc(f.membroNao)}</label>
+          <p class="ajuda">${esc(f.membroAjuda)}</p>
+        </div>
+        <div class="so-publico">
+          <label class="campo"><span>${esc(f.email)}</span><input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+            <small class="ajuda">${esc(f.emailAjuda)}</small></label>
+        </div>
+        <details class="chat-mais"><summary>${esc(f.opcionalTitulo)}</summary>
+          <label class="campo"><span>${esc(f.tema)}</span><select name="tema"><option value="conversar">${esc(f.naoInformar)}</option>${opcoes(t.temasForm)}</select></label>
+          <label class="campo"><span>${esc(f.apelido)}</span><input name="apelido" maxlength="40" autocomplete="nickname"></label>
+          <div class="so-publico">
+            <label class="campo"><span>${esc(f.faixa)}</span><select name="faixa_etaria"><option value="">${esc(f.naoInformar)}</option>${opcoes(t.faixas)}</select></label>
+            <label class="campo"><span>${esc(f.provincia)}</span><select name="provincia"><option value="">${esc(f.naoInformar)}</option>${t.provincias.map((p) => `<option>${esc(p)}</option>`).join("")}</select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
+        <p class="ajuda">${esc(f.chatSalvo)}</p>
+        <div id="help-turnstile" class="turnstile so-publico"></div>
+        <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.enviar)}</button>
+      </div>
+      <p id="form-erro" class="erro" role="alert" hidden></p>
+      <div class="chat-barra">
+        <textarea name="texto" rows="1" maxlength="4000" required aria-label="${esc(f.mensagem)}" placeholder="${esc(f.chatEscreva)}"></textarea>
+        <button id="chat-continuar" class="chat-enviar" type="button" aria-label="${esc(f.enviar)}" disabled>➤</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="conversa" class="chat-area" hidden></div>
 </section>
 ` + rodape(lang);
 }
