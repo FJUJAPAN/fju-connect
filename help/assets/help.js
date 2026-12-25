@@ -163,6 +163,7 @@ async function iniciarConsulta() {
     await retomarMembro();
   };
 
+  const abrirChat = () => { $("#antes").hidden = true; $(".chat").hidden = false; window.scrollTo(0, 0); };
   // Conversa guardada neste aparelho: volta direto para ela.
   const salvo = lerSalvos()[0];
   if (salvo) await retomar(salvo);
@@ -171,7 +172,12 @@ async function iniciarConsulta() {
   continuar.disabled = false;
   enviarBotao.disabled = false;
 
+  const pular = $("#chat-pular");
+  pular.disabled = false;
+  pular.addEventListener("click", () => { abrirChat(); texto.focus(); });
+
   function mostrarConversa(conv, enviar, recarregar) {
+    abrirChat();
     inicio.hidden = true;
     $("#conversa").hidden = false;
     desenharConversa(conv, enviar, recarregar);
@@ -214,6 +220,7 @@ async function iniciarConsulta() {
   }
   menu.querySelectorAll("[data-opcao]").forEach((b) => b.addEventListener("click", () => escolher(b)));
   function escolher(botao) {
+    abrirChat();
     escolha = botao.textContent;
     menu.querySelectorAll("[data-opcao]").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
     resposta.textContent = botao.dataset.resposta;
@@ -286,6 +293,43 @@ async function iniciarConsulta() {
       if (widget !== undefined && window.turnstile) { window.turnstile.reset(widget); tokenTs = ""; }
     } finally { enviarBotao.disabled = false; enviarBotao.textContent = rotulo; }
   }
+}
+
+// ───────────── Na hora de sair, um convite (uma vez por visita) ─────────────
+// O navegador não deixa trocar o texto ao fechar a aba; por isso o convite aparece no botão
+// "voltar", no logotipo e quando o mouse sai pelo alto. Nunca impede a pessoa de sair.
+if (PAGINA === "inicio" || PAGINA === "consulta") prepararSaida();
+function prepararSaida() {
+  const janela = $("#saida"), marca = $(".marca");
+  if (!janela?.showModal) return;
+  const MOSTRADO = "help-saida";
+  const jaFalou = () => lerSalvos().length > 0 || $("#conversa")?.hidden === false;
+  const pode = () => { try { return !sessionStorage.getItem(MOSTRADO) && !jaFalou(); } catch { return false; } };
+  let destino = null, armado = false;
+  const mostrar = (aoSair) => {
+    sessionStorage.setItem(MOSTRADO, "1");
+    destino = aoSair;
+    janela.showModal();
+  };
+  $("#saida-sair").addEventListener("click", () => { janela.close(); destino?.(); });
+  // Só depois de um toque: o navegador ignora entradas de histórico criadas sem a pessoa agir.
+  document.addEventListener("click", (ev) => {
+    if (armado || !pode() || ev.target.closest("a")) return;
+    armado = true;
+    history.pushState({ helpSaida: true }, "");
+  });
+  window.addEventListener("popstate", () => {
+    if (!armado || location.hash) return;
+    armado = false;
+    if (pode()) mostrar(() => history.back());
+    else history.back();
+  });
+  marca?.addEventListener("click", (ev) => {
+    if (PAGINA !== "consulta" || !pode()) return;
+    ev.preventDefault();
+    mostrar(() => { location.href = marca.href; });
+  });
+  document.documentElement.addEventListener("mouseleave", (ev) => { if (ev.clientY <= 0 && pode()) mostrar(null); });
 }
 
 const crescer = (area) => { area.style.height = "auto"; area.style.height = Math.min(area.scrollHeight + 4, 140) + "px"; };

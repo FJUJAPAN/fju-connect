@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"相談する｜HELP（無料・匿名）","url":"https://www.fju.jp/help/consulta/","inLanguage":"ja","description":"HELPの相談フォーム。登録なし・名前なしで、悩みをメッセージで送れます。無料です。"}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -47,23 +47,15 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="chat">
-  <div class="chat-topo">
-    <span class="chat-avatar" aria-hidden="true">H</span>
-    <div class="chat-nome"><h1>HELP</h1><small>返信まで時間がかかることがあります</small></div>
-    <button id="chat-apagar" class="chat-link" type="button" hidden>この端末から消す</button>
-  </div>
-  <p class="chat-urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a>　すぐに出られないこともあります。</p>
-  <noscript><p class="aviso">このページを使うにはJavaScriptを有効にしてください。</p></noscript>
-
-  <div id="chat-inicio" class="chat-area">
-    <div class="chat-corpo">
-      <div class="msg equipe">こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。</div>
-      <div id="chat-menu" class="menu">
-        <p class="menu-titulo">今の気持ちに近いものは？</p>
-        <button type="button" class="opcao" data-opcao="conversar" data-resposta="はい、気軽に話してください。">ただ話したい</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="話してくれてありがとうございます。今つらくて危ないと感じたら、090-9947-1661 に電話してください。すぐに出られないこともあります。">死にたい気持ちについて聞きたい</button><button type="button" class="opcao" data-opcao="entender" data-resposta="あなたの言葉で大丈夫です。ゆっくり聞かせてください。">わかってくれる人と話したい</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="まとまっていなくて大丈夫です。そのまま書いてください。">気持ちを吐き出したい</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="わかりました。今のようすを少しだけ教えてもらえると、あなたに合う言葉を届けられます。">ひとこと言葉がほしい</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="わかりました。何があったか、書ける範囲で教えてください。">元気が出る言葉がほしい</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="理由がわからなくても大丈夫です。その感じを聞かせてください。">心にぽっかり穴があいたようだ</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="ここに来てくれてよかったです。何が起きているか、少しずつで大丈夫です。">助けてほしい</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="わからないままで大丈夫です。一緒に考えましょう。">何がほしいかわからない、でも助けが必要</button>
-      </div>
-      <div id="login-box" class="login-box" hidden>
+<section id="antes" class="pagina">
+  <div class="pagina-in">
+    <h1>今の気持ちに近いものは？</h1>
+    <p class="aviso urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>すぐに出られないこともあります。</small></p>
+    <div id="chat-menu" class="menu">
+      <button type="button" class="opcao" data-opcao="conversar" data-resposta="はい、気軽に話してください。">ただ話したい</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="話してくれてありがとうございます。今つらくて危ないと感じたら、090-9947-1661 に電話してください。すぐに出られないこともあります。">死にたい気持ちについて聞きたい</button><button type="button" class="opcao" data-opcao="entender" data-resposta="あなたの言葉で大丈夫です。ゆっくり聞かせてください。">わかってくれる人と話したい</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="まとまっていなくて大丈夫です。そのまま書いてください。">気持ちを吐き出したい</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="わかりました。今のようすを少しだけ教えてもらえると、あなたに合う言葉を届けられます。">ひとこと言葉がほしい</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="わかりました。何があったか、書ける範囲で教えてください。">元気が出る言葉がほしい</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="理由がわからなくても大丈夫です。その感じを聞かせてください。">心にぽっかり穴があいたようだ</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="ここに来てくれてよかったです。何が起きているか、少しずつで大丈夫です。">助けてほしい</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="わからないままで大丈夫です。一緒に考えましょう。">何がほしいかわからない、でも助けが必要</button>
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>選ばずに書く</button></p>
+    <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">FJU Connectの会員はログイン</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
         <label class="campo"><span>メールアドレス</span><input name="email" type="email" autocomplete="username" required></label>
@@ -72,6 +64,20 @@
         <button class="btn btn-escuro btn-largo" type="submit">ログインする</button>
       </form>
     </div>
+  </div>
+</section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>返信まで時間がかかることがあります</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>この端末から消す</button>
+  </div>
+  <p class="chat-urgente">急ぎのときは、お電話ください： <a href="tel:+819099471661"><b>090-9947-1661</b></a>　すぐに出られないこともあります。</p>
+  <noscript><p class="aviso">このページを使うにはJavaScriptを有効にしてください。</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">こんにちは。下から選ぶか、そのまま書いてください。最初の案内は自動ですが、送ったあとはHELPの担当者が読んで返信します。</div>
       <div id="chat-previa" class="msg voce" hidden></div>
       <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
@@ -113,6 +119,13 @@
   <div id="conversa" class="chat-area" hidden></div>
 </section>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">本当に話さなくて大丈夫ですか？</h2>
+  <p>一言だけでも大丈夫です。いつでも戻ってきてください。</p>
+  <a class="btn btn-escuro btn-largo" href="/help/consulta/?o=conversar">話してみる</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">今はやめておく</button>
+  <p class="ajuda">急ぎのときは、お電話ください： <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
@@ -123,6 +136,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

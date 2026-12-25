@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.fju.jp/help/#org","name":"HELP","url":"https://www.fju.jp/help/","logo":"https://www.fju.jp/help/assets/icone-512.png","telephone":"+81-90-9947-1661"},{"@type":"WebSite","@id":"https://www.fju.jp/help/#site","name":"HELP","url":"https://www.fju.jp/help/en/","inLanguage":"en","publisher":{"@id":"https://www.fju.jp/help/#org"}},{"@type":"WebPage","name":"Free support in English in Japan | HELP","url":"https://www.fju.jp/help/en/","description":"Going through something hard with no one to talk to? HELP is a free support service for young people living in Japan. Send a message without giving your name.","inLanguage":"en","isPartOf":{"@id":"https://www.fju.jp/help/#site"},"about":{"@id":"https://www.fju.jp/help/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It costs nothing."}},{"@type":"Question","name":"Can I talk without giving my name?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use a nickname or no name at all."}},{"@type":"Question","name":"Do I need to sign up or log in?","acceptedAnswer":{"@type":"Answer","text":"No. An e-mail address is enough. FJU Connect members can also log in."}},{"@type":"Question","name":"I'm not Japanese. Can I use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any young person living in Japan can."}},{"@type":"Question","name":"When will I get a reply?","acceptedAnswer":{"@type":"Answer","text":"Messages are answered in order, so it may take some time. You get an e-mail when there is a reply."}},{"@type":"Question","name":"Who reads my messages?","acceptedAnswer":{"@type":"Answer","text":"Only HELP staff. Nothing is made public."}},{"@type":"Question","name":"I lost my reference number.","acceptedAnswer":{"@type":"Answer","text":"No problem. The button in your e-mail opens the conversation at any time."}},{"@type":"Question","name":"Will you try to convert me to a religion?","acceptedAnswer":{"@type":"Answer","text":"No. If you want to talk about faith, you can, whenever you wish."}}]}]}</script>
 </head>
 <body data-help-pagina="inicio">
@@ -53,6 +53,10 @@
       <p class="selo">HELP</p>
       <h1>You don't have to go through this alone.<br>HELP will listen.</h1>
       <p class="sub">Free and anonymous support for young people living in Japan.</p>
+      <div id="opcoes">
+        <p class="menu-titulo">Which is closest to how you feel?</p>
+        <div class="menu"><a class="opcao" href="/help/en/consulta/?o=conversar">I just want to talk</a><a class="opcao" href="/help/en/consulta/?o=morrer">I have questions about wanting to die</a><a class="opcao" href="/help/en/consulta/?o=entender">I want to talk with someone who understands me</a><a class="opcao" href="/help/en/consulta/?o=desabafar">I need to let it out</a><a class="opcao" href="/help/en/consulta/?o=palavra">I need a word</a><a class="opcao" href="/help/en/consulta/?o=motivacao">I want some words of encouragement</a><a class="opcao" href="/help/en/consulta/?o=vazio">I feel empty inside</a><a class="opcao" href="/help/en/consulta/?o=ajuda">I want help</a><a class="opcao" href="/help/en/consulta/?o=naosei">I don't know what I want, but I need help</a></div>
+      </div>
       <div class="acoes">
         <a class="btn btn-principal" href="/help/en/consulta/">Talk to us (free)</a>
         <a class="btn btn-secundario" href="/help/en/acompanhar/">See my reply</a>
@@ -60,13 +64,6 @@
       <p class="aviso urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>The call may not be answered right away.</small></p>
     </div>
     <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span></div></div>
-  </div>
-</section>
-
-<section class="bloco" id="opcoes">
-  <div class="bloco-in">
-    <h2>Which is closest to how you feel?</h2>
-    <div class="menu"><a class="opcao" href="/help/en/consulta/?o=conversar">I just want to talk</a><a class="opcao" href="/help/en/consulta/?o=morrer">I have questions about wanting to die</a><a class="opcao" href="/help/en/consulta/?o=entender">I want to talk with someone who understands me</a><a class="opcao" href="/help/en/consulta/?o=desabafar">I need to let it out</a><a class="opcao" href="/help/en/consulta/?o=palavra">I need a word</a><a class="opcao" href="/help/en/consulta/?o=motivacao">I want some words of encouragement</a><a class="opcao" href="/help/en/consulta/?o=vazio">I feel empty inside</a><a class="opcao" href="/help/en/consulta/?o=ajuda">I want help</a><a class="opcao" href="/help/en/consulta/?o=naosei">I don't know what I want, but I need help</a></div>
   </div>
 </section>
 
@@ -106,6 +103,13 @@
 </section>
 <div class="barra-fixa"><a class="btn btn-escuro" href="/help/en/consulta/">Talk to us (free)</a></div>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">Are you sure you don't want to talk?</h2>
+  <p>One sentence is enough. You can come back any time.</p>
+  <a class="btn btn-escuro btn-largo" href="/help/en/consulta/?o=conversar">I want to talk</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">Not now</button>
+  <p class="ajuda">If it is urgent, call: <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
@@ -116,6 +120,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

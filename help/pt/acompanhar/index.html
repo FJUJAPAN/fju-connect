@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
 
 </head>
 <body data-help-pagina="acompanhar">
@@ -73,6 +73,13 @@
   </div>
 </section>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">Você tem certeza que não quer conversar?</h2>
+  <p>Pode ser só uma frase. E você pode voltar quando quiser.</p>
+  <a class="btn btn-escuro btn-largo" href="/help/pt/consulta/?o=conversar">Quero conversar</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">Agora não</button>
+  <p class="ajuda">Se for urgente, ligue: <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
@@ -83,6 +90,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

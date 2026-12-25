@@ -347,7 +347,7 @@ body{background:#f5f7fa}
 // Polo edits are stored only in this browser (localStorage). Production requires a secure backend.
 const WHATSAPP = '819099471661';
 const STORE_KEY = 'fju-connect-polos-v1';
-const LANG_KEY = 'fju-connect-lang';
+const LANG_KEY = 'fju-connect-lang-v2';
 const initialPolos = [
   {
     "id": "hamamatsu",
@@ -697,7 +697,7 @@ let referencePoloId='';
 let searchText='';
 let editingId=null;
 const locale=()=>translations[lang];
-function browserLanguage(){try{const saved=localStorage.getItem(LANG_KEY);if(saved && translations[saved])return saved}catch{}const l=(navigator.language||'ja').toLowerCase();return l.startsWith('pt')?'pt':l.startsWith('en')?'en':'ja'}
+function browserLanguage(){try{const saved=localStorage.getItem(LANG_KEY);if(saved && translations[saved])return saved}catch{}return 'ja'}
 let lang=browserLanguage();
 function persistPolos(){try{localStorage.setItem(STORE_KEY,JSON.stringify(polos))}catch{setEditorStatus('Browser storage is unavailable. Export your data as JSON.')}}
 function applyLanguage(next){

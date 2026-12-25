@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Talk to us | HELP (free and anonymous)","url":"https://www.fju.jp/help/en/consulta/","inLanguage":"en","description":"HELP message form. Write without signing up or giving your name. It is free."}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -47,23 +47,15 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="chat">
-  <div class="chat-topo">
-    <span class="chat-avatar" aria-hidden="true">H</span>
-    <div class="chat-nome"><h1>HELP</h1><small>A reply may take some time</small></div>
-    <button id="chat-apagar" class="chat-link" type="button" hidden>Erase from this device</button>
-  </div>
-  <p class="chat-urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　The call may not be answered right away.</p>
-  <noscript><p class="aviso">Please enable JavaScript to use this page.</p></noscript>
-
-  <div id="chat-inicio" class="chat-area">
-    <div class="chat-corpo">
-      <div class="msg equipe">Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.</div>
-      <div id="chat-menu" class="menu">
-        <p class="menu-titulo">Which is closest to how you feel?</p>
-        <button type="button" class="opcao" data-opcao="conversar" data-resposta="Sure. Say whatever you like.">I just want to talk</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Thank you for saying it. If you feel in danger right now, call 090-9947-1661. The call may not be answered right away.">I have questions about wanting to die</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Your own words are fine. Take your time.">I want to talk with someone who understands me</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="It doesn't need to be tidy. Write it as it comes.">I need to let it out</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="All right. If you tell me a little about how you are, the word will be for you.">I need a word</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="All right. Tell me what happened, as much as you can.">I want some words of encouragement</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="You don't need to know why. Tell me what it feels like.">I feel empty inside</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="I'm glad you came. Tell it little by little.">I want help</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="It's okay not to know. We can work it out together.">I don't know what I want, but I need help</button>
-      </div>
-      <div id="login-box" class="login-box" hidden>
+<section id="antes" class="pagina">
+  <div class="pagina-in">
+    <h1>Which is closest to how you feel?</h1>
+    <p class="aviso urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>The call may not be answered right away.</small></p>
+    <div id="chat-menu" class="menu">
+      <button type="button" class="opcao" data-opcao="conversar" data-resposta="Sure. Say whatever you like.">I just want to talk</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Thank you for saying it. If you feel in danger right now, call 090-9947-1661. The call may not be answered right away.">I have questions about wanting to die</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Your own words are fine. Take your time.">I want to talk with someone who understands me</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="It doesn't need to be tidy. Write it as it comes.">I need to let it out</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="All right. If you tell me a little about how you are, the word will be for you.">I need a word</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="All right. Tell me what happened, as much as you can.">I want some words of encouragement</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="You don't need to know why. Tell me what it feels like.">I feel empty inside</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="I'm glad you came. Tell it little by little.">I want help</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="It's okay not to know. We can work it out together.">I don't know what I want, but I need help</button>
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>Write without choosing</button></p>
+    <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">FJU Connect member? Log in</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
         <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
@@ -72,6 +64,20 @@
         <button class="btn btn-escuro btn-largo" type="submit">Log in</button>
       </form>
     </div>
+  </div>
+</section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>A reply may take some time</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>Erase from this device</button>
+  </div>
+  <p class="chat-urgente">If it is urgent, call: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　The call may not be answered right away.</p>
+  <noscript><p class="aviso">Please enable JavaScript to use this page.</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">Hi. Choose an option or just write. These first lines are automatic; after you send, a person at HELP reads and replies.</div>
       <div id="chat-previa" class="msg voce" hidden></div>
       <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
@@ -113,6 +119,13 @@
   <div id="conversa" class="chat-area" hidden></div>
 </section>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">Are you sure you don't want to talk?</h2>
+  <p>One sentence is enough. You can come back any time.</p>
+  <a class="btn btn-escuro btn-largo" href="/help/en/consulta/?o=conversar">I want to talk</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">Not now</button>
+  <p class="ajuda">If it is urgent, call: <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
@@ -123,6 +136,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

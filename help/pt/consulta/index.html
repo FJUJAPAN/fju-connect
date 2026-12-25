@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-7">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-9">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quero conversar | HELP (gratuito e anônimo)","url":"https://www.fju.jp/help/pt/consulta/","inLanguage":"pt-BR","description":"Formulário do HELP. Envie sua mensagem sem cadastro e sem se identificar. É gratuito."}</script>
 </head>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -47,23 +47,15 @@
   </div>
 </header>
 <main id="conteudo">
-<section class="chat">
-  <div class="chat-topo">
-    <span class="chat-avatar" aria-hidden="true">H</span>
-    <div class="chat-nome"><h1>HELP</h1><small>A resposta pode levar algum tempo</small></div>
-    <button id="chat-apagar" class="chat-link" type="button" hidden>Apagar deste aparelho</button>
-  </div>
-  <p class="chat-urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　Pode acontecer de a ligação não ser atendida na hora.</p>
-  <noscript><p class="aviso">Para usar esta página, ative o JavaScript.</p></noscript>
-
-  <div id="chat-inicio" class="chat-area">
-    <div class="chat-corpo">
-      <div class="msg equipe">Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.</div>
-      <div id="chat-menu" class="menu">
-        <p class="menu-titulo">O que chega mais perto do que você sente?</p>
-        <button type="button" class="opcao" data-opcao="conversar" data-resposta="Claro. Pode falar à vontade.">Só quero conversar</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Obrigado por dizer isso. Se você sentir que está em perigo agora, ligue 090-9947-1661. Pode acontecer de a ligação não ser atendida na hora.">Tenho dúvidas sobre a vontade de morrer</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Do seu jeito está bom. Conte com calma.">Quero conversar com alguém que me entenda</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="Não precisa estar organizado. Escreva como vier.">Quero desabafar</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="Certo. Se contar um pouco de como você está, a palavra será para você.">Preciso de uma palavra</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="Certo. Conte o que aconteceu, até onde conseguir.">Quero uma palavra de motivação</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="Não precisa saber o motivo. Conte como é esse vazio.">Sinto um vazio por dentro</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="Que bom que você veio. Pode contar aos poucos o que está acontecendo.">Quero ajuda</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="Tudo bem não saber. A gente descobre junto.">Não sei o que quero, mas preciso de ajuda</button>
-      </div>
-      <div id="login-box" class="login-box" hidden>
+<section id="antes" class="pagina">
+  <div class="pagina-in">
+    <h1>O que chega mais perto do que você sente?</h1>
+    <p class="aviso urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>Pode acontecer de a ligação não ser atendida na hora.</small></p>
+    <div id="chat-menu" class="menu">
+      <button type="button" class="opcao" data-opcao="conversar" data-resposta="Claro. Pode falar à vontade.">Só quero conversar</button><button type="button" class="opcao" data-opcao="morrer" data-resposta="Obrigado por dizer isso. Se você sentir que está em perigo agora, ligue 090-9947-1661. Pode acontecer de a ligação não ser atendida na hora.">Tenho dúvidas sobre a vontade de morrer</button><button type="button" class="opcao" data-opcao="entender" data-resposta="Do seu jeito está bom. Conte com calma.">Quero conversar com alguém que me entenda</button><button type="button" class="opcao" data-opcao="desabafar" data-resposta="Não precisa estar organizado. Escreva como vier.">Quero desabafar</button><button type="button" class="opcao" data-opcao="palavra" data-resposta="Certo. Se contar um pouco de como você está, a palavra será para você.">Preciso de uma palavra</button><button type="button" class="opcao" data-opcao="motivacao" data-resposta="Certo. Conte o que aconteceu, até onde conseguir.">Quero uma palavra de motivação</button><button type="button" class="opcao" data-opcao="vazio" data-resposta="Não precisa saber o motivo. Conte como é esse vazio.">Sinto um vazio por dentro</button><button type="button" class="opcao" data-opcao="ajuda" data-resposta="Que bom que você veio. Pode contar aos poucos o que está acontecendo.">Quero ajuda</button><button type="button" class="opcao" data-opcao="naosei" data-resposta="Tudo bem não saber. A gente descobre junto.">Não sei o que quero, mas preciso de ajuda</button>
+    </div>
+    <p><button id="chat-pular" type="button" class="btn btn-secundario btn-largo" disabled>Escrever sem escolher</button></p>
+    <div id="login-box" class="login-box" hidden>
       <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">Sou membro do FJU Connect: entrar</button>
       <form id="form-login" class="form cartao" method="post" novalidate hidden>
         <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
@@ -72,6 +64,20 @@
         <button class="btn btn-escuro btn-largo" type="submit">Entrar</button>
       </form>
     </div>
+  </div>
+</section>
+<section class="chat" hidden>
+  <div class="chat-topo">
+    <span class="chat-avatar" aria-hidden="true">H</span>
+    <div class="chat-nome"><b>HELP</b><small>A resposta pode levar algum tempo</small></div>
+    <button id="chat-apagar" class="chat-link" type="button" hidden>Apagar deste aparelho</button>
+  </div>
+  <p class="chat-urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a>　Pode acontecer de a ligação não ser atendida na hora.</p>
+  <noscript><p class="aviso">Para usar esta página, ative o JavaScript.</p></noscript>
+
+  <div id="chat-inicio" class="chat-area">
+    <div class="chat-corpo">
+      <div class="msg equipe">Oi. Escolha uma opção ou escreva direto. Estas primeiras frases são automáticas; depois que você enviar, uma pessoa do HELP lê e responde.</div>
       <div id="chat-previa" class="msg voce" hidden></div>
       <div id="chat-resposta" class="msg equipe" aria-live="polite" hidden></div>
     </div>
@@ -113,6 +119,13 @@
   <div id="conversa" class="chat-area" hidden></div>
 </section>
 </main>
+<dialog id="saida" class="saida" aria-labelledby="saida-titulo">
+  <h2 id="saida-titulo">Você tem certeza que não quer conversar?</h2>
+  <p>Pode ser só uma frase. E você pode voltar quando quiser.</p>
+  <a class="btn btn-escuro btn-largo" href="/help/pt/consulta/?o=conversar">Quero conversar</a>
+  <button id="saida-sair" type="button" class="btn btn-secundario btn-largo">Agora não</button>
+  <p class="ajuda">Se for urgente, ligue: <a href="tel:+819099471661">090-9947-1661</a></p>
+</dialog>
 <footer class="rodape">
   <div class="rodape-in">
     <div class="rodape-marca"><img src="/help/assets/carta.svg" alt="" width="24" height="32"><b>HELP</b></div>
@@ -123,6 +136,6 @@
     <p class="copy">© 2026 HELP</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261225-7"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-9"></script>
 </body>
 </html>

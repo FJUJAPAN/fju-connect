@@ -226,3 +226,10 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"]
 .opcao:hover,.opcao:focus-visible,.opcao[aria-pressed="true"]{border-color:#1d1d1f;background:#FFF3C4}
 .chat-corpo>.msg{flex:none}
 .chat-corpo .opcao{padding:9px 14px;font-size:14px}.chat-corpo .menu{gap:6px}
+
+.chat[hidden],#antes[hidden]{display:none}
+.chat-nome b{display:block;font-size:17px;line-height:1.3}
+[data-help-pagina="consulta"] .pagina h1{font-size:clamp(22px,6vw,30px)}
+.heroi .menu{margin:6px 0 18px}.heroi .opcao{padding:10px 14px;font-size:14px}
+.saida{border:3px solid #1d1d1f;border-radius:22px;padding:24px 20px;width:min(92vw,420px);text-align:center}
+.saida::backdrop{background:#0008}.saida .btn{margin-top:10px}.saida h2{margin:0 0 8px;font-size:20px}.saida h2::before{display:none}
