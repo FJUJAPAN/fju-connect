@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DOMINIO = "https://www.fju.jp";
 const SITE_KEY = "0x4AAAAAAGymBMrKSfo-iEe5";
-const VERSAO = "20261217-2";
+const VERSAO = "20261225-1";
 const TEL = "090-9947-1661";
 const TEL_LINK = "tel:+819099471661";
 
@@ -24,24 +24,28 @@ const F = {
     opcionalTitulo: "任意の項目（書かなくても大丈夫です）", apelido: "ニックネーム", faixa: "年代", provincia: "お住まいの都道府県",
     naoInformar: "答えない", email: "メールアドレス（必須）",
     emailAjuda: "相談の画面を開くリンクをこのメールアドレスに送ります。返信が届いたときもお知らせします。名前は必要ありません。",
-    consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します", enviar: "送信する",
+    consentimento: "<a href=\"{priv}\">プライバシーポリシー</a>に同意します（健康や信仰など、書いた内容を相談のために取り扱うことを含みます）", enviar: "送信する",
     membroTitulo: "FJU Connectにログイン中です", membroSim: "名前を出して相談する", membroNao: "名前を出さずに相談する",
     membroAjuda: "名前を出さずに相談すると、スタッフにはあなたの名前は表示されません。",
     protocolo: "受付番号", chave: "キー", abrir: "返信を見る", meusCasos: "あなたの相談",
     salvos: "この端末に保存した相談", ou: "受付番号とキーを入力",
     semJs: "このページを使うにはJavaScriptを有効にしてください。",
+    urgente: "急ぎのときは、お電話ください：", urgenteNota: "すぐに出られないこともあります。",
+    loginBotao: "FJU Connectの会員はログイン", loginEmail: "メールアドレス", loginSenha: "パスワード", loginEntrar: "ログインする",
   },
   pt: {
     tema: "Assunto", escolha: "Escolha uma opção", mensagem: "Mensagem", mensagemAjuda: "Até 4000 caracteres",
     opcionalTitulo: "Opcional (não precisa preencher)", apelido: "Apelido", faixa: "Idade", provincia: "Província onde mora",
     naoInformar: "Prefiro não dizer", email: "E-mail (obrigatório)",
     emailAjuda: "Enviamos para este e-mail o link da sua conversa e avisamos quando houver resposta. Seu nome não é necessário.",
-    consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>", enviar: "Enviar",
+    consentimento: "Concordo com a <a href=\"{priv}\">política de privacidade</a>, inclusive com o uso do que eu escrever sobre saúde ou fé para me atender", enviar: "Enviar",
     membroTitulo: "Você está logado no FJU Connect", membroSim: "Enviar com meu nome", membroNao: "Enviar sem me identificar",
     membroAjuda: "Se você enviar sem se identificar, a equipe não vê o seu nome.",
     protocolo: "Protocolo", chave: "Chave", abrir: "Ver resposta", meusCasos: "Suas conversas",
     salvos: "Conversas salvas neste aparelho", ou: "Digite o protocolo e a chave",
     semJs: "Para usar esta página, ative o JavaScript.",
+    urgente: "Se for urgente, ligue:", urgenteNota: "Pode acontecer de a ligação não ser atendida na hora.",
+    loginBotao: "Sou membro do FJU Connect: entrar", loginEmail: "E-mail", loginSenha: "Senha", loginEntrar: "Entrar",
   },
 };
 
@@ -125,6 +129,25 @@ function rodape(lang) {
 `;
 }
 
+// Telefone para quem tem pressa (único número publicado no HELP).
+function urgente(lang) {
+  const f = F[lang];
+  return `<p class="aviso urgente">${esc(f.urgente)} <a href="${TEL_LINK}"><b>${TEL}</b></a><br><small>${esc(f.urgenteNota)}</small></p>`;
+}
+
+function loginBox(lang) {
+  const f = F[lang];
+  return `<div id="login-box" class="login-box" hidden>
+      <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">${esc(f.loginBotao)}</button>
+      <form id="form-login" class="form cartao" method="post" novalidate hidden>
+        <label class="campo"><span>${esc(f.loginEmail)}</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>${esc(f.loginSenha)}</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="btn btn-escuro btn-largo" type="submit">${esc(f.loginEntrar)}</button>
+      </form>
+    </div>`;
+}
+
 function organizacao() {
   return { "@type": "Organization", "@id": `${DOMINIO}/help/#org`, name: "FJU JAPAN", url: `${DOMINIO}/`,
     logo: `${DOMINIO}/help/assets/icone-512.png`, telephone: "+81-90-9947-1661", email: "fjujapao@gmail.com",
@@ -154,6 +177,7 @@ function landing(lang) {
         <a class="btn btn-principal" href="${t.base}consulta/">${esc(L.botao)}</a>
         <a class="btn btn-secundario" href="${t.base}acompanhar/">${esc(L.botao2)}</a>
       </div>
+      ${urgente(lang)}
     </div>
     <div class="heroi-carta" aria-hidden="true"><div class="carta-grande"><span>HELP</span><small>FJU JAPAN</small></div></div>
   </div>
@@ -210,7 +234,10 @@ function consulta(lang) {
     <p class="intro">${esc(C.intro)}</p>
     <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
 
-    <form id="form-help" class="form" novalidate data-sitekey="${SITE_KEY}">
+    ${urgente(lang)}
+    ${loginBox(lang)}
+
+    <form id="form-help" class="form" method="post" novalidate data-sitekey="${SITE_KEY}">
       <div id="membro-box" class="membro" hidden>
         <p class="membro-titulo">${esc(f.membroTitulo)}</p>
         <label class="radio"><input type="radio" name="identificado" value="sim" checked> ${esc(f.membroSim)}</label>
@@ -244,7 +271,7 @@ function consulta(lang) {
       <label class="check"><input type="checkbox" name="consentimento" required> <span>${f.consentimento.replace("{priv}", t.base + "privacidade/")}</span></label>
       <div id="help-turnstile" class="turnstile so-publico"></div>
       <p id="form-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.enviar)}</button>
+      <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.enviar)}</button>
     </form>
 
     <div id="resultado" class="resultado" hidden tabindex="-1"></div>
@@ -260,15 +287,17 @@ function acompanhar(lang) {
   <div class="pagina-in">
     <h1>${esc(A.h1)}</h1>
     <noscript><p class="aviso">${esc(f.semJs)}</p></noscript>
+    ${urgente(lang)}
+    ${loginBox(lang)}
     <div id="conversa" class="conversa" hidden></div>
     <div id="lista-membro" class="cartao" hidden><h2>${esc(f.meusCasos)}</h2><ul class="casos"></ul></div>
     <div id="lista-salvos" class="cartao" hidden><h2>${esc(f.salvos)}</h2><ul class="casos"></ul></div>
-    <form id="form-abrir" class="form cartao" novalidate>
+    <form id="form-abrir" class="form cartao" method="post" novalidate>
       <h2>${esc(f.ou)}</h2>
       <label class="campo"><span>${esc(f.protocolo)}</span><input name="protocolo" placeholder="HELP-XXXXXX" autocapitalize="characters" autocomplete="off" required></label>
       <label class="campo"><span>${esc(f.chave)}</span><input name="chave" autocomplete="off" spellcheck="false" required></label>
       <p id="abrir-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">${esc(f.abrir)}</button>
+      <button class="btn btn-escuro btn-largo" type="submit" disabled>${esc(f.abrir)}</button>
     </form>
   </div>
 </section>
@@ -304,7 +333,7 @@ for (const lang of ["ja", "pt"]) {
 }
 
 // Sitemap: início do FJU Connect + páginas indexáveis do HELP (acompanhar fica de fora: é pessoal).
-const hoje = "2026-12-17";
+const hoje = "2026-12-25";
 const paginas = ["", "consulta", "privacidade"];
 const entradas = [`  <url><loc>${DOMINIO}/</loc><lastmod>${hoje}</lastmod></url>`];
 for (const p of paginas) {

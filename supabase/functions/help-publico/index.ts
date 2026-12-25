@@ -96,6 +96,7 @@ async function emailConfirmacao(para: string, idioma: string, protocolo: string,
 <div style="background:#FFC400;color:#1d1d1f;border-radius:16px 16px 0 0;padding:16px 20px;font-weight:900;letter-spacing:.5px">HELP – FJU JAPAN</div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:22px 20px;border:1px solid #f1e3a8;border-top:0">${corpo}
 <p style="margin:22px 0 4px"><a href="${esc(link)}" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700">${esc(botao)}</a></p>
+<p style="margin:18px 0 0;font-size:14px">${pt ? "Se for urgente, ligue" : "急ぎのときは、お電話ください"}：<a href="tel:+819099471661"><b>090-9947-1661</b></a></p>
 </div><p style="color:#8a7a3c;font-size:12px;text-align:center;margin:14px 0 0">${pt ? "Este e-mail é automático." : "このメールは自動送信です。"}</p></div></body></html>`;
   const transporte = nodemailer.createTransport({
     host: "smtp.gmail.com", port: 465, secure: true,

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="/help/assets/help.css?v=20261217-2">
+  <link rel="stylesheet" href="/help/assets/help.css?v=20261225-1">
 
 </head>
 <body data-help-pagina="acompanhar">
@@ -49,15 +49,25 @@
   <div class="pagina-in">
     <h1>Ver resposta</h1>
     <noscript><p class="aviso">Para usar esta página, ative o JavaScript.</p></noscript>
+    <p class="aviso urgente">Se for urgente, ligue: <a href="tel:+819099471661"><b>090-9947-1661</b></a><br><small>Pode acontecer de a ligação não ser atendida na hora.</small></p>
+    <div id="login-box" class="login-box" hidden>
+      <button id="login-botao" class="btn btn-secundario btn-largo" type="button" aria-expanded="false" aria-controls="form-login">Sou membro do FJU Connect: entrar</button>
+      <form id="form-login" class="form cartao" method="post" novalidate hidden>
+        <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
+        <label class="campo"><span>Senha</span><input name="senha" type="password" autocomplete="current-password" required></label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="btn btn-escuro btn-largo" type="submit">Entrar</button>
+      </form>
+    </div>
     <div id="conversa" class="conversa" hidden></div>
     <div id="lista-membro" class="cartao" hidden><h2>Suas conversas</h2><ul class="casos"></ul></div>
     <div id="lista-salvos" class="cartao" hidden><h2>Conversas salvas neste aparelho</h2><ul class="casos"></ul></div>
-    <form id="form-abrir" class="form cartao" novalidate>
+    <form id="form-abrir" class="form cartao" method="post" novalidate>
       <h2>Digite o protocolo e a chave</h2>
       <label class="campo"><span>Protocolo</span><input name="protocolo" placeholder="HELP-XXXXXX" autocapitalize="characters" autocomplete="off" required></label>
       <label class="campo"><span>Chave</span><input name="chave" autocomplete="off" spellcheck="false" required></label>
       <p id="abrir-erro" class="erro" role="alert" hidden></p>
-      <button class="btn btn-escuro btn-largo" type="submit">Ver resposta</button>
+      <button class="btn btn-escuro btn-largo" type="submit" disabled>Ver resposta</button>
     </form>
   </div>
 </section>
@@ -71,6 +81,6 @@
     <p class="copy">© 2026 FJU JAPAN</p>
   </div>
 </footer>
-<script type="module" src="/help/assets/help.js?v=20261217-2"></script>
+<script type="module" src="/help/assets/help.js?v=20261225-1"></script>
 </body>
 </html>

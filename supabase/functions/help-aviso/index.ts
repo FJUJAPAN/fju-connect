@@ -7,9 +7,11 @@ import nodemailer from "npm:nodemailer@6.9.16";
 // Nenhum aviso leva o texto da conversa.
 // Eventos:
 //   novo      → e-mail + push para a equipe HELP (supervisores, atendentes ativos e Nacional)
-//   mensagem  → push para o responsável do caso (ou para a equipe, se o caso ainda não tem responsável)
+//   mensagem  → push para o responsável do caso (ou para a equipe, se o caso ainda não tem responsável);
+//               se o caso for urgente, também e-mail
 //   resposta  → e-mail (e push, se for membro) para a pessoa
-//   atraso    → e-mail + push para supervisores e responsáveis (caso há 24h+ sem resposta)
+//   atraso    → e-mail + push para supervisores e responsáveis; repete até haver resposta
+//               (urgente: de hora em hora; normal: após 24h e depois a cada 12h)
 //   teste_email → e-mail de teste só para a própria conta remetente
 // Remetente sempre fjujapao@gmail.com (secret GMAIL_APP_PASSWORD).
 
@@ -143,13 +145,14 @@ Deno.serve(async (req) => {
     if (evento === "atraso") {
       const ids: string[] = Array.isArray(corpo?.ids) ? corpo.ids.filter((x: unknown) => typeof x === "string" && UUID.test(x)) : [];
       if (!ids.length) return Response.json({ error: "Pedido inválido" }, { status: 400 });
-      const { data: casos } = await admin.from("help_atendimentos").select("id, protocolo, atribuido_a").in("id", ids);
+      const { data: casos } = await admin.from("help_atendimentos").select("id, protocolo, atribuido_a, prioridade").in("id", ids);
       const destinos = [...await equipe(admin, true), ...(casos ?? []).map((c: { atribuido_a: string | null }) => c.atribuido_a).filter(Boolean) as string[]];
       const n = ids.length;
-      const titulo = n === 1 ? "1 caso está há mais de 24h sem resposta" : `${n} casos estão há mais de 24h sem resposta`;
+      const urgente = (casos ?? []).some((c: { prioridade: string }) => c.prioridade === "alta");
+      const titulo = (urgente ? "URGENTE · " : "") + (n === 1 ? "1 caso espera resposta" : `${n} casos esperam resposta`);
       const lista = (casos ?? []).map((c: { id: string; protocolo: string }) =>
         `<li><a href="${esc(PAINEL + "?id=" + c.id)}">${esc(c.protocolo)}</a></li>`).join("");
-      const emails = await enviarEmail(await emailsDe(admin, destinos), "HELP · Caso sem resposta há 24h",
+      const emails = await enviarEmail(await emailsDe(admin, destinos), `HELP · ${titulo}`,
         layout(titulo, `<p>Alguém escreveu e ainda espera resposta.</p><ul>${lista}</ul>`, PAINEL, "Abrir painel HELP", "Este e-mail é automático."),
         `${titulo}. Abra o painel: ${PAINEL}`);
       const pushes = await push(admin, destinos, titulo + ".", PAINEL, "help-atraso");
@@ -161,21 +164,25 @@ Deno.serve(async (req) => {
     const caso = await lerCaso(admin, id);
     if (!caso) return Response.json({ sucesso: true, motivo: "Caso não encontrado" });
     const linkPainel = PAINEL + "?id=" + caso.id;
+    const marca = caso.prioridade === "alta" ? "URGENTE · " : "";
 
     if (evento === "novo") {
       const destinos = await equipe(admin);
       const emails = await enviarEmail(await emailsDe(admin, destinos),
-        `HELP · Novo caso · ${TEMAS[caso.tema] ?? caso.tema}`,
-        layout("Novo caso no HELP", resumoEquipe(caso), linkPainel, "Abrir no painel HELP", "Este e-mail é automático."),
+        `${marca}HELP · Novo caso · ${TEMAS[caso.tema] ?? caso.tema}`,
+        layout(marca + "Novo caso no HELP", resumoEquipe(caso), linkPainel, "Abrir no painel HELP", "Este e-mail é automático."),
         `Novo caso no HELP (${caso.protocolo}). Abra no painel: ${linkPainel}`);
-      const pushes = await push(admin, destinos, `Novo caso: ${TEMAS[caso.tema] ?? caso.tema} (${caso.protocolo})`, linkPainel, "help-" + caso.id);
+      const pushes = await push(admin, destinos, `${marca}Novo caso: ${TEMAS[caso.tema] ?? caso.tema} (${caso.protocolo})`, linkPainel, "help-" + caso.id);
       return Response.json({ sucesso: true, emails, pushes });
     }
 
     if (evento === "mensagem") {
       const destinos = caso.atribuido_a ? [caso.atribuido_a] : await equipe(admin);
-      const pushes = await push(admin, destinos, `Nova mensagem no caso ${caso.protocolo}.`, linkPainel, "help-" + caso.id);
-      return Response.json({ sucesso: true, pushes });
+      const emails = marca ? await enviarEmail(await emailsDe(admin, destinos), `${marca}HELP · Nova mensagem`,
+        layout(marca + "Nova mensagem", resumoEquipe(caso), linkPainel, "Abrir no painel HELP", "Este e-mail é automático."),
+        `${marca}Nova mensagem no caso ${caso.protocolo}: ${linkPainel}`) : 0;
+      const pushes = await push(admin, destinos, `${marca}Nova mensagem no caso ${caso.protocolo}.`, linkPainel, "help-" + caso.id);
+      return Response.json({ sucesso: true, emails, pushes });
     }
 
     // resposta → pessoa (sem o texto)
@@ -203,7 +210,8 @@ Deno.serve(async (req) => {
       ? `<p>Seu protocolo: <b>${esc(caso.protocolo)}</b></p><p>Toque no botão abaixo para ler a resposta e continuar a conversa.</p>`
       : `<p>受付番号：<b>${esc(caso.protocolo)}</b></p><p>下のボタンから返信を確認して、そのまま相談を続けられます。</p>`;
     const emails = await enviarEmail([acesso.contato_email], titulo,
-      layout(titulo, corpoPessoa, link, pt ? "Abrir minha conversa" : "相談の画面を開く", rodape),
+      layout(titulo, corpoPessoa + (pt ? "<p>Se for urgente, ligue: <b>090-9947-1661</b></p>" : "<p>急ぎのときは、お電話ください：<b>090-9947-1661</b></p>"),
+        link, pt ? "Abrir minha conversa" : "相談の画面を開く", rodape),
       `${titulo} (${caso.protocolo}): ${link}`);
     return Response.json({ sucesso: true, emails });
   } catch (erro) {

@@ -182,3 +182,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tinta);b
 html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .chamada p,html[lang="ja"] .sub{word-break:auto-phrase}
 .marca-txt small,.topo-nav .link,.botao-topo{white-space:nowrap}
 @media (max-width:380px){.topo-nav .link{padding:8px 6px;font-size:12px}.botao-topo{padding:9px 10px;font-size:12px}}
+
+/* Telefone para urgências e botão de login */
+.urgente{margin:16px 0}
+.urgente a{color:inherit;font-size:19px;white-space:nowrap}
+.login-box{display:grid;gap:12px;margin:0 0 18px}
+.login-box[hidden],.login-box form[hidden]{display:none}
+.resultado,.conversa{scroll-margin-top:84px}

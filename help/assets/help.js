@@ -11,7 +11,7 @@ const SALVOS = "help-fju-casos";
 
 const T = {
   ja: {
-    obrigatorio: "相談の種類とメッセージを入力してください。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
+    obrigatorio: "相談の種類とメッセージを入力してください。", login: "メールアドレスまたはパスワードが正しくありません。", email_obrigatorio: "メールアドレスを入力してください。返信のお知らせと相談の画面のリンクを送ります。", consentimento: "プライバシーポリシーへの同意が必要です。",
     turnstile: "確認が終わるまで少し待ってから、もう一度送信してください。", enviando: "送信中…",
     limite: "短い時間に送信が多すぎます。しばらくしてからもう一度お試しください。",
     turnstile_invalido: "確認に失敗しました。ページを再読み込みして、もう一度お試しください。",
@@ -30,7 +30,7 @@ const T = {
     vazio: "まだ返信はありません。返信が届くとここに表示されます。", outro: "別の相談を開く",
   },
   pt: {
-    obrigatorio: "Escolha o assunto e escreva sua mensagem.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
+    obrigatorio: "Escolha o assunto e escreva sua mensagem.", login: "E-mail ou senha incorretos.", email_obrigatorio: "Informe seu e-mail. É por ele que você recebe o link da conversa e o aviso de resposta.", consentimento: "É preciso concordar com a política de privacidade.",
     turnstile: "Espere a verificação terminar e envie de novo.", enviando: "Enviando…",
     limite: "Muitos envios em pouco tempo. Tente de novo daqui a pouco.",
     turnstile_invalido: "A verificação falhou. Recarregue a página e tente de novo.",
@@ -116,15 +116,22 @@ async function iniciarConsulta() {
   const texto = form.elements.texto, contador = $("#contador");
   texto.addEventListener("input", () => { contador.textContent = texto.value.length; });
 
-  const s = await sessao();
-  const membro = !!s;
-  if (membro) {
+  const enviarBotao = form.querySelector('button[type="submit"]');
+  let membro = false, tokenTs = "", widget;
+  // Registrado antes de qualquer espera: o texto nunca segue pelo envio nativo do navegador.
+  form.addEventListener("submit", enviarMensagem);
+
+  const virarMembro = () => {
+    membro = true;
     $("#membro-box").hidden = false;
+    $("#login-box").hidden = true;
     form.querySelectorAll(".so-publico").forEach((n) => { n.hidden = true; });
-  }
+  };
+  if (await sessao()) virarMembro();
+  else prepararLogin(virarMembro);
+  enviarBotao.disabled = false;
 
   // Turnstile só para quem não está logado.
-  let tokenTs = "", widget;
   if (!membro) {
     const render = () => {
       if (typeof window.turnstile?.render !== "function") return setTimeout(render, 300);
@@ -136,8 +143,9 @@ async function iniciarConsulta() {
     render();
   }
 
-  form.addEventListener("submit", async (ev) => {
+  async function enviarMensagem(ev) {
     ev.preventDefault();
+    if (enviarBotao.disabled) return;
     erro.hidden = true;
     const d = Object.fromEntries(new FormData(form));
     if (!d.tema || !String(d.texto || "").trim()) return mostrarErro(erro, "obrigatorio");
@@ -172,6 +180,33 @@ async function iniciarConsulta() {
       mostrarErro(erro, e.message);
       if (widget !== undefined && window.turnstile) { window.turnstile.reset(widget); tokenTs = ""; }
     } finally { botao.disabled = false; botao.textContent = rotulo; }
+  }
+}
+
+// ───────────── Entrar com a conta do FJU Connect ─────────────
+function prepararLogin(aoEntrar) {
+  const box = $("#login-box"), abrir = $("#login-botao"), form = $("#form-login"), erro = $("#login-erro");
+  box.hidden = false;
+  abrir.addEventListener("click", () => {
+    form.hidden = !form.hidden;
+    abrir.setAttribute("aria-expanded", String(!form.hidden));
+    if (!form.hidden) form.elements.email.focus();
+  });
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    erro.hidden = true;
+    const botao = form.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    try {
+      const c = await db();
+      if (!c) return mostrarErro(erro, "rede");
+      const { error } = await c.auth.signInWithPassword({ email: form.elements.email.value.trim(), password: form.elements.senha.value });
+      if (error) return mostrarErro(erro, "login");
+      form.elements.senha.value = "";
+      box.hidden = true;
+      await aoEntrar();
+    } catch { mostrarErro(erro, "rede"); }
+    finally { botao.disabled = false; }
   });
 }
 
@@ -204,10 +239,11 @@ async function iniciarAcompanhar() {
     location.hash = `p=${p}&k=${k}`;
   });
   window.addEventListener("hashchange", () => abrirPeloHash(erro));
+  form.querySelector('button[type="submit"]').disabled = false;
 
   const caso = new URLSearchParams(location.search).get("caso");
-  const s = await sessao();
-  if (s) await listarMembro(caso);
+  if (await sessao()) await listarMembro(caso);
+  else prepararLogin(() => listarMembro(caso));
   listarSalvos();
   if (location.hash.includes("p=")) abrirPeloHash(erro);
 }

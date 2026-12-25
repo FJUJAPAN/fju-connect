@@ -102,7 +102,7 @@
     "title": "Política de privacidade | HELP – FJU JAPAN",
     "description": "Quais informações o HELP – FJU JAPAN recebe e como elas são tratadas.",
     "h1": "Política de privacidade",
-    "atualizado": "Em vigor desde 17/12/2026",
+    "atualizado": "Em vigor desde 17/12/2026, atualizada em 25/12/2026",
     "secoes": [
       [
         "O que recebemos",
@@ -145,6 +145,43 @@
           "Usamos o Turnstile, da Cloudflare, para bloquear spam. A Cloudflare processa dados técnicos para confirmar o envio.",
           "Não guardamos o seu endereço IP. Para evitar envios em massa, guardamos só uma versão irreversível (hash) por no máximo 2 dias.",
           "Os dados viajam criptografados e ficam em um banco de dados com acesso restrito."
+        ]
+      ],
+      [
+        "Quem é o responsável",
+        [
+          "O atendimento é mantido pela FJU JAPAN, grupo jovem da Igreja Universal.",
+          "O endereço e o nome do representante são informados sem demora a quem pedir."
+        ]
+      ],
+      [
+        "Saúde, fé e outros dados sensíveis",
+        [
+          "O que você escrever sobre saúde física ou emocional, fé e assuntos parecidos é usado, com o seu consentimento, só para atender você."
+        ]
+      ],
+      [
+        "Menores de idade",
+        [
+          "Quem tem até a idade do chugakko (cerca de 15 anos) deve enviar com o consentimento do responsável. Se você não puder falar com ele, escreva isso na mensagem."
+        ]
+      ],
+      [
+        "Quando há risco de vida",
+        [
+          "Se entendermos que há risco para a sua vida ou a de outra pessoa, podemos, dentro da lei, passar as informações necessárias às autoridades (polícia, bombeiros), mesmo sem o seu consentimento."
+        ]
+      ],
+      [
+        "Empresas de fora do Japão",
+        [
+          "Usamos Google (Gmail) para os e-mails, Cloudflare contra envios abusivos, Vercel para publicar o site e Supabase para guardar os dados (em Tóquio). São empresas dos Estados Unidos."
+        ]
+      ],
+      [
+        "Ver, corrigir ou apagar seus dados",
+        [
+          "Para pedir acesso, correção, exclusão ou interrupção do uso, escreva para fjujapao@gmail.com ou ligue para 090-9947-1661. Confirmamos que é você pelo protocolo."
         ]
       ],
       [
