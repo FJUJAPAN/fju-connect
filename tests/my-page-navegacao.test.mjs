@@ -35,9 +35,9 @@ test('não duplica menus, links admin nem anuncia função Salvos pendente',()=>
  assert.match(html,/my-page-auth\.js\?v=\d{8}-[\w-]+/);
 });
 test('labels portugueses, japoneses e ingleses para o dashboard',()=>{
- assert.match(js,/youthMenuHeading:'Acesso rápido'/);
- assert.match(js,/youthMenuHeading:'クイックアクセス'/);
- assert.match(js,/youthMenuHeading:'Quick access'/);
+ assert.match(js,/youthMenuHeading:'Mais opções'/);
+ assert.match(js,/youthMenuHeading:'その他'/);
+ assert.match(js,/youthMenuHeading:'More'/);
 });
 
 test('troca de idioma atualiza metadados e não chama menu excluído',()=>{
@@ -62,7 +62,7 @@ test('idioma preferido da conta também sincroniza o formulário de pontos',()=>
  assert.match(requests,/let renderedLanguage='';/);
  assert.match(requests,/new MutationObserver\(syncLanguage\)/);
  assert.match(requests,/window\.addEventListener\('pageshow',syncLanguage\)/);
- assert.match(html,/fju-pontos-ranking\.js\?v=20261207-anon/);
+ assert.match(html,/fju-pontos-ranking\.js\?v=20270102-mypage/);
 });
 
 test('cartão Meus pontos traduz quatro rótulos sem sobrescrever saldos',()=>{
@@ -74,7 +74,7 @@ test('cartão Meus pontos traduz quatro rótulos sem sobrescrever saldos',()=>{
  assert.match(points,/new MutationObserver\(\(\)=>\{labels\(\);/);
  assert.match(points,/window\.addEventListener\('pageshow',/);
  assert.doesNotMatch(points,/x\[2\]\.childNodes\[0\]/);
- assert.match(html,/fju-pontos-ranking\.js\?v=20261207-anon/);
+ assert.match(html,/fju-pontos-ranking\.js\?v=20270102-mypage/);
 });
 
 test('mostra a porcentagem de preenchimento do perfil no início do My Page',()=>{
@@ -90,4 +90,22 @@ test('atualiza a porcentagem após salvar a ficha ou a foto',()=>{
  assert.match(js,/Sua ficha foi atualizada com sucesso\.';\s*void setupYouthProfileCompletion\(\)/);
  assert.match(js,/status\.textContent=words\.success;void setupYouthProfileCompletion\(\)/);
  assert.match(js,/showYouthPane\('profile'\)/);
+});
+
+test('Carteirinha abre o QR direto e por cima da My Page',()=>{
+ const cart=readFileSync(new URL('fju-carteirinha.js',base),'utf8');
+ const botao=html.match(/<button[^>]*id="fju-youth-card-tile"[^>]*>/)[0];
+ assert.doesNotMatch(botao,/data-fju-youth-panel/);
+ assert.match(cart,/\$\('fju-youth-card-tile'\)\?\.addEventListener\('click',\(\)=>abrir\(\)\)/);
+ // A My Page é um <dialog> modal: um <div> ficaria escondido atrás dela.
+ assert.match(cart,/createElement\('dialog'\);ov\.id='fju-cart'/);
+ assert.match(cart,/ov\.showModal\(\)/);
+});
+test('My Page: três atalhos em destaque, HELP em primeiro na lista e regras no idioma da pessoa',()=>{
+ const grade=html.match(/<nav class="fju-youth-app-grid"[\s\S]*?<\/nav>/)[0];
+ assert.equal((grade.match(/fju-youth-tile[ "]/g)||[]).length,3);
+ for(const alvo of ['./check-in/','fju-youth-card-tile','./atendimento/'])assert.ok(grade.includes(alvo),alvo);
+ const lista=html.match(/<nav class="fju-youth-mais"[\s\S]*?<\/nav>/)[0];
+ assert.ok(lista.indexOf('fju-youth-help-tile')<lista.indexOf('fju-youth-ranking-tile'));
+ assert.match(js,/regras\.href='\.\/regras-pontuacao-'\+lang\(\)\+'\.html'/);
 });

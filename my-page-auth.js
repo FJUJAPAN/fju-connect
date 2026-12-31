@@ -94,8 +94,8 @@ async function setupYouthProfileCompletion(){
   const style=document.createElement('style');style.id='fju-profile-completion-style';
   style.textContent='#fju-profile-completion{box-sizing:border-box;width:100%;margin:14px 0 20px;padding:16px 17px;border:1px solid #dce5f2;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f5f8fe 100%);box-shadow:0 5px 18px rgba(27,49,85,.06);color:#20365f}#fju-profile-completion .fju-profile-completion-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px;font-size:14px}#fju-profile-completion-title{font-weight:800;color:#20365f}#fju-profile-completion-percent{font-size:20px;font-weight:850;color:#28477f;font-variant-numeric:tabular-nums}#fju-profile-completion-track{height:11px;width:100%;overflow:hidden;border-radius:99px;background:#e4eaf4;box-shadow:inset 0 1px 2px #20365f12}#fju-profile-completion-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5c8ed4,#28477f);transition:width .25s ease}#fju-profile-completion-note{margin:10px 0 12px;color:#687b98;font-size:12px;line-height:1.45}#fju-profile-completion-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #d5dfef;border-radius:10px;background:#eaf0fa;color:#284477;font-family:inherit;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer}#fju-profile-completion-link:focus-visible{outline:2px solid #5487cf;outline-offset:3px}';
   document.head.append(style);
-  const greeting=dashboard.querySelector('.fju-youth-greeting');
-  if(greeting)greeting.insertAdjacentElement('afterend',card);else dashboard.prepend(card);
+  // Depois dos atalhos: o que o jovem mais usa vem primeiro.
+  dashboard.append(card);
  }
  const words={pt:{title:'Perfil preenchido',note:p=>p>=100?'Seu perfil está completo!':`Seu perfil está ${p}% completo. Complete os dados que faltam para manter sua ficha atualizada.`,action:'Completar meu perfil'},ja:{title:'プロフィール入力率',note:p=>p>=100?'プロフィールはすべて入力されています。':`プロフィールの入力率は${p}%です。残りの情報を入力してください。`,action:'プロフィールを完成する'},en:{title:'Profile completion',note:p=>p>=100?'Your profile is complete!':`Your profile is ${p}% complete. Fill in the remaining details to keep your record up to date.`,action:'Complete my profile'}}[lang()]||{title:'Perfil preenchido',note:p=>`Seu perfil está ${p}% completo.`,action:'Completar meu perfil'};
  try{
@@ -171,7 +171,7 @@ const translations={
   pt:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sua conta FJU Connect JAPAN, sem sair do site oficial.',
-    youthOverline:'MINHA PÁGINA',youthCard:'Carteirinha',youthRanking:'Meus pontos',youthMenuHeading:'Acesso rápido',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthSupport:'Fale com a FJU JAPAN',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
+    youthOverline:'MINHA PÁGINA',youthCard:'Carteirinha',youthRanking:'Ranking',youthRules:'Como ganhar pontos',youthAccount:'Meu perfil e conta',youthMenuHeading:'Mais opções',youthProfile:'Meu Perfil',youthInteractions:'Interações',youthEvents:'Eventos',youthSaved:'Salvos',youthSupport:'Fale com a FJU JAPAN',youthAdmin:'Painel',youthMenuCaption:'Sua área FJU Connect, em um só lugar.',youthBack:'‹ Voltar',youthInteractionsTitle:'Faça parte da conversa',youthInteractionsText:'Participe das matérias da FJU com seu perfil.',youthOpenArticles:'Abrir matérias',youthSavedTitle:'Seus conteúdos favoritos',youthSavedText:'Esta função está em preparação.',
     loading:'Verificando sua conta...',
     email:'E-mail',password:'Senha',loginButton:'Entrar',
     forgotLink:'Esqueci minha senha',forgotTitle:'Recuperar acesso',
@@ -202,7 +202,7 @@ const translations={
   ja:{
     loginHeader:'ログイン',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'FJU公式サイトから離れずにログインできます。',
-    youthOverline:'マイページ',youthCard:'会員証',youthRanking:'ポイント',youthMenuHeading:'クイックアクセス',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthSupport:'FJU JAPANに相談',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
+    youthOverline:'マイページ',youthCard:'会員証',youthRanking:'ランキング',youthRules:'ポイントの貯め方',youthAccount:'プロフィール・アカウント',youthMenuHeading:'その他',youthProfile:'マイプロフィール',youthInteractions:'交流',youthEvents:'イベント',youthSaved:'保存済み',youthSupport:'FJU JAPANに相談',youthAdmin:'管理パネル',youthMenuCaption:'FJU Connectの機能をここから利用できます。',youthBack:'‹ 戻る',youthInteractionsTitle:'交流に参加しよう',youthInteractionsText:'プロフィールを使ってFJUの記事にコメントできます。',youthOpenArticles:'記事を見る',youthSavedTitle:'保存したコンテンツ',youthSavedText:'準備中の機能です。',
     loading:'アカウントを確認しています...',
     email:'メールアドレス',password:'パスワード',loginButton:'ログイン',
     forgotLink:'パスワードを忘れた方',forgotTitle:'パスワードの再設定',
@@ -233,7 +233,7 @@ const translations={
   en:{
     loginHeader:'LOGIN',pageHeader:'MY PAGE',title:'MY PAGE',
     subtitle:'Sign in without leaving the official FJU site.',
-    youthOverline:'MY PAGE',youthCard:'Member card',youthRanking:'My points',youthMenuHeading:'Quick access',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthSupport:'Talk to FJU JAPAN',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
+    youthOverline:'MY PAGE',youthCard:'Member card',youthRanking:'Ranking',youthRules:'How to earn points',youthAccount:'My profile and account',youthMenuHeading:'More',youthProfile:'My Profile',youthInteractions:'Interactions',youthEvents:'Events',youthSaved:'Saved',youthSupport:'Talk to FJU JAPAN',youthAdmin:'Dashboard',youthMenuCaption:'Your FJU Connect space, all in one place.',youthBack:'‹ Back',youthInteractionsTitle:'Join the conversation',youthInteractionsText:'Join the discussion on FJU articles with your profile.',youthOpenArticles:'Open articles',youthSavedTitle:'Your saved content',youthSavedText:'This feature is coming soon.',
     loading:'Checking your account...',
     email:'Email',password:'Password',loginButton:'Sign in',
     forgotLink:'Forgot password?',forgotTitle:'Recover access',
@@ -360,6 +360,7 @@ function localize(){
   byId('fju-account-close').setAttribute('aria-label',t('close'));
   byId('fju-account-role-label').textContent=t('roleLabel');
   byId('fju-account-role-value').textContent=t(lastRole||'member');
+  const regras=byId('fju-youth-regras');if(regras)regras.href='./regras-pontuacao-'+lang()+'.html';
   localizeSignup();
   if(activeYouthPane)byId('fju-youth-subpage-title').textContent=youthPaneLabels[lang()][activeYouthPane];
   byId('fju-youth-hero-edit')?.setAttribute('aria-label',lang()==='ja'?'アカウント設定':lang()==='en'?'Account settings':'Configurações da conta');
@@ -696,7 +697,7 @@ async function renderYouthSignup(user,isAdmin,current){
     container.style.cssText='margin:16px 0;padding:16px;border:1px solid #dce2ed;border-radius:14px;background:#f8faff;color:#172033';
     myPage.append(container);
   }
-  container.replaceChildren();
+  container.replaceChildren();delete container.dataset.concluido;
   container.hidden=isAdmin;
   if(isAdmin)return null;
   const signupPanelLabels={
@@ -762,6 +763,7 @@ async function renderYouthSignup(user,isAdmin,current){
   const churchGroups=['FTU','Calebe','EVG','Obreiros','Membros'];
   const requestedChurchGroup=churchGroups.includes(user.user_metadata?.signup_group)?user.user_metadata.signup_group:null;
   if(group){
+    container.dataset.concluido='1';
     sessionStorage.removeItem('fju-church-pending-signup');
     title.textContent=({pt:'Minha conta da igreja',ja:'教会アカウント',en:'My church account'}[lang()]);
     status.textContent=group.grupo+' · '+({pt:'Conta ativa para comentários e check-in.',ja:'コメントとチェックインをご利用いただけます。',en:'Account active for comments and check-in.'}[lang()]);
@@ -828,6 +830,7 @@ async function renderYouthSignup(user,isAdmin,current){
   try{pending=JSON.parse(sessionStorage.getItem('fju-youth-pending-signup')||'null');}catch(_){}
   if(pending?.email?.toLowerCase()!==user.email?.toLowerCase())pending=null;
   if(!existingError&&currentSignup){retry.remove();
+    if(currentSignup.status==='aprovado')container.dataset.concluido='1';
     status.dataset.signupStatus=currentSignup.status==='aprovado'?'approved':currentSignup.status==='rejeitado'?'rejected':'pending';
     updateSignupPanelLanguage();
     renderYouthWelcomeCard(container);
@@ -1409,6 +1412,8 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
     preferredLanguageUI();
     syncYouthHero(verifiedAdmin,churchGroup);
     showYouthPane('');
+    // Cadastro já aprovado: o aviso não precisa ficar na My Page para sempre.
+    if(!verifiedAdmin&&byId('fju-youth-signup')?.dataset.concluido==='1')byId('fju-youth-signup').hidden=true;
     if(!verifiedAdmin)void setupYouthProfileCompletion();
     // Personal account settings stay separate from privileged administrative functions.
     const profilePane=byId('fju-youth-profile-pane');
