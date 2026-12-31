@@ -169,6 +169,7 @@ function tempoReal(){
 }
 
 async function iniciar(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;
  const sel=$('#language');if(sel){sel.value=lang;sel.onchange=()=>{lang=sel.value;try{localStorage.setItem('fju_lang',lang);}catch{}document.documentElement.lang=lang==='ja'?'ja':lang==='en'?'en':'pt-BR';rota();};}
  document.title=t().title+' | FJU Connect Japan';
  const {data:{session}}=await db.auth.getSession();

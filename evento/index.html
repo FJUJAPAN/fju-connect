@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" class="fju-neon">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="/fju-idioma.js?v=20261231"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#06050b">
 <title>Inscrição | FJU Connect Japan</title>
@@ -41,7 +41,7 @@ const db=(globalThis.fjuSupabaseClient??=createClient('https://hmacroktklgwkofxs
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L0=(localStorage.getItem('fju_lang')||localStorage.getItem('fju_language')||'pt').toLowerCase();
-const LG=L0.startsWith('ja')?'ja':L0.startsWith('en')?'en':'pt';
+const LG=L0.startsWith('ja')?'ja':L0.startsWith('en')?'en':'pt';document.documentElement.lang=LG==='pt'?'pt-BR':LG;
 const T={
  pt:{topo:'Inscrição',evento:'Evento FJU',quando:'Quando',onde:'Onde',nome:'Nome completo',email:'E-mail',polo:'Igreja (opcional)',nenhum:'Ainda não frequento / visitante',inscrever:'Fazer inscrição',enviando:'Enviando…',fechado:'As inscrições deste evento estão encerradas.',lotado:'Vagas esgotadas.',naoachou:'Evento não encontrado.',ingresso:'Inscrição confirmada',mostrar:'Sua inscrição está confirmada. Te esperamos!',salvo:'A confirmação fica salva neste aparelho.',entrou:'Entrada registrada',compart:'Compartilhar',meus:'Minhas inscrições',ver:'Ver inscrição',entrar:'Este evento é só para quem tem conta na FJU. Entre e volte para se inscrever.',entrarBtn:'Entrar na minha conta'},
  ja:{topo:'参加登録',evento:'FJUイベント',quando:'日時',onde:'場所',nome:'氏名',email:'メールアドレス',polo:'教会（任意）',nenhum:'まだ通っていない／ゲスト',inscrever:'登録する',enviando:'送信中…',fechado:'このイベントの受付は終了しました。',lotado:'満員になりました。',naoachou:'イベントが見つかりません。',ingresso:'登録完了',mostrar:'登録が完了しました。お待ちしています！',salvo:'確認はこの端末に保存されます。',entrou:'入場済み',compart:'共有',meus:'登録済みイベント',ver:'登録を見る',entrar:'このイベントはFJUアカウントが必要です。ログインしてから登録してください。',entrarBtn:'ログイン'},

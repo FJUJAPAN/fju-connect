@@ -48,7 +48,7 @@ function preferredLanguageUI(){
  select.addEventListener('change',async()=>{if(!preferredLanguageUser)return;const value=select.value;select.disabled=true;feedback.textContent='';try{const {data,error}=await client.auth.updateUser({data:{preferred_language:value}});if(error)throw error;preferredLanguageUser=data?.user||{...preferredLanguageUser,user_metadata:{...(preferredLanguageUser.user_metadata||{}),preferred_language:value}};localStorage.setItem('fju_lang',value);localStorage.setItem('fju_language',value);localStorage.setItem('fju-connect-lang',value);if(localeSelect){localeSelect.value=value;localeSelect.dispatchEvent(new Event('change'));}feedback.textContent=languageSettingsText[value].saved;}catch(err){feedback.textContent=languageSettingsText[lang()].failed;select.value=normalizedLanguage(preferredLanguageUser.user_metadata?.preferred_language||lang());}finally{select.disabled=false;}});
  }
  const l=lang(),words=languageSettingsText[l];byId('fju-preferred-language-title').textContent=words.title;byId('fju-preferred-language-description').textContent=words.description;
- byId('fju-preferred-language-select').value=normalizedLanguage(preferredLanguageUser?.user_metadata?.preferred_language||localeSelect?.value||'pt');
+ byId('fju-preferred-language-select').value=normalizedLanguage(localeSelect?.value||preferredLanguageUser?.user_metadata?.preferred_language||'pt');
  section.hidden=!preferredLanguageUser;
 }
 
@@ -1191,7 +1191,9 @@ async function loadAccount({keepAccountVisible=false,navigateAdmin=false}={}){
       showDialog();
     }
     // A inscrição de jovem é criada somente depois da confirmação do e-mail, quando a pessoa salva a ficha na My Page.
-    authenticated=true;activeUserId=user.id;userEmail=user.email||'';preferredLanguageUser=user;const savedLanguage=user.user_metadata?.preferred_language;if(['pt','ja','en'].includes(savedLanguage)){localStorage.setItem('fju_lang',savedLanguage);localStorage.setItem('fju_language',savedLanguage);localStorage.setItem('fju-connect-lang',savedLanguage);if(localeSelect){localeSelect.value=savedLanguage;localeSelect.dispatchEvent(new Event('change',{bubbles:true}));}}
+    authenticated=true;activeUserId=user.id;userEmail=user.email||'';preferredLanguageUser=user;const savedLanguage=user.user_metadata?.preferred_language;
+    // O idioma escolhido neste aparelho vence o que está guardado na conta.
+    if(['pt','ja','en'].includes(savedLanguage)&&!window.fjuIdioma?.escolhido()){window.fjuIdioma?.definir(savedLanguage,false);if(localeSelect){localeSelect.value=savedLanguage;localeSelect.dispatchEvent(new Event('change',{bubbles:true}));}}
     renderHeaderAccount(user);
     byId('fju-account-email').textContent=userEmail;
     const memberCard=byId('fju-member-collectible');
@@ -1989,3 +1991,9 @@ async function setupYouthProfileEdit(){
   return;
  }
 }
+
+// As outras páginas levam ao login pelo endereço /#my-page: abre a My Page ao chegar por ele.
+function openAccountFromHash(){if(location.hash==='#my-page'&&!dialog.open)void openAccount();}
+window.addEventListener('hashchange',openAccountFromHash);
+dialog.addEventListener('close',()=>{if(location.hash==='#my-page')history.replaceState(history.state,'',location.pathname+location.search);});
+openAccountFromHash();
