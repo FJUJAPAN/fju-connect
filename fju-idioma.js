@@ -37,7 +37,8 @@
   definir:function(valor,escolha){
    var v=normalizar(valor);if(!v)return;
    if(escolha!==false&&v!==atual)gravar(ESCOLHA,'1');
-   atual=v;espalhar();
+   var mudou=v!==atual;atual=v;espalhar();
+   if(mudou)window.dispatchEvent(new Event('fju-idioma'));
   }
  };
  // Captura na window: roda antes do código de cada página.

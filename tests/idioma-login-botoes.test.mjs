@@ -11,7 +11,7 @@ function abrir({guardado={},language='pt-BR',userAgent='Mozilla/5.0 (iPhone)'}={
  const dados={...guardado},eventos={};
  const ctx={navigator:{language,userAgent},location:{reload(){}},
   localStorage:{getItem:k=>k in dados?dados[k]:null,setItem:(k,v)=>{dados[k]=String(v);}},
-  addEventListener:(tipo,f)=>{eventos[tipo]=f;}};
+  Event,dispatchEvent(){},addEventListener:(tipo,f)=>{eventos[tipo]=f;}};
  ctx.window=ctx;vm.runInNewContext(script,ctx);
  return {idioma:ctx.fjuIdioma,dados,eventos};
 }

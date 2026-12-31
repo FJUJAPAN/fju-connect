@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: '22'
       - name: Testar
-        run: node --test tests/idioma-login-botoes.test.mjs
+        run: node --test tests/idioma-login-botoes.test.mjs tests/barra-unica.test.mjs

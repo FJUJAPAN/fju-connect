@@ -12,14 +12,13 @@ css.id='fju-atendimento-selo-css';
 css.textContent=`.fju-selo-host{position:relative}
 .fju-atendimento-selo{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff2e55;color:#fff;font:800 11px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .fju-atendimento-selo[hidden]{display:none!important}
-.fju-app-bottom [data-fju-account-open]{position:relative}
 .fju-app-bottom .fju-atendimento-selo{top:2px;right:calc(50% - 22px)}
 #fju-atendimento-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100000;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#111b30;color:#fff;border:1px solid #22d3ee66;box-shadow:0 12px 30px #0008;font:700 14px system-ui;cursor:pointer}`;
 document.head.append(css);
 
 function selos(){
  const lista=[...document.querySelectorAll('#fju-youth-atendimento-tile .fju-atendimento-selo')];
- const botao=document.querySelector('.fju-app-bottom [data-fju-account-open]');
+ const botao=document.querySelector('.fju-app-bottom [data-barra="mypage"]');
  if(botao){
   let s=botao.querySelector('.fju-atendimento-selo');
   if(!s){s=document.createElement('span');s.className='fju-atendimento-selo';s.hidden=true;botao.append(s);}

@@ -10,11 +10,11 @@ const sql=read('supabase/20261123_projetos_area_membros.sql');
 const home=read('index.html');
 const mobile=read('unified-mobile-header.js');
 
-test('Projetos no cabeçalho, no menu do celular e na barra de baixo',()=>{
+test('Projetos no cabeçalho e no menu do celular; na barra de baixo não, enquanto está em construção',()=>{
  assert.match(home,/<a href="projetos\/" data-i18n="navProjects">/);
  assert.match(home,/<a href="projetos\/">Projetos<\/a>/);
- assert.match(home,/<a href="projetos\/"><svg[^>]*>.*?<\/svg>Projetos<\/a>/);
- assert.match(mobile,/new URL\('projetos\/',base\)\}">\$\{nome\('projetos'\)\}</);
+ assert.match(mobile,/\['projetos\/',nome\('projetos'\)\]/);
+ assert.doesNotMatch(readFileSync(new URL('../fju-barra.js',import.meta.url),'utf8'),/projetos/);
 });
 
 test('a página consulta o acesso no banco, nunca decide sozinha',()=>{

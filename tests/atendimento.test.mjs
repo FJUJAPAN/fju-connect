@@ -47,7 +47,7 @@ test('atalho na My Page e selo no menu',()=>{
  assert.match(home,/id="fju-youth-atendimento-tile"[\s\S]*?href|href="\.\/atendimento\/" class="fju-youth-tile" id="fju-youth-atendimento-tile"/);
  assert.match(home,/data-fju-auth-i18n="youthSupport">Fale com a FJU JAPAN/);
  assert.match(home,/atendimento-selo\.js/);
- assert.match(selo,/fju-app-bottom \[data-fju-account-open\]/);
+ assert.match(selo,/fju-app-bottom \[data-barra="mypage"\]/);
  assert.match(selo,/fju_minhas_respostas_nao_lidas/);
 });
 
