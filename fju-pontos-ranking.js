@@ -116,7 +116,7 @@ function myPoints(){
  if(!home||!page||!dialog)return;
  const box=document.createElement('aside');box.id='fju-my-points';box.hidden=true;
  box.innerHTML='<div><span data-points-label="mine">⭐ Meus pontos</span><strong id="myp-total">—</strong><span data-points-label="total">Total acumulado</span></div><div style="text-align:right"><span><span data-points-label="weekLabel">Semana: </span><b id="myp-week">—</b></span><br><span><span data-points-label="monthLabel">Mês: </span><b id="myp-month">—</b></span></div>';
- home.prepend(box);
+ const saudacao=home.querySelector('.fju-youth-greeting');if(saudacao)saudacao.after(box);else home.prepend(box);
  // O cartão compartilha o idioma da My Page. Atualizamos os rótulos tanto
  // na troca do seletor quanto ao abrir a conta, mesmo sem novo evento change.
  const labels=()=>{

@@ -22,7 +22,7 @@ function estilo(){
  const st=document.createElement('style');st.id='fju-cart-style';
  st.textContent=`#fju-cart-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 4px;padding:13px 16px;border:0;border-radius:16px;font:800 15px system-ui;color:#fff;cursor:pointer;background:linear-gradient(100deg,#8b5cf6,#3b82f6 55%,#22d3ee);box-shadow:0 0 0 1px #8b5cf640,0 10px 30px -10px #8b5cf6aa}
 #fju-retro-btn{display:block;text-align:center;margin:8px 0 4px;padding:12px 16px;border-radius:16px;font:800 14px system-ui;color:#f4f2ff!important;text-decoration:none;background:#171329;border:1px solid #8b5cf677;box-shadow:inset 3px 0 0 #ff2e55}
-#fju-cart{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:#06050bf2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#fju-cart{position:fixed;inset:0;z-index:99999;display:grid;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#f4f2ff;overflow:auto;place-items:center;padding:18px;background:#06050bf2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #fju-cart .c{width:min(380px,100%);border-radius:26px;padding:20px 20px 18px;color:#f4f2ff;background:radial-gradient(circle at 90% 0,#8b5cf655,transparent 55%),radial-gradient(circle at 0 100%,#22d3ee26,transparent 55%),linear-gradient(160deg,#1b1533,#0b0915);border:1px solid #8b5cf677;box-shadow:inset 3px 0 0 #ff2e55,0 30px 80px -20px #8b5cf6aa;font-family:system-ui,-apple-system,sans-serif}
 #fju-cart .top{display:flex;justify-content:space-between;align-items:center;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#a7a2c4}
 #fju-cart .top b{color:#f4f2ff;letter-spacing:.2em}#fju-cart .top b i{color:#ff2e55;font-style:normal}
@@ -40,7 +40,9 @@ function estilo(){
 }
 async function abrir(renovar=false){
  estilo();const L=t();
- let ov=$('fju-cart');if(!ov){ov=document.createElement('div');ov.id='fju-cart';ov.setAttribute('data-n-keep','');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.append(ov);}
+ let ov=$('fju-cart');if(!ov){ov=document.createElement('dialog');ov.id='fju-cart';ov.setAttribute('data-n-keep','');ov.setAttribute('aria-label',L.titulo);ov.addEventListener('close',()=>ov.remove());document.body.append(ov);}
+ // A My Page é um <dialog> modal: só outro modal aparece por cima dela.
+ if(!ov.open)ov.showModal();
  ov.innerHTML='<div class="c"><p>…</p></div>';
  try{
   const [{data,error}]=await Promise.all([db.rpc('fju_minha_carteirinha',{p_renovar:renovar}),carregarQR()]);
@@ -55,7 +57,7 @@ async function abrir(renovar=false){
    <p>${esc(L.mostre)}</p><p class="d">${esc(L.dica)}</p>
    <div class="ac"><button type="button" data-a="r">${esc(L.renovar)}</button><button type="button" class="x" data-a="f">${esc(L.fechar)}</button></div></div>`;
  }catch{ov.innerHTML=`<div class="c"><p>${esc(L.erro)}</p><div class="ac"><button type="button" class="x" data-a="f">${esc(L.fechar)}</button></div></div>`;}
- ov.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(e.target===ov||a==='f')ov.remove();else if(a==='r'&&confirm(t().renovarQ))abrir(true);};
+ ov.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(e.target===ov||a==='f')ov.close();else if(a==='r'&&confirm(t().renovarQ))abrir(true);};
  ov.querySelector('[data-a="f"]')?.focus();
 }
 function colocar(){
@@ -66,6 +68,6 @@ function colocar(){
  const r=document.createElement('a');r.id='fju-retro-btn';r.setAttribute('data-n-keep','');r.href='./retrospectiva/';r.textContent='✨ '+t().retro+' '+new Date().getFullYear();
  card.after(b,r);
 }
-addEventListener('keydown',e=>{if(e.key==='Escape')$('fju-cart')?.remove();});
+$('fju-youth-card-tile')?.addEventListener('click',()=>abrir());
 new MutationObserver(colocar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
 colocar();
