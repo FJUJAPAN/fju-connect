@@ -1,4 +1,4 @@
-/* FJU JAPAN — unified mobile top navigation. Bottom navigation untouched. */
+/* FJU JAPAN — menu do topo no celular. A barra de baixo fica em fju-barra.js. */
 /* FJU JAPAN — comportamento de app (decisão de design: o site deve parecer um app).
    - sem zoom de pinça (o Safari do iPhone ignora user-scalable=no, por isso o gesturestart)
    - sem zoom de toque duplo
@@ -16,7 +16,6 @@
 })();
 const base=new URL('./',import.meta.url);
 const original=document.querySelector('body > header');
-const isHome=!!original?.classList.contains('site-header');
 if(original){
  const style=document.createElement('style');
  style.textContent=`
@@ -34,7 +33,6 @@ body>header:not(#fju-unified-top){display:none!important}
 #fju-unified-top .fju-tools{display:flex;align-items:center;gap:3px;margin-left:auto}
 #fju-unified-top button{background:transparent;color:white;border:0;padding:3px;margin:0;width:auto;min-width:0;height:34px;min-height:0;border-radius:0;font-size:inherit;line-height:1;box-shadow:none;display:grid;place-items:center;cursor:pointer}
 #fju-unified-top svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#fju-unified-top .fju-avatar{width:30px;height:30px;object-fit:cover;border-radius:50%;border:1.5px solid #fff}
 #fju-unified-top .fju-lang{font-size:18px;min-width:30px;border:0;background:transparent;box-shadow:none}
 #fju-unified-top .fju-tools>a{width:30px;min-width:30px;height:34px;font-size:inherit;line-height:1;display:grid;place-items:center;color:white;text-decoration:none}
 #fju-unified-top .fju-panel{position:absolute;top:60px;right:10px;background:#0b2342;border:1px solid #ffffff40;border-radius:12px;padding:10px;box-shadow:0 12px 24px #0005;display:flex;flex-direction:column;gap:5px;min-width:190px}
@@ -53,8 +51,6 @@ body>header:not(#fju-unified-top){display:none!important}
  <div class="fju-tools">
  <button type="button" data-action="search" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
  <button type="button" class="fju-lang" data-action="language" aria-label="Idioma">🇧🇷</button>
- <a data-action="ranking" href="${new URL('ranking/',base)}" aria-label="Ranking" title="Ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4H4v4a4 4 0 0 0 4 4M17 4h3v4a4 4 0 0 1-4 4M7 3h10v7a5 5 0 0 1-10 0z"/></svg></a>
- <a data-action="profile" href="${base.href}#my-page" aria-label="My Page"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a>
  <button type="button" data-action="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  </div><div class="fju-panel" hidden></div><form class="fju-search-box" hidden><input type="search" placeholder="Buscar no FJU Connect..." aria-label="Buscar"><div class="fju-achados" role="status" aria-live="polite"></div></form>`;
  document.body.prepend(bar);
@@ -63,11 +59,10 @@ body>header:not(#fju-unified-top){display:none!important}
  const nativeSelect=original.querySelector('#lang,#language');
  const langs={pt:'🇧🇷',ja:'🇯🇵',en:'🇺🇸'};
  function currentLang(){if(!nativeSelect&&window.fjuIdioma)return window.fjuIdioma.atual();if(nativeSelect?.tagName==='SELECT')return nativeSelect.value||'pt';const label=nativeSelect?.textContent?.trim()||'';return label.startsWith('日本語')?'ja':label.startsWith('EN')?'en':'pt';}
- // Menu do topo e barra de baixo no mesmo idioma da página.
- const nomes={pt:{inicio:'Início',eventos:'Eventos',polos:'Polos',projetos:'Projetos',coord:'Acesso da coordenação',buscar:'Buscar no FJU Connect...',nada:'Nenhum resultado encontrado.'},ja:{inicio:'ホーム',eventos:'イベント',polos:'拠点',projetos:'プロジェクト',coord:'リーダー用ページ',buscar:'FJU Connect内を検索...',nada:'見つかりませんでした。'},en:{inicio:'Home',eventos:'Events',polos:'Locations',projetos:'Projects',coord:'Coordinator access',buscar:'Search FJU Connect...',nada:'No results found.'}};
+ // Menu do topo no mesmo idioma da página.
+ const nomes={pt:{ranking:'Ranking',materias:'Matérias',projetos:'Projetos',atendimento:'Fale com a FJU JAPAN',coord:'Acesso da coordenação',buscar:'Buscar no FJU Connect...',nada:'Nenhum resultado encontrado.'},ja:{ranking:'ランキング',materias:'記事',projetos:'プロジェクト',atendimento:'FJU JAPANに相談',coord:'リーダー用ページ',buscar:'FJU Connect内を検索...',nada:'見つかりませんでした。'},en:{ranking:'Ranking',materias:'Articles',projetos:'Projects',atendimento:'Talk to FJU JAPAN',coord:'Coordinator access',buscar:'Search FJU Connect...',nada:'No results found.'}};
  const nome=k=>(nomes[currentLang()]||nomes.pt)[k];
- function syncBarra(){for(const a of document.querySelectorAll('.fju-app-bottom a')){const href=a.getAttribute('href')||'';const k=/#inicio$/.test(href)?'inicio':/encontre-a-fju/.test(href)?'polos':/eventos/.test(href)?'eventos':/projetos/.test(href)?'projetos':'';const texto=a.lastChild;if(k&&texto?.nodeType===3)texto.nodeValue=nome(k);}}
- function syncLang(){langButton.textContent=langs[currentLang()]||'🇧🇷';syncBarra();}
+ function syncLang(){langButton.textContent=langs[currentLang()]||'🇧🇷';}
  syncLang();nativeSelect?.addEventListener('change',syncLang);
  function show(html){search.hidden=true;panel.innerHTML=html;panel.hidden=false;}
  bar.addEventListener('click',e=>{
@@ -75,7 +70,8 @@ body>header:not(#fju-unified-top){display:none!important}
   if(!action)return;
   if(action==='search'){panel.hidden=true;search.hidden=!search.hidden;if(!search.hidden){campo.placeholder=nome('buscar');campo.focus();buscar();}}
   if(action==='language')show(Object.entries(langs).map(([code,flag])=>`<button type="button" data-lang="${code}">${flag} ${code.toUpperCase()}</button>`).join(''));
-  if(action==='menu')show(`<a href="${base.href}">${nome('inicio')}</a><a href="${new URL('eventos/',base)}">${nome('eventos')}</a><a href="${new URL('encontre-a-fju/',base)}">${nome('polos')}</a><a href="${new URL('ranking/',base)}">🏆 Ranking</a><a href="${new URL('projetos/',base)}">${nome('projetos')}</a><a href="${base.href}#my-page">My Page</a><a href="https://admin.fju.jp/">${nome('coord')}</a>`);
+  // Aqui só entra o que NÃO está na barra de baixo.
+  if(action==='menu')show([['ranking/','🏆 '+nome('ranking')],['materias.html',nome('materias')],['projetos/',nome('projetos')],['atendimento/',nome('atendimento')],[{pt:'help/pt/',en:'help/en/'}[currentLang()]||'help/','HELP']].map(([href,rotulo])=>`<a href="${new URL(href,base)}">${rotulo}</a>`).join('')+`<a href="https://admin.fju.jp/">${nome('coord')}</a>`);
  });
  panel.addEventListener('click',e=>{const code=e.target.closest('[data-lang]')?.dataset.lang;if(code&&!nativeSelect){const botao=document.querySelector(`[data-checkin-lang="${code}"]`);if(botao){botao.click();syncLang();panel.hidden=true;}else{window.fjuIdioma?.definir(code);location.reload();}return;}if(code&&nativeSelect){if(nativeSelect.tagName==='SELECT'){nativeSelect.value=code;nativeSelect.dispatchEvent(new Event('change',{bubbles:true}));}else{let current=currentLang(),order=['pt','ja','en'];for(let i=0;i<3&&current!==code;i++){nativeSelect.click();current=currentLang();}}syncLang();panel.hidden=true;}});
  // A busca responde aqui mesmo, em qualquer página. Cada linha: endereço, nome (pt, ja, en) e palavras parecidas.
@@ -91,10 +87,10 @@ body>header:not(#fju-unified-top){display:none!important}
  search.addEventListener('submit',e=>{e.preventDefault();achados.querySelector('a')?.click();});
  achados.addEventListener('click',e=>{if(e.target.closest('a'))search.hidden=true;});
  document.addEventListener('click',e=>{if(!bar.contains(e.target))panel.hidden=true;});
- const account=bar.querySelector('[data-action="profile"]');
+ // A foto do perfil aparece no "My Page" da barra de baixo (fju-barra.js).
+ const account=document.querySelector('#fju-barra [data-barra="mypage"]');
  const avatarLink=original.querySelector('.fju-subpage-my-page')||original.querySelector('.fju-profile-button');
- function syncAvatar(){const img=avatarLink?.querySelector('img');if(img?.src){const copy=document.createElement('img');copy.className='fju-avatar';copy.src=img.src;copy.alt='Minha foto';account.replaceChildren(copy);}}
- if(isHome){account.href='#my-page';account.addEventListener('click',e=>{const native=original.querySelector('[data-fju-account-open]');if(native){e.preventDefault();native.click();}});}
+ function syncAvatar(){const img=avatarLink?.querySelector('img');const icone=account?.querySelector('svg');if(!icone)return;let foto=account.querySelector('img');if(img?.src&&!img.hidden){if(!foto){foto=document.createElement('img');foto.alt='';icone.after(foto);}foto.src=img.src;foto.hidden=false;icone.style.display='none';}else{foto?.remove();icone.style.display='';}}
  syncAvatar();
- if(avatarLink)new MutationObserver(syncAvatar).observe(avatarLink,{childList:true,subtree:true});
+ if(avatarLink)new MutationObserver(syncAvatar).observe(avatarLink,{childList:true,subtree:true,attributes:true,attributeFilter:['src','hidden']});
 }

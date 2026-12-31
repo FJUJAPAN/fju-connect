@@ -82,18 +82,6 @@
   outline:2px solid #f5cf94;outline-offset:3px
 }
 .fju-mobile-tools [data-fju-account-open]{font-size:19px}
-.fju-app-bottom button[data-fju-account-open]{
-  color:#bfc8df;display:flex;flex:1;min-width:0;flex-direction:column;
-  align-items:center;justify-content:center;gap:4px;font-size:10px;
-  font-weight:700;min-height:46px;text-align:center;
-  background:transparent;border:0;border-radius:8px;margin:0;padding:0;cursor:pointer;
-  font-family:inherit;letter-spacing:normal
-}
-.fju-app-bottom button[data-fju-account-open] svg{
-  width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;
-  stroke-linecap:round;stroke-linejoin:round
-}
-.fju-app-bottom button[data-fju-account-open]:focus-visible{outline:2px solid #dca9ff;outline-offset:-2px;color:#dca9ff}
 @media(max-width:740px){
   #fju-account-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 38px);border-radius:20px}
   .fju-account-top{padding:20px 18px 17px}
@@ -103,7 +91,6 @@
 /* FJU JAPAN — mobile viewport and fixed navigation stability */
 html,body{max-width:100%;overflow-x:clip}
 @media(max-width:740px){
-  .fju-app-bottom{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:100vw;z-index:1000;transform:none}
   body{min-width:0;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   input,textarea,select{font-size:16px}
   #fju-account-dialog{max-width:calc(100vw - 24px)}
