@@ -7,7 +7,7 @@
 <html lang="ja" class="fju-neon">
 <head>
 <script src="novo-endereco.js?v=20261205-github"></script>
-  <meta charset="utf-8" /><script src="aviso-limite.js?v=20261124-novidades"></script>
+  <meta charset="utf-8" /><script src="/fju-idioma.js?v=20261231"></script><script src="aviso-limite.js?v=20261124-novidades"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#081e3b" />
   <meta name="description" content="FJU Connect Japan — músicas, lives, projetos e polos da FJU em todo o Japão." />
@@ -912,7 +912,7 @@ document.addEventListener('DOMContentLoaded',init);
 @media(max-width:380px){.fju-mobile-tools button,.fju-mobile-tools a{width:30px}.header-actions select{max-width:65px}}
 </style>
 <link rel="stylesheet" href="./my-page-auth.css">
-<link rel="stylesheet" href="./my-page-iphone.css?v=20261115-facebook-avatar-camera-1">
+<link rel="stylesheet" href="./my-page-iphone.css?v=20261231-idioma">
 
 <style id="fju-ios-viewport-fix">html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}body{width:100%;max-width:100%;overflow-x:clip}img,video,iframe{max-width:100%}@media(max-width:740px){input,textarea,select{font-size:16px!important}}</style><style id="fju-header-flags-style">
 .header-actions .fju-language-native{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;padding:0!important;border:0!important}
@@ -1110,7 +1110,7 @@ body{padding-top:78px}
           <option value="ja">日本語</option>
           <option value="en">English</option>
           <option value="pt">Português</option>
-        </select>
+        </select><script>if(window.fjuIdioma)document.getElementById('language').value=fjuIdioma.atual();</script>
         <div class="fju-language-flags" aria-label="Selecionar idioma">
           <button type="button" class="fju-current-flag" aria-label="Idioma selecionado; tocar para escolher outro" aria-expanded="false" aria-controls="fju-other-flags">🇧🇷</button>
           <div id="fju-other-flags" class="fju-other-flags" hidden role="group" aria-label="Outros idiomas">
@@ -1119,9 +1119,6 @@ body{padding-top:78px}
             <button type="button" data-fju-lang="en" aria-label="English" title="English">🇺🇸</button>
           </div>
         </div>
-        <button type="button" id="fju-notification-toggle" class="fju-header-icon fju-notification-button" aria-label="Notificações" aria-expanded="false" aria-controls="fju-notification-panel" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
-        </button>
         <button type="button" class="coordinator-login fju-profile-button" data-fju-account-open aria-label="Login ou My Page / ログイン">
           <span class="fju-profile-desktop-lock" aria-hidden="true">🔐</span>
           <span class="fju-profile-guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4.8 20c.9-4.1 3.3-6 7.2-6s6.3 1.9 7.2 6"></path></svg></span>
@@ -1132,10 +1129,6 @@ body{padding-top:78px}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
         <a class="header-contact" id="headerWhatsApp" href="https://wa.me/819099471661" target="_blank" rel="noopener noreferrer"><span data-i18n="contact">CONTATO</span><span aria-hidden="true"> ↗</span></a>
-      </div>
-      <div id="fju-notification-panel" class="fju-header-popover fju-notification-panel" hidden>
-        <strong>Notificações</strong>
-        <p>As atualizações da sua conta aparecerão aqui.</p>
       </div>
       <nav id="fju-header-menu" class="fju-header-popover fju-header-menu" aria-label="Menu rápido" hidden>
         <a href="#inicio">Início</a>
@@ -1379,18 +1372,10 @@ body{padding-top:78px}
    <span class="fju-youth-tile-icon amber" aria-hidden="true" style="font-size:22px">🏆</span>
    <span data-fju-auth-i18n="youthRanking">Meus pontos</span>
   </a>
-  <button type="button" data-fju-youth-panel="interactions" class="fju-youth-tile">
-   <span class="fju-youth-tile-icon coral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A9 9 0 1 1 21 11.5Z"/><path d="M8 11.5h8M8 15h5"/></svg></span>
-   <span data-fju-auth-i18n="youthInteractions">Interações</span>
-  </button>
   <a href="./eventos/" class="fju-youth-tile">
    <span class="fju-youth-tile-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M8 14h3"/></svg></span>
    <span data-fju-auth-i18n="youthEvents">Eventos</span>
   </a>
-  <button type="button" data-fju-youth-panel="saved" class="fju-youth-tile">
-   <span class="fju-youth-tile-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg></span>
-   <span data-fju-auth-i18n="youthSaved">Salvos</span>
-  </button>
   <a id="fju-youth-admin-tile" class="fju-youth-tile" href="https://admin.fju.jp/" hidden>
    <span class="fju-youth-tile-icon slate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
    <span data-fju-auth-i18n="youthAdmin">Painel de Coordenador</span>
@@ -1472,10 +1457,10 @@ body{padding-top:78px}
 (()=>{const toggle=document.getElementById('fju-search-toggle'),panel=document.getElementById('fju-search-panel'),input=document.getElementById('fju-search-input'),results=document.getElementById('fju-search-results');if(!toggle||!panel||!input||!results)return;
 const pages=[['Início','#inicio'],['Projetos','projetos/'],['Galeria','#galeria'],['Eventos','eventos/'],['Ranking','ranking/'],['Polos FJU','encontre-a-fju/'],['FJU em ação','#acao'],['Live','#live'],['My Page / Login','#my-page']];
 function render(){const q=input.value.trim().toLocaleLowerCase();results.replaceChildren();if(!q)return;const matches=pages.filter(([name])=>name.toLocaleLowerCase().includes(q));if(!matches.length){const p=document.createElement('p');p.textContent='Nenhum resultado encontrado.';results.append(p);return}matches.forEach(([name,href])=>{const a=document.createElement('a');a.href=href;a.textContent=name;results.append(a)})}
-toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus()});input.addEventListener('input',render);results.addEventListener('click',e=>{if(e.target.closest('a')){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}})
+toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus()});input.addEventListener('input',render);results.addEventListener('click',e=>{if(e.target.closest('a')){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});
 })();
 </script>
-<script type="module" src="./my-page-auth.js?v=20261216-atendimento"></script>
+<script type="module" src="./my-page-auth.js?v=20261231-login"></script>
 <script type="module" src="./fju-carteirinha.js?v=20261206-2"></script>
 <script type="module" src="./atendimento-selo.js?v=20261216-1"></script>
 <script id="fju-direct-signup-fallback">
@@ -1596,7 +1581,7 @@ function advance(n){index=(index+n+articles.length)%articles.length;render();}
 function start(){clearInterval(timer);if(articles.length>1)timer=setInterval(()=>advance(1),7000);}
 el('fju-news-prev').onclick=()=>{advance(-1);start()};el('fju-news-next').onclick=()=>{advance(1);start()};el('fju-news-detail').addEventListener('click',e=>{if(e.target===el('fju-news-detail'))hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('fju-news-detail').hidden)hide()});
 try{const{data,error}=await db.from('fju_materias').select('id,categoria,data_materia,titulo_pt,titulo_ja,titulo_en,texto1_pt,texto1_ja,texto1_en,texto2_pt,texto2_ja,texto2_en,final_pt,final_ja,final_en,foto1,foto2,foto3').eq('status','publicada').neq('secao_publicacao','proximos_eventos').order('criado_em',{ascending:false}).limit(10);if(error)throw error;articles=(data||[]).filter(a=>available(a).length);el('fju-news').hidden=false;if(articles.length){render();start();}else{el('fju-news-card').replaceChildren();add(el('fju-news-card'),'h3','Nenhuma matéria publicada disponível no momento.');el('fju-news-controls').hidden=true;}}catch(err){el('fju-news').hidden=false;el('fju-news-card').replaceChildren();add(el('fju-news-card'),'h3','Não foi possível carregar as matérias.');add(el('fju-news-card'),'p','Erro: '+(err.message||'Falha de conexão'));el('fju-news-controls').hidden=true;console.warn('Matérias FJU indisponíveis:',err.message);}
-</script><script type="module" src="assets/upcoming-events.js?v=20261124-cache"></script><script type="module" src="./unified-mobile-header.js?v=20261213-align"></script><script>if(location.hash==="#fju-ranking"){location.replace("./ranking/#fju-ranking")}</script><script type="module" src="./fju-pontos-ranking.js?v=20261207-anon"></script>
+</script><script type="module" src="assets/upcoming-events.js?v=20261124-cache"></script><script type="module" src="./unified-mobile-header.js?v=20261231-idioma"></script><script>if(location.hash==="#fju-ranking"){location.replace("./ranking/#fju-ranking")}</script><script type="module" src="./fju-pontos-ranking.js?v=20261207-anon"></script>
 <link rel="stylesheet" href="./fju-tema-neon.css?v=20261206-1">
 <!-- Identidade visual da home: tem que vir DEPOIS do tema neon, senão é sobreposta (ver docs/design-do-site.md). -->
 <link rel="stylesheet" href="/assets/fju-home-redesign.css?v=20261219">

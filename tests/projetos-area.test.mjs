@@ -14,7 +14,7 @@ test('Projetos no cabeçalho, no menu do celular e na barra de baixo',()=>{
  assert.match(home,/<a href="projetos\/" data-i18n="navProjects">/);
  assert.match(home,/<a href="projetos\/">Projetos<\/a>/);
  assert.match(home,/<a href="projetos\/"><svg[^>]*>.*?<\/svg>Projetos<\/a>/);
- assert.match(mobile,/new URL\('projetos\/',base\)\}">Projetos</);
+ assert.match(mobile,/new URL\('projetos\/',base\)\}">\$\{nome\('projetos'\)\}</);
 });
 
 test('a página consulta o acesso no banco, nunca decide sozinha',()=>{

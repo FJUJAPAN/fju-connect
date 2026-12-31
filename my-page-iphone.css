@@ -90,10 +90,10 @@
 #fju-account-dialog[data-fju-view="account"] .fju-account-admin{background:#e7eef8;color:#24486e!important}
 #fju-account-dialog[data-fju-view="account"] #fju-account-logout{color:#bd2545;padding:14px 12px}
 #fju-account-dialog[data-fju-view="account"] #fju-preferred-language-settings{
- background:#fff!important;border:1px solid #e1e7ed!important;border-radius:16px!important;
- color:#34445a!important;padding:17px!important
+ background:#ffffff0d!important;border:1px solid #ffffff30!important;border-radius:16px!important;
+ color:#fff!important;padding:17px!important
 }
-#fju-account-dialog[data-fju-view="account"] #fju-preferred-language-select{background:#f5f7fa!important;color:#243950!important;border-color:#d3dce8!important}
+#fju-account-dialog[data-fju-view="account"] #fju-preferred-language-select{background:#182641!important;color:#fff!important;border-color:#ffffff55!important}
 #fju-account-dialog .fju-youth-tile:focus-visible,
 #fju-account-dialog .fju-youth-back:focus-visible,
 #fju-account-dialog .fju-youth-edit:focus-visible{outline:3px solid #ac3956;outline-offset:2px}
